@@ -283,7 +283,7 @@ footer p{margin:0}
 
 <section class="band alt" id="opciones"><div class="in">
   <h2>Dónde dormir: top 10 por ciudad</h2>
-  <p class="lede">Precios finales de Airbnb para sus fechas, en pesos colombianos y con comisiones e impuestos incluidos (consultados el 17 dic; cambian a diario). Todas estaban disponibles para sus fechas al consultarlas. Todas tienen 3 o más habitaciones, al menos 2 baños, cocina y lavadora, y están cerca del transporte. Ascensor en casi todas: donde falta confirmarlo, la ficha lo indica. Ordenadas de menor a mayor precio por noche por persona; la marcada como recomendada tiene la mejor relación calidad-precio.</p>
+  <p class="lede">Precios finales de Airbnb para sus fechas, en pesos colombianos y con comisiones e impuestos incluidos (consultados el 17 dic; cambian a diario). Todas estaban disponibles para sus fechas al consultarlas. Todas tienen 3 o más habitaciones (en Roma, al menos 4 camas en la zona turística), al menos 2 baños, cocina y lavadora, y están cerca del transporte. Ascensor en casi todas: donde falta confirmarlo, la ficha lo indica. Ordenadas de menor a mayor precio por noche por persona; la marcada como recomendada tiene la mejor relación calidad-precio.</p>
   <div class="bar2"><div class="filters" id="ctabs"></div><div class="filters" id="vtabs"></div></div>
   <div class="opts" id="opts" hidden></div>
   <div class="mapv" id="mapv">
@@ -404,38 +404,38 @@ const TAGS={'2026-12-30':'Papa','2027-01-03':'Real Madrid','2027-01-04':'Toledo'
 // Opciones de hospedaje. fit/kit/asc/tr: 'si' | 'par' | '?' | 'no'
 const LODGE={
  rom:{dates:['2026-12-28','2027-01-01'],
-  note:'<b>Precios finales de Airbnb en pesos colombianos para el 28 dic – 1 ene, 6 adultos, consultados el 17 dic 2026. Todos estaban disponibles para esas fechas.</b> Incluyen limpieza, comisión de Airbnb e impuestos: la tasa turística de Roma, que Airbnb cobra por persona y noche, ya está sumada. Para fin de año escogí los más bonitos y mejor calificados, sin subir mucho el precio. Todos tienen lavadora, cocina, calefacción y 3 o más habitaciones; donde falta confirmar el ascensor, la ficha lo indica. Los precios cambian a diario y Nochevieja se agota rápido.',
+  note:'<b>Precios finales de Airbnb en pesos colombianos para el 28 dic – 1 ene, 6 adultos, consultados el 17 dic 2026. Todos estaban disponibles para esas fechas.</b> Incluyen limpieza, comisión de Airbnb e impuestos: la tasa turística de Roma, que Airbnb cobra por persona y noche, ya está sumada. Todos están en la zona turística, entre Castel Sant\'Angelo, Termini, Plaza de España y el Circo Máximo, y todos tienen al menos 4 camas, 2 baños, cocina y lavadora. En esta zona casi no hay apartamentos de 4 habitaciones libres para fin de año: los pocos que hay cuestan más de $650 mil por noche por persona (los revisé también en Booking, Expedia y Vrbo a través de Holidu). Donde falta confirmar el ascensor, la ficha lo indica. Los precios cambian a diario y Nochevieja se agota rápido.',
   list:[
-  {n:'Arte de vivir Garbatella: 3 habitaciones, 3 baños',id:'719641762681166016',rec:1,lat:41.8669,lon:12.487,cop:5955987,tax:528117,z:'Garbatella · 3,3 km de Piazza Venezia',
-   b:'Hab. 1: doble · Hab. 2: doble + sofá cama · Hab. 3: doble · 3 baños',fit:'par',t:'Metro Garbatella (línea B) y tren Ostiense cerca; línea B directa al Coliseo',r:'4,7 · 79 reseñas',
-   pro:'Tiene 3 baños, buen precio y la línea B lleva al Coliseo en pocas paradas. Garbatella es un barrio con mucho carácter y restaurantes locales.',ojo:'No hay camas sencillas: los jóvenes compartirían una doble o uno usaría el sofá cama.'},
+  {n:'Cómodo apartamento con terraza en Monti',id:'53783176',lat:41.89499,lon:12.49474,cop:5952320,tax:528117,z:'Monti · 1,0 km de Piazza Venezia',
+   b:'Hab. 1: king · Hab. 2: king · Hab. 3: king · sofá cama · 3 baños · terraza',fit:'par',t:'Metro Cavour (línea B) a la vuelta de la esquina; Coliseo y Termini a pie',r:'4,47',
+   pro:'Es el más barato de la zona: está en Monti, a pocas cuadras del Coliseo, y tiene 3 baños y terraza.',ojo:'Es un 5.º piso: hay ascensor, pero algunas reseñas dicen que a veces falla. No hay camas sencillas: son 3 king.'},
   {n:'Monserrato: pasea a todas partes',id:'1840840640844215222',lat:41.8968,lon:12.4688,cop:6139361,tax:528117,asc:'?',z:'Centro histórico, junto a Campo de\' Fiori · 1,1 km de Piazza Venezia',
    b:'Hab. 1: doble · Hab. 2: sencilla · Hab. 3: 2 sencillas · sofá cama · 2 baños',fit:'par',t:'Sin metro cerca; tranvía 8 y buses en Largo Argentina (unos 10 min). Todo el centro a pie',r:'Nuevo, sin reseñas',
    pro:'Es la mejor ubicación para caminar de noche: Navona, Panteón, Campo de\' Fiori y Trastevere quedan a pie.',ojo:'Solo tiene 1 cama doble y no tiene reseñas. Es un edificio antiguo: confirmen si hay ascensor.'},
-  {n:'La Residencia de los Ángeles, 3 baños',id:'45182734',lat:41.90617,lon:12.44317,cop:6528114,tax:440098,asc:'?',z:'Prati / Vaticano (Cipro) · 3,5 km de Piazza Venezia',
-   b:'3 dormitorios · 3 camas · 3 baños (distribución por confirmar)',fit:'?',t:'Metro Cipro (línea A) a 200 m: directo a Ottaviano, Spagna y Termini',r:'4,72',
-   pro:'Cada dormitorio tiene su baño y está muy cerca del Vaticano y del metro. Es un complejo residencial tranquilo.',ojo:'Son 3 camas para 6 (posiblemente 3 dobles): hay que confirmar la distribución y si hay ascensor.'},
-  {n:'Nuevo apartamento con gran terraza, a 150 m del metro A',id:'1294938990721991242',lat:41.897,lon:12.4337,cop:6861855,tax:528117,asc:'par',z:'Aurelio / Cornelia · 4,0 km de Piazza Venezia',
-   b:'3 habitaciones · 4 camas · 2 baños (distribución por confirmar)',fit:'?',t:'Metro Cornelia (línea A) a 150 m: directo a Ottaviano, Spagna y Termini',r:'4,95',
-   pro:'Está muy bien calificado y solo hay 5 escalones hasta la puerta (primer piso), algo cómodo para los abuelos. Es una zona tranquila con acceso fácil al Vaticano.',ojo:'No tiene ascensor, aunque son solo 5 escalones. Hay que confirmar cómo están repartidas las camas.'},
-  {n:'Simon Vatican Garden House',id:'36931015',lat:41.90412,lon:12.44477,cop:6948554,tax:528117,z:'Prati / Vaticano · 3,2 km de Piazza Venezia',
-   b:'4 habitaciones, cada una con cama king o queen · 3 baños',fit:'si',t:'Metro Cipro (línea A) justo al lado: directo a Spagna, Barberini y Termini',r:'4,89 · 64 reseñas · Favorito',
-   pro:'Hay 4 habitaciones: cada pareja tiene la suya y Stiven y su hermana también. Tiene 3 baños y aire acondicionado, y el Vaticano queda a pie el día del Papa.',ojo:'Prati es tranquilo de noche y el centro histórico queda a 10–15 min en metro.'},
-  {n:'Museos Vaticanos con terraza',id:'1420863904107215597',lat:41.9119,lon:12.4543,cop:6988016,tax:528117,asc:'?',z:'Prati / Trionfale · 2,9 km de Piazza Venezia',
-   b:'Hab. 1: doble · Hab. 2: 2 sencillas · Hab. 3: 2 sencillas · 3 baños · terraza',fit:'par',t:'Metro Ottaviano (línea A) a unos 500 m; Museos Vaticanos a 700 m',r:'4,7',
-   pro:'Tiene 3 baños y terraza, y queda a pie del Vaticano para el día del Papa.',ojo:'Solo tiene 1 cama doble y el anuncio no confirma ascensor.'},
   {n:'Domus Augusto al Coliseo',id:'30708533',lat:41.88942,lon:12.49513,cop:7224935,tax:440098,asc:'par',z:'Monti / Coliseo · 1,3 km de Piazza Venezia',
    b:'Hab. 1: doble + sencilla · Hab. 2: doble · Hab. 3: doble · sala: sencilla + sofá cama · 2 baños',fit:'si',t:'Metro Colosseo (línea B) a 500 m; Coliseo, Foros y Domus Aurea a pie',r:'4,78',
    pro:'Está junto al Coliseo, en la zona más bonita para caminar de noche. Las camas encajan: cada pareja en su cuarto y una cama para cada uno de los hermanos.',ojo:'No tiene ascensor: es un primer piso con un tramo de escaleras.'},
-  {n:'Apartamento con terraza, 4 dormitorios y 4 baños',id:'45246320',lat:41.8823,lon:12.5132,cop:7568248,tax:528117,asc:'?',z:'San Giovanni / Re di Roma · 2,9 km de Piazza Venezia',
-   b:'Hab. 1: doble · Hab. 2: doble + sencilla · Hab. 3: doble · Hab. 4: doble + sencilla · 4 baños · terraza',fit:'si',t:'Metro línea A a 20 m: directo a San Juan, Termini, Spagna y el Vaticano',r:'5,0',
-   pro:'Tiene calificación perfecta, 4 baños y 4 dormitorios: sobra espacio y cada uno tiene su cama. El metro está en la puerta.',ojo:'El anuncio no confirma ascensor: pregunten antes de reservar.'},
-  {n:'Apartamento estilo yate en Prati, junto al Vaticano',id:'1760817309851106604',lat:41.9107,lon:12.4651,cop:8526891,tax:528117,z:'Prati (Via Ezio) · 2,2 km de Piazza Venezia',
-   b:'Hab. 1: queen · Hab. 2: queen · Hab. 3: sencilla · sofá cama · 2 baños',fit:'par',t:'Metro Lepanto (línea A) a 1 min; Vaticano y Piazza del Popolo a pie',r:'4,83',
-   pro:'Es un apartamento muy cuidado, con interiores de madera, en Prati, uno de los barrios más elegantes. Tiene ascensor confirmado (primer piso).',ojo:'Uno de los hermanos dormiría en el sofá cama del salón.'},
-  {n:'Alojamiento amplio y elegante con patio, 3 baños',id:'1116090692283076578',lat:41.914,lon:12.5078,cop:8581903,tax:528117,z:'Nomentano / Policlinico · 2,9 km de Piazza Venezia',
-   b:'Hab. 1: queen · Hab. 2: queen · Hab. 3: queen · sofá cama · 3 baños',fit:'par',t:'Metro Policlinico (línea B) a 5 min y bus en la puerta',r:'5,0',
-   pro:'Es un apartamento elegante estilo riad, con patio interior y calificación perfecta. Tiene ascensor confirmado (primer piso) y 3 baños.',ojo:'No hay camas sencillas: los hermanos comparten una queen o uno usa el sofá cama. Es el más caro de la lista.'}
+  {n:'Elegante apartamento junto a Trevi',id:'1522559540250369950',lat:41.90185,lon:12.48776,cop:7418578,tax:528117,asc:'?',z:'Trevi / Barberini · 0,8 km de Piazza Venezia',
+   b:'2 dormitorios grandes, cada uno con su baño · 5 camas · sala con sofá cama',fit:'?',t:'Metro Barberini (línea A) a pocos minutos; Fontana di Trevi y Plaza de España a pie',r:'Nuevo, sin reseñas',
+   pro:'Está en la mejor zona para caminar: Trevi, el Panteón y Plaza de España a pie. Cada dormitorio tiene su baño.',ojo:'Solo tiene 2 dormitorios y no tiene reseñas. No dice cómo están repartidas las camas ni si hay ascensor; la licencia no aparece.'},
+  {n:'Apartamento boutique en el Trastevere',id:'1105810824129278118',lat:41.8833,lon:12.47,cop:8119800,tax:528117,asc:'?',z:'Trastevere · 1,7 km de Piazza Venezia',
+   b:'3 dormitorios · 5 camas · 2 baños (distribución por confirmar)',fit:'?',t:'Tranvía 8 a Largo Argentina y buses; el centro a pie cruzando el río',r:'Nuevo, sin reseñas',
+   pro:'Está en Trastevere, el barrio más bonito para cenar y caminar de noche, y tiene 3 dormitorios.',ojo:'No tiene reseñas. Hay que confirmar las camas y si hay ascensor; en Trastevere casi todo es edificio antiguo.'},
+  {n:'Apartamento en Cavour, Monti',id:'902619756611751054',rec:1,lat:41.8958,lon:12.4946,cop:8288064,tax:528117,z:'Monti / Cavour · 1,0 km de Piazza Venezia',
+   b:'Hab. 1: doble · Hab. 2: doble · Hab. 3: doble + sofá cama · 2 baños',fit:'par',t:'Metro Cavour (línea B) a pocos pasos; Coliseo, Foros y Termini a pie',r:'4,67',
+   pro:'Tiene ascensor confirmado y 3 dormitorios separados en plena zona del Coliseo, con metro al lado. Es el mejor equilibrio de la zona entre ubicación, comodidad para los abuelos y precio.',ojo:'No hay camas sencillas: son 3 dobles (más un sofá cama).'},
+  {n:'Ático en edificio histórico cerca de Via Veneto',id:'1628168961469798455',lat:41.90648,lon:12.49712,cop:9529580,tax:528117,z:'Barberini / Via Veneto · 1,7 km de Piazza Venezia',
+   b:'Hab. 1: doble + sencilla + sofá cama · Hab. 2: doble + sofá cama · sala: sofá cama · 2 baños',fit:'par',t:'Metro Barberini y Repubblica (línea A) a minutos; Termini y Villa Borghese a pie',r:'Nuevo, sin reseñas',
+   pro:'Es un último piso (5.º) con ascensor, en un edificio de época cerca de Villa Borghese.',ojo:'Solo tiene 2 dormitorios: alguien duerme en un sofá cama. No tiene reseñas.'},
+  {n:'Apartamentos Monti M18 con terraza',id:'1366489773473917887',lat:41.8981,lon:12.4906,cop:10391291,tax:528117,z:'Monti / Quirinal · 0,7 km de Piazza Venezia',
+   b:'Hab. 1: doble · Hab. 2: 2 sencillas · sofá cama en la sala · 2 baños · terraza',fit:'par',t:'Metro Cavour (línea B) y Repubblica (línea A) a pocos minutos; Trevi y el Coliseo a pie',r:'Nuevo, sin reseñas',
+   pro:'Está en un 5.º piso con ascensor y terraza, entre Trevi y el Coliseo.',ojo:'Solo tiene 2 dormitorios: una pareja duerme en el sofá cama de la sala. No tiene reseñas.'},
+  {n:'Campo de\' Fiori: la casa de Gemma',id:'1681223481440517089',lat:41.8962,lon:12.4715,cop:10992904,tax:528117,asc:'?',z:'Campo de\' Fiori · 0,9 km de Piazza Venezia',
+   b:'Hab. 1: 3 sencillas · Hab. 2: king · Hab. 3: 3 sencillas · 2 baños',fit:'par',t:'Tranvía 8 y buses en Largo Argentina (5 min); Navona, Panteón y Trastevere a pie',r:'4,8',
+   pro:'Es grande y luminoso, en pleno centro histórico, con muy buena calificación.',ojo:'Es un 2.º piso en un edificio histórico y no dice si hay ascensor. Solo hay 1 cama grande: la otra pareja juntaría 2 sencillas.'},
+  {n:'Apartamento con encanto en Trastevere, con azotea',id:'1552256474198850449',lat:41.8899,lon:12.476,cop:11053784,tax:528117,z:'Trastevere / Isla Tiberina · 0,9 km de Piazza Venezia',
+   b:'Hab. 1: queen + 2 sencillas · Hab. 2: 2 queen + 2 sencillas · 2 baños · azotea con vista',fit:'par',t:'Tranvía 8 y buses cerca; el Gueto, la Boca de la Verdad y el centro a pie',r:'5,0',
+   pro:'Tiene calificación perfecta, ascensor confirmado y una azotea con vista para ver los fuegos de Año Nuevo.',ojo:'Solo tiene 2 dormitorios: las 2 parejas no quedarían separadas de los hermanos. Es de los más caros.'}
  ]},
  mad:{dates:['2027-01-01','2027-01-05'],
   note:'<b>Precios finales de Airbnb en pesos colombianos para el 1 – 5 ene, 6 adultos, consultados el 17 dic 2026. Todos estaban disponibles para esas fechas.</b> Incluyen limpieza, comisión de Airbnb e impuestos. Madrid no cobra tasa turística; algunos anfitriones suman el 10 % de IVA, que ya está en el total. Revisé los 56 pisos libres en Madrid para esas fechas con 3 habitaciones, 2 baños y cocina: <b>la mayoría son “alquiler de temporada”</b>, solo para trabajo o estudios con contrato, y los descarté. Aquí quedan los que tienen licencia turística (VT) y algunos sin registro visible, que están marcados para preguntar.',
