@@ -321,7 +321,7 @@ footer p{margin:0}
   <h2>Dónde dormir</h2>
   <p class="lede" id="lodgingIntro">Precios para sus fechas, en pesos colombianos y con comisiones e impuestos incluidos (consultados el 17 dic; cambian a diario). Todas estaban disponibles para sus fechas al consultarlas. En Madrid todas tienen al menos 4 camas, 2 baños, cocina y lavadora (o lavandería), y están cerca del transporte. En Colonia y Núremberg (1 noche cada una) son hoteles junto a la estación con 3 habitaciones y baño propio, sin cocina ni lavadora. Ordenadas de menor a mayor precio por noche por persona; la marcada como recomendada tiene la mejor relación calidad-precio.</p>
   <div class="bar2"><div class="filters" id="ctabs"></div><div class="filters" id="vtabs"></div></div>
-  <div id="munIntro" hidden><b>Múnich · 12–14 ene 2027 · 6 adultos · 2 noches.</b> Precios en COP con impuestos y comisiones al 17 dic. Cada total cubre a los seis. Los tiempos a Marienplatz incluyen caminata y espera estimadas. Hbf es la estación central. Airbnb muestra ubicaciones aproximadas. Confirmen todas las reservas de la opción antes de pagar.</div>
+  <div id="munIntro" hidden><b>Múnich · 12–14 ene 2027 · 6 adultos · 2 noches.</b> <b>Precios del mapa por noche por persona en COP.</b> Incluyen impuestos y comisiones al 17 dic. <b>4 en el hotel y 2 en un apartamento independiente.</b> Cada familia tiene baño propio. Todos duermen en camas. La cocina y la lavadora están en el apartamento. En B el lavado se paga aparte. Los tiempos hasta la plaza principal (Marienplatz) incluyen caminata y espera estimadas. Airbnb muestra ubicaciones aproximadas. Confirmen todas las reservas de la opción antes de pagar.</div>
   <div class="opts" id="opts" hidden></div>
   <div class="mapv" id="mapv">
     <div class="mbox">
@@ -411,7 +411,7 @@ const ACTS=[
   {d:'2027-01-09',k:'ams',t:'Zaanse Schans',st:'free',p:'Molinos; tren o bus desde Ámsterdam.'},
   {d:'2027-01-10',k:'kol',t:'Catedral de Colonia y casco antiguo',st:'free',p:'La catedral está frente a la estación. Domingo: visitas turísticas por la tarde (confirmar horario). Las tiendas cierran los domingos.'},
   {d:'2027-01-11',k:'nur',t:'Castillo Imperial y casco antiguo de Núremberg',st:'free',p:'Casco amurallado a 5 min de la estación. El castillo tiene entrada pagada en taquilla.'},
-  {d:'2027-01-12',k:'mun',t:'Recorrido por Múnich y cumpleaños de Danna',st:'pend',p:'Llegan a las 11:03. Marienplatz, Viktualienmarkt y Hofbräuhaus. Reservar cena de cumpleaños.'},
+  {d:'2027-01-12',k:'mun',t:'Recorrido por Múnich y cumpleaños de Danna',st:'pend',p:'Llegan a las 11:03. Plaza principal (Marienplatz), mercado (Viktualienmarkt) y cervecería (Hofbräuhaus). Reservar cena de cumpleaños.'},
   {d:'2027-01-13',k:'mun',t:'Castillo de Neuschwanstein',st:'pend',p:'Pasó del 11 al 13. Salir temprano y volver hacia las 17:00 por el partido. Entradas con horario online. Bayern-Ticket para tren y bus: cubre máx. 5 personas, para 6 se necesitan 2.'},
   {d:'2027-01-13',k:'mun',t:'Bayern Múnich – Bayer Leverkusen · 20:30, Allianz Arena',st:'pend',p:'Bundesliga, miércoles 13 ene. U6 hasta Fröttmaning.',l:'https://fcbayern.com/de/spiele/profis/bundesliga/2026-2027/fc-bayern-muenchen-bayer-04-leverkusen-13-01-2027/spieltag'},
   {d:'',k:'',t:'Ópera o teatro',st:'idea',p:'Idea sin día ni ciudad asignados.'},
@@ -435,7 +435,7 @@ const DAYS=[
   ['2027-01-09',['ams'],'Ámsterdam','Casa de Ana Frank.|Zaanse Schans.'],
   ['2027-01-10',['ams','kol'],'Ámsterdam → Colonia','Tren 08:31 → 11:23.|Catedral de Colonia, puente Hohenzollern y casco antiguo junto al Rin.|Cena en una cervecería tradicional (cerveza Kölsch).','Inicio etapa Alemania'],
   ['2027-01-11',['kol','nur'],'Colonia → Núremberg','Tren 08:31 → 12:43.|Casco antiguo amurallado, plaza del mercado y Castillo Imperial.|Cena: salchichas de Núremberg.'],
-  ['2027-01-12',['nur','mun'],'Cumpleaños de Danna','Tren directo 09:55 → 11:03 a Múnich.|Marienplatz, Viktualienmarkt y Hofbräuhaus.|Cena de cumpleaños.'],
+  ['2027-01-12',['nur','mun'],'Cumpleaños de Danna','Tren directo 09:55 → 11:03 a Múnich.|Plaza principal (Marienplatz), mercado (Viktualienmarkt) y cervecería (Hofbräuhaus).|Cena de cumpleaños.'],
   ['2027-01-13',['mun'],'Neuschwanstein y Bayern','Excursión al castillo: salir temprano y volver hacia las 17:00.|20:30 Bayern – Leverkusen en el Allianz Arena.'],
   ['2027-01-14',['mun','par'],'Múnich → París','Tren a París.','Inicio etapa Francia'],
   ['2027-01-15',['par'],'París',''],
@@ -447,67 +447,54 @@ const TAGS={'2026-12-30':'Papa','2027-01-03':'Real Madrid','2027-01-04':'Toledo'
 // Una letra por dirección. Un mismo alojamiento puede servir para distintos repartos.
 const munDates=['2027-01-12','2027-01-14'];
 const munPlaces={
- A:{n:'Festival de Invierno',id:'1377039253161464748',lat:48.13602,lon:11.55507,cop:1353301,r:'5/5 (5 reseñas)',walk:'7–10 min a Hbf'},
- B:{n:'Apartamento de 1 dormitorio',id:'1836533394508806971',lat:48.1365,lon:11.5607,cop:792176,r:'Nuevo, sin reseñas',walk:'5–8 min a Hbf'},
- C:{n:'Apartamento con terraza',id:'1510293442815659437',lat:48.1358,lon:11.5611,cop:2339119,r:'5/5 (60 reseñas)',walk:'6–9 min a Hbf'},
- D:{n:'MEININGER München Zentrum',bk:'municmeininger',lat:48.13965,lon:11.54514,cop:3339680,r:'7,6/10',walk:'6–8 min a Hackerbrücke'},
- E:{n:'Apartamento con aparcamiento',id:'1139226626274825250',lat:48.1376,lon:11.5507,cop:2226161,r:'5/5 (30 reseñas)',walk:'7–10 min a Hackerbrücke'},
- F:{n:'Isar City Hotel',bk:'isar-city',lat:48.136286,lon:11.560414,r:'7,9/10',walk:'8–10 min a Hbf'}
+ A:{n:'Apartamento junto al Festival de Invierno',id:'1377039253161464748',lat:48.13602,lon:11.55507,cop:1353301,r:'5/5 (5 reseñas)',walk:'7–10 min a la estación central'},
+ B:{n:'Apartamento de 1 dormitorio',id:'1836533394508806971',lat:48.1365,lon:11.5607,cop:792176,r:'Nuevo, sin reseñas',walk:'5–8 min a la estación central'},
+ F:{n:'Isar City Hotel',bk:'isar-city',lat:48.136286,lon:11.560414,r:'7,9/10',walk:'8–10 min a la estación central'},
+ G:{n:'Hotel Goethe',bk:'boutique-goethe',lat:48.136985,lon:11.558518,r:'7,8/10',walk:'7–9 min a la estación central'}
 };
-function munPart(key,adults,room,price,member){
- const p=munPlaces[key],[a,b]=munDates;
- const url=p.bk?`https://www.booking.com/hotel/de/${p.bk}.es.html?checkin=${a}&checkout=${b}&group_adults=${adults}&no_rooms=${key==='D'?2:1}&group_children=0&selected_currency=COP`:
-  `https://www.airbnb.es/rooms/${p.id}?check_in=${a}&check_out=${b}&adults=${adults}&currency=COP`;
- return {...p,key,adults,room,member,url,cop:price??p.cop,src:p.bk?'Booking.com':'Airbnb'};
-}
-function munPlan(parts,details){
- const cop=parts.reduce((v,p)=>v+p.cop,0);
- return {parts,cop,src:[...new Set(parts.map(p=>p.src))].join(' + '),fit:'si',lav:'si',coc:'si',
-  r:parts.map(p=>p.key+' · '+p.r).join(' / '),...details};
+// Los cuatro se alojan juntos en el hotel. La otra pareja tiene un apartamento entero.
+function munPlan(hotel,apt,details){
+ const [a,b]=munDates,h=munPlaces[hotel],p=munPlaces[apt];
+ const parts=[
+  {...h,key:hotel,adults:4,src:'Booking.com',room:details.room,cop:details.cost,member:details.member,
+   url:`https://www.booking.com/hotel/de/${h.bk}.es.html?checkin=${a}&checkout=${b}&group_adults=4&no_rooms=${details.rooms||1}&group_children=0&selected_currency=COP`},
+  {...p,key:apt,adults:2,src:'Airbnb',room:'Apartamento entero · cama doble y baño privado',
+   url:`https://www.airbnb.es/rooms/${p.id}?check_in=${a}&check_out=${b}&adults=2&currency=COP`}
+ ];
+ return {...details,parts,cop:details.cost+p.cop,src:'Booking.com + Airbnb',fit:'si',lav:'si',coc:'si',
+  r:parts.map(p=>p.key+' · '+p.r).join(' / '),
+  z:'Al sur de la estación central · 12–20 min a la plaza principal (Marienplatz)',
+  t:`Desde el hotel caminen ${hotel==='F'?600:550} m hasta la estación central (München Hbf). La pareja puede llegar a pie desde el apartamento. Tomen juntos el tren urbano (S-Bahn) dos paradas hasta Marienplatz, unos 3 min en tren.`};
 }
 const munPlans=[
- munPlan([munPart('A',3),munPart('B',3)],{
-  n:'Dos apartamentos junto a la estación',z:'Ludwigsvorstadt · 12–20 min a Marienplatz',
-  gap:'≈420 m en línea recta · 7–10 min a pie',
-  b:'Una pareja en cama doble y un adulto en sofá cama en cada apartamento. Dos baños completos.',
-  t:'Caminen a Hauptbahnhof (Hbf) y tomen el S-Bahn dos paradas hasta Marienplatz, unos 3 min en tren.',
-  pro:'La más barata. Ambos tienen cocina y lavadora. En A también hay secadora.',
-  ojo:'En A ambas camas están en la sala. B es nuevo, sin reseñas, y cobra por el lavado. Verifiquen ambas direcciones antes de comprometerse.'}),
- munPlan([munPart('B',3),munPart('C',3)],{
-  n:'Dos apartamentos, uno con terraza',z:'Ludwigsvorstadt · 12–18 min a Marienplatz',
-  gap:'≈85 m en línea recta · 2–5 min a pie',
-  b:'Una cama doble y un sofá cama para una persona en cada apartamento. En C la cama de 180 cm está en el dormitorio y el sofá de 140 cm en la sala. Dos baños.',
-  t:'Desde ambos, a pie a Hbf y unos 3 min en S-Bahn directo. También pueden ir caminando a la plaza en 16–22 min.',
-  pro:'El apartamento C tiene 54 m², terraza, cocina y lavadora-secadora. La pareja que prefiera más privacidad puede quedarse allí.',
-  ojo:'B aún no tiene reseñas. Tiene cocina y lavandería de pago. Confirmen la distancia real y la distribución de B.'}),
- munPlan([munPart('D',6,'2 habitaciones triples privadas')],{
-  n:'MEININGER · dos triples privadas',z:'Westend, junto a Hackerbrücke · 15–20 min a Marienplatz',
-  gap:'Un solo hotel · Landsberger Straße 20b',fit:'par',coc:'?',
-  b:'Cada triple de 19 m² tiene dos camas individuales, un sofá cama y un baño con ducha. Las parejas dormirían en individuales.',
-  t:'Unos 450 m hasta Hackerbrücke. Desde allí, S-Bahn directo a Marienplatz en unos 5–6 min, pasando por Hbf.',
-  pro:'Los seis en el mismo edificio. Lavandería de autoservicio de pago. Una sola reserva para dos habitaciones.',
-  ojo:'Tarifa no reembolsable. Seleccionen dos triples privadas, no camas en dormitorio compartido. El hotel anuncia cocina común, sujeta a obras. Conviene confirmar los servicios.'}),
- munPlan([munPart('A',3),munPart('E',3)],{
-  n:'Dos apartamentos en Theresienwiese',rec:1,z:'Ludwigsvorstadt · 13–22 min a Marienplatz',
-  gap:'≈370 m en línea recta · 6–9 min a pie',
-  b:'En E, dormitorio con cama doble y sofá cama en la sala. En A, cama doble y sofá cama en la misma sala. Un baño completo por apartamento.',
-  t:'Desde A, caminen a Hbf y sigan dos paradas en S-Bahn. Desde E, caminen a Hackerbrücke y sigan tres paradas. Ambos trenes van directos.',
-  pro:'Ambos tienen 5/5, cocina, lavadora y secadora. Daría el dormitorio separado de E a la pareja mayor.',
-  ojo:'En A los tres comparten el espacio para dormir. Son dos reservas independientes y cada adulto que viaja solo duerme en un sofá cama.'}),
- munPlan([munPart('B',2),munPart('F',4,'Familiar Deluxe',3138500,2824640)],{
-  n:'Isar City para cuatro y apartamento para dos',z:'Landwehrstraße · 12–20 min a Marienplatz',
-  gap:'≈30 m entre los puntos del mapa · distancia real por confirmar',
-  b:'En Isar City (Landwehrstraße 33), una doble extragrande y dos individuales en una familiar de 28 m². La otra pareja tiene cama doble y apartamento propio. Dos baños privados.',
-  t:'Desde el hotel, 600 m a Hbf. Desde B, unos 5–8 min a pie a la misma estación. S-Bahn al centro en unos 3 min.',
-  pro:'Nadie necesita sofá cama. La pareja mayor puede tener el apartamento para ella. El hotel tiene nevera y permite cancelar gratis antes del 9 de enero.',
-  ojo:'Cuatro comparten cuarto. Solo B tiene cocina y lavadora (de pago). B todavía no tiene reseñas. Calculen 1–5 min a pie solo si se confirma la ubicación.'}),
- munPlan([munPart('A',2),munPart('B',2),munPart('F',2,'Doble Económica · 2 camas',1840860,1656760)],{
-  n:'Tres espacios privados para dos',z:'Ludwigsvorstadt · 12–20 min a Marienplatz',
-  gap:'Hasta ≈420 m en línea recta · 7–10 min a pie',
-  b:'Una cama doble para cada pareja en apartamentos independientes. Dos individuales en el hotel para los hermanos. Tres baños privados.',
-  t:'Los tres quedan al sur de Hbf. Reúnanse en la estación y sigan juntos en S-Bahn dos paradas hasta Marienplatz.',
-  pro:'Cada pareja tiene privacidad, cocina y acceso a lavadora. Nadie duerme en sofá cama.',
-  ojo:'Son tres reservas. B es nuevo y la lavandería se paga aparte. La tarifa económica del hotel no es reembolsable. Confirmen los apartamentos primero.'})
+ munPlan('F','B',{
+  n:'Isar City · familiar de 28 m² + apartamento B',rec:1,
+  room:'Familiar Deluxe · 28 m²',cost:3138500,member:2824640,
+  gap:'≈30 m entre los puntos del mapa · cercanía por confirmar',
+  b:'Familia de 4 en una habitación con baño privado, una doble extragrande y dos individuales. En la foto, las individuales están en un ambiente contiguo. La pareja duerme aparte en la cama doble de B.',
+  pro:'La foto de la categoría muestra las dos camas individuales separadas entre sí. Hotel en Landwehrstraße 33, con cancelación gratis antes del 9 de enero.',
+  ojo:'El apartamento B es nuevo y aún no tiene reseñas. La ubicación es aproximada. Confirmen la distancia antes de reservar.'}),
+ munPlan('G','B',{
+  n:'Goethe · familiar de 37 m² + apartamento B',
+  room:'Habitación Familiar Estándar · 37 m²',cost:3256220,
+  gap:'≈170 m en línea recta · unos 3–5 min a pie',
+  b:'Familia de 4 en la familiar con baño, una doble grande y tres individuales. Usan la doble y dos individuales. La pareja tiene su propia cama doble y baño en B.',
+  pro:'La habitación más amplia de las opciones familiares. Queda una cama libre. Hotel en Goethestraße 18, a 550 m de la estación central.',
+  ojo:'Elijan la Familiar Estándar de 37 m². Las cuádruples tienen otra distribución. El hotel no permite reembolso y B aún no tiene reseñas.'}),
+ munPlan('F','B',{
+  n:'Isar City · dos cuartos para cuatro + apartamento B',priceAt:'B',
+  room:'1 Doble Económica + 1 Doble Deluxe de 2 camas',rooms:2,cost:1840860+1840860,member:1656760+1656760,
+  gap:'≈30 m entre los puntos del mapa · cercanía por confirmar',
+  b:'Los cuatro en el mismo hotel. Un cuarto con cama doble extragrande y otro con dos camas individuales. La pareja se queda en B, en una doble. Tres baños privados en total.',
+  pro:'Más privacidad para la familia de cuatro. Cada habitación de hotel tiene baño propio y la tarifa permite cancelar antes del 9 de enero.',
+  ojo:'Seleccionen una habitación de cada tipo. Booking puede sugerir dos dobles matrimoniales. El hotel no garantiza cuartos contiguos. B aún no tiene reseñas.'}),
+ munPlan('F','A',{
+  n:'Isar City · familiar de 28 m² + apartamento A',priceAt:'A',
+  room:'Familiar Deluxe · 28 m²',cost:3138500,member:2824640,
+  gap:'≈400 m en línea recta · unos 6–9 min a pie',
+  b:'Familia de 4 en la Familiar Deluxe con una doble extragrande, dos camas individuales y baño. La otra pareja tiene el apartamento A entero con su cama doble y baño.',
+  pro:'Alternativa si prefieren un apartamento con reseñas. A tiene 5/5 en cinco evaluaciones, cocina, lavadora y secadora.',
+  ojo:'Es la combinación más distante. El apartamento es para dos y no se necesita abrir el sofá cama. El hotel permite cancelar antes del 9 de enero.'})
 ].sort((a,b)=>a.cop-b.cop);
 const LODGE={
  rom:{dates:['2026-12-28','2027-01-01'],
@@ -663,7 +650,7 @@ $('hotels').innerHTML=STAYS.map(s=>`<div class="hotel" style="--c:${CITY[s.k].c}
  const S=[
   {k:'kol',w:'Dom 10 ene · 1 noche',tr:'<b>Tren:</b> Ámsterdam 08:31 → Colonia 11:23',p:['La catedral de Colonia está frente a la estación: una de las más grandes del mundo, con entrada gratis.','Puente Hohenzollern (el de los candados) y la orilla del Rin.','Casco antiguo (Alter Markt) y cena en una cervecería tradicional, como Früh am Dom, a 3 min.','Ojo: es domingo y en Alemania las tiendas cierran; restaurantes, museos y la catedral sí abren.']},
   {k:'nur',w:'Lun 11 ene · 1 noche',tr:'<b>Tren:</b> Colonia 08:31 → Núremberg 12:43',p:['El casco antiguo amurallado empieza al cruzar la calle desde la estación.','Iglesia de San Lorenzo, plaza del mercado y la Fuente Bella.','Castillo Imperial en lo alto, con vista sobre la ciudad (entrada pagada).','Cena típica: salchichas de Núremberg, y para llevar, Lebkuchen (galletas de especias).']},
-  {k:'mun',w:'Mar 12 – jue 14 ene · 2 noches',tr:'<b>Tren:</b> Núremberg 09:55 → Múnich 11:03',p:['<b>12, cumpleaños de Danna:</b> llegan antes del mediodía. Marienplatz, Viktualienmarkt, Hofbräuhaus y cena de cumpleaños.','<b>13:</b> Neuschwanstein, saliendo temprano y volviendo hacia las 17:00. A las 20:30, Bayern – Leverkusen en el Allianz Arena (U6).','<b>14:</b> tren a París.','Cambio: Neuschwanstein pasa del 11 al 13 y Múnich queda con 2 noches en vez de 4.']}];
+  {k:'mun',w:'Mar 12 – jue 14 ene · 2 noches',tr:'<b>Tren:</b> Núremberg 09:55 → Múnich 11:03',p:['<b>12, cumpleaños de Danna:</b> llegan antes del mediodía. Plaza principal (Marienplatz), mercado (Viktualienmarkt), cervecería (Hofbräuhaus) y cena de cumpleaños.','<b>13:</b> Excursión al castillo de Neuschwanstein, saliendo temprano y volviendo hacia las 17:00. A las 20:30, Bayern – Leverkusen en el estadio Allianz Arena (metro U6).','<b>14:</b> tren a París.','Cambio: Neuschwanstein pasa del 11 al 13 y Múnich queda con 2 noches en vez de 4.']}];
  $('gstops').innerHTML=S.map(o=>{const L=LODGE[o.k],nn=Math.round((pd(L.dates[1])-pd(L.dates[0]))/864e5);
   return `<div class="gstop" style="--c:${CITY[o.k].c}"><div><div class="when">${o.w}</div><h3>${CITY[o.k].n}</h3></div><div class="tr">${o.tr}</div><h4>Qué hacer</h4><ul>${o.p.map(x=>`<li>${x}</li>`).join('')}</ul>
    <h4>${o.k==='mun'?'Dónde dormir en Múnich':'Dormir junto a la estación'}</h4><ul class="gh">${L.list.map((h,i)=>`<li><span>${h.rec?'★ ':''}<a ${h.parts?`href="#opciones" data-plan="${i}"`:`href="${esc(h.url)}" target="_blank" rel="noopener"`}>${esc(h.n)}</a><small>${esc(h.z.split(' · ').pop())} · ${esc(h.r.replace(/ en (Booking|Airbnb)/,''))}</small></span><b>${m(h.cop/nn/6)}<small>noche y persona</small></b></li>`).join('')}</ul>
@@ -737,27 +724,27 @@ $('hotels').innerHTML=STAYS.map(s=>`<div class="hotel" style="--c:${CITY[s.k].c}
    {n:'Handwerkerhof',lat:49.4474,lon:11.0820,s:1,d:'Sugerencia: lun 11 ene',t:'Patio de artesanos dentro de la muralla, al salir de la estación. Bueno para salchichas y Lebkuchen.'}
   ],
   mun:[
-   {n:'München Hbf (estación)',lat:48.1402,lon:11.5600,d:'Mar 12 (llegada) · mié 13 (Neuschwanstein) · jue 14 (París)',t:'Llegada desde Núremberg a las 11:03, tren regional a Füssen para Neuschwanstein y el tren a París.'},
-   {n:'Marienplatz',lat:48.1374,lon:11.5755,d:'Mar 12 ene · tarde',t:'Ayuntamiento y su carrillón. Punto de partida del recorrido del cumpleaños.'},
-   {n:'Viktualienmarkt',lat:48.1351,lon:11.5763,d:'Mar 12 ene · tarde',t:'Mercado al aire libre a 2 min de Marienplatz.'},
-   {n:'Hofbräuhaus',lat:48.1376,lon:11.5799,d:'Mar 12 ene · noche',t:'La cervecería bávara más famosa. Opción para la cena de cumpleaños (reservar mesa).'},
-   {n:'Frauenkirche',lat:48.1386,lon:11.5736,s:1,d:'Sugerencia: mar 12 ene',t:'La catedral de las dos cúpulas, a 2 min de Marienplatz.'},
-   {n:'Odeonsplatz y Residenz',lat:48.1427,lon:11.5774,s:1,d:'Mar 12 · paseo hacia el norte',t:'Desde la plaza se ven la Feldherrnhalle y la iglesia de los Teatinos. Al lado están el palacio y el Hofgarten.'},
-   {n:'Jardín Inglés · Eisbach',lat:48.1436,lon:11.5878,s:1,d:'Mar 12 · si queda luz',t:'Entrada sur del parque junto al puente de Prinzregentenstraße. Se puede volver por el Hofgarten.'},
-   {n:'Karlsplatz (Stachus)',lat:48.1391,lon:11.5665,s:1,d:'Mar 12 · desde la estación',t:'Crucen la puerta de Karlstor y sigan por Neuhauser Straße y Kaufingerstraße hasta Marienplatz. Unos 12–15 min a pie.'},
-   {n:'Sendlinger Tor',lat:48.1339,lon:11.5677,s:1,d:'Mié 13 · camino al partido',t:'Otra estación para tomar la U6 directa a Fröttmaning. Desde la puerta medieval se llega a la Asamkirche en unos minutos.'},
-   {n:'Asamkirche',lat:48.13517,lon:11.56986,s:1,d:'Mar 12 · de camino al centro',t:'Pequeña iglesia barroca en Sendlinger Straße. Vale la pena asomarse al interior si está abierta.'},
-   {n:'Alter Peter',lat:48.13652,lon:11.57568,s:1,d:'Mar 12 · junto a Marienplatz',t:'La torre de San Pedro tiene vistas sobre los tejados del centro. La subida es por escaleras. El mercado queda al lado.'},
-   {n:'Isartor',lat:48.13477,lon:11.58182,s:1,d:'Mar 12 · desde el mercado',t:'Puerta medieval camino al río Isar. Desde la estación de S-Bahn se vuelve directamente a Hauptbahnhof.'},
-   {n:'Deutsches Museum',lat:48.1303,lon:11.5831,s:1,d:'Mar 12 · alternativa si hace frío',t:'Museo de ciencia y tecnología en la isla del Isar. Si entran, reserven un par de horas y acorten el paseo.'},
-   {n:'Gärtnerplatz',lat:48.13175,lon:11.5761,s:1,d:'Mar 12 · antes de cenar',t:'Plaza con teatro, cafés y restaurantes al sur del Viktualienmarkt. Buena zona para hacer una pausa.'},
-   {n:'Hofgarten',lat:48.1438,lon:11.58,s:1,d:'Mar 12 · detrás de la Residenz',t:'Jardín de la antigua corte con un pabellón central y galerías porticadas. Conecta Odeonsplatz con el paseo hacia el Jardín Inglés.'},
-   {n:'Königsplatz',lat:48.1458,lon:11.5655,s:1,d:'Mar 12 · barrio de los museos',t:'Plaza de edificios neoclásicos, una parada de U2 desde Hauptbahnhof. Se puede seguir a pie a las pinacotecas.'},
-   {n:'Alte Pinakothek',lat:48.14833,lon:11.56996,s:1,d:'Mar 12 · alternativa bajo techo',t:'Pintura europea clásica en Maxvorstadt. Si prefieren arte y diseño modernos, la Pinakothek der Moderne está enfrente.'},
-   {n:'Theresienwiese',lat:48.1315,lon:11.5497,s:1,d:'Mar 12 · cerca del alojamiento',t:'Explanada del Oktoberfest. En enero se puede pasear hasta la estatua de Bavaria y la columnata de la Ruhmeshalle.'},
-   {n:'Allianz Arena',lat:48.2188,lon:11.6247,far:1,d:'Mié 13 · partido de las 20:30',t:'U6 desde Marienplatz a Fröttmaning, unos 16 min de metro. Sigan a pie por la explanada y dejen margen para el acceso y los controles.'},
-   {n:'Olympiapark y BMW Welt',lat:48.1772,lon:11.5563,far:1,s:1,d:'Alternativa si cambia el plan',t:'U3 hasta Olympiazentrum. BMW Welt y el parque olímpico se pueden visitar en el mismo paseo.'},
-   {n:'Palacio de Nymphenburg',lat:48.1583,lon:11.5033,far:1,s:1,d:'Alternativa de medio día',t:'Palacio y jardines al oeste del centro. Busquen la parada Schloss Nymphenburg y comprueben el horario de invierno antes de salir.'}
+   {label:'Estación central',n:'Estación central (München Hbf)',lat:48.1402,lon:11.5600,d:'Mar 12 (llegada) · mié 13 (Neuschwanstein) · jue 14 (París)',t:'Busquen «Hauptbahnhof» o «Hbf» en los letreros. Aquí llegan desde Núremberg, toman el tren a Füssen para visitar el castillo y salen hacia París.'},
+   {label:'Plaza principal',n:'Plaza principal (Marienplatz)',lat:48.1374,lon:11.5755,d:'Mar 12 ene · tarde',t:'Es la plaza del Ayuntamiento. Busquen el reloj con figuras en la fachada. Aquí empieza el paseo del cumpleaños y se toma el metro U6 hacia el estadio.'},
+   {label:'Mercado',n:'Mercado de alimentos (Viktualienmarkt)',lat:48.1351,lon:11.5763,d:'Mar 12 ene · tarde',t:'Puestos de comida al aire libre a 2 min de la plaza principal. Pasen por la iglesia de San Pedro para llegar al mercado.'},
+   {label:'Cervecería',n:'Cervecería bávara (Hofbräuhaus)',lat:48.1376,lon:11.5799,d:'Mar 12 ene · noche',t:'La cervecería bávara más famosa. Opción para la cena de cumpleaños (reservar mesa).'},
+   {label:'Catedral de Múnich',n:'Catedral de Múnich (Frauenkirche)',lat:48.1386,lon:11.5736,s:1,d:'Sugerencia: mar 12 ene',t:'La catedral de las dos cúpulas, a 2 min de Marienplatz.'},
+   {label:'Plaza y palacio real',n:'Plaza y palacio real (Odeonsplatz y Residenz)',lat:48.1427,lon:11.5774,s:1,d:'Mar 12 · paseo hacia el norte',t:'Reconocerán la plaza por la iglesia amarilla de los Teatinos y los tres arcos del monumento a los generales. Al lado están el palacio real y el jardín de la corte.'},
+   {label:'Jardín Inglés',n:'Jardín Inglés y arroyo (Englischer Garten y Eisbach)',lat:48.1436,lon:11.5878,s:1,d:'Mar 12 · si queda luz',t:'Entrada sur del parque junto al puente de Prinzregentenstraße. Pueden volver por el jardín de la corte (Hofgarten).'},
+   {label:'Plaza de Carlos',n:'Plaza de Carlos (Karlsplatz o Stachus)',lat:48.1391,lon:11.5665,s:1,d:'Mar 12 · desde la estación',t:'Crucen la puerta medieval (Karlstor) y sigan las calles peatonales Neuhauser Straße y Kaufingerstraße hasta la plaza principal. Unos 12–15 min a pie.'},
+   {label:'Puerta de Sendling',n:'Puerta de Sendling (Sendlinger Tor)',lat:48.1339,lon:11.5677,s:1,d:'Mié 13 · camino al partido',t:'Aquí pueden tomar el metro U6 directo a Fröttmaning, la parada del estadio. La iglesia de los Asam queda a pocos minutos de esta puerta medieval.'},
+   {label:'Iglesia de los Asam',n:'Iglesia de los Asam (Asamkirche)',lat:48.13517,lon:11.56986,s:1,d:'Mar 12 · de camino al centro',t:'Pequeña iglesia barroca en Sendlinger Straße. Vale la pena asomarse al interior si está abierta.'},
+   {label:'Mirador de San Pedro',n:'Mirador de San Pedro (Alter Peter)',lat:48.13652,lon:11.57568,s:1,d:'Mar 12 · junto a Marienplatz',t:'La torre de San Pedro tiene vistas sobre los tejados del centro. La subida es por escaleras. El mercado queda al lado.'},
+   {label:'Puerta del Isar',n:'Puerta del Isar (Isartor)',lat:48.13477,lon:11.58182,s:1,d:'Mar 12 · desde el mercado',t:'Puerta medieval camino al río Isar. El tren urbano (S-Bahn) regresa directo a la estación central.'},
+   {label:'Museo de ciencia y tecnología',n:'Museo de ciencia y tecnología (Deutsches Museum)',lat:48.1303,lon:11.5831,s:1,d:'Mar 12 · alternativa si hace frío',t:'Museo de ciencia y tecnología en la isla del Isar. Si entran, reserven un par de horas y acorten el paseo.'},
+   {label:'Plaza del teatro',n:'Plaza del teatro (Gärtnerplatz)',lat:48.13175,lon:11.5761,s:1,d:'Mar 12 · antes de cenar',t:'Plaza con teatro, cafés y restaurantes al sur del mercado de alimentos. Buena zona para hacer una pausa.'},
+   {label:'Jardín de la corte',n:'Jardín de la corte (Hofgarten)',lat:48.1438,lon:11.58,s:1,d:'Mar 12 · detrás del palacio real',t:'Jardín de la antigua corte con un pabellón central y galerías porticadas. Conecta Odeonsplatz con el paseo hacia el Jardín Inglés.'},
+   {label:'Plaza de los Reyes',n:'Plaza de los Reyes (Königsplatz)',lat:48.1458,lon:11.5655,s:1,d:'Mar 12 · barrio de los museos',t:'Plaza de edificios neoclásicos, a una parada en metro U2 desde la estación central. Se puede seguir a pie a las pinacotecas.'},
+   {label:'Pinacoteca Antigua',n:'Pinacoteca Antigua (Alte Pinakothek)',lat:48.14833,lon:11.56996,s:1,d:'Mar 12 · alternativa bajo techo',t:'Pintura europea clásica en Maxvorstadt. Si prefieren arte y diseño modernos, la Pinacoteca de Arte Moderno (Pinakothek der Moderne) queda enfrente.'},
+   {label:'Recinto del Oktoberfest',n:'Recinto del Oktoberfest (Theresienwiese)',lat:48.1315,lon:11.5497,s:1,d:'Mar 12 · cerca del alojamiento',t:'Explanada del Oktoberfest. En enero se puede pasear hasta la estatua de Bavaria y la columnata del Salón de la Fama (Ruhmeshalle).'},
+   {label:'Estadio del Bayern',n:'Estadio del Bayern (Allianz Arena)',lat:48.2188,lon:11.6247,far:1,d:'Mié 13 · partido de las 20:30',t:'Tomen el metro U6 en la plaza principal (Marienplatz). Bajen en Fröttmaning, la parada del estadio, tras unos 16 min. Sigan a pie por la explanada y dejen margen para el acceso y los controles.'},
+   {label:'Parque Olímpico y centro BMW',n:'Parque Olímpico y centro BMW (Olympiapark y BMW Welt)',lat:48.1772,lon:11.5563,far:1,s:1,d:'Alternativa si cambia el plan',t:'Bajen del metro U3 en la estación Olympiazentrum. Pueden ver los autos en el centro de exposiciones de BMW y luego pasear por el parque olímpico.'},
+   {label:'Palacio de Nymphenburg',n:'Palacio de Nymphenburg (Schloss Nymphenburg)',lat:48.1583,lon:11.5033,far:1,s:1,d:'Alternativa de medio día',t:'Palacio y jardines al oeste del centro. Busquen la parada Schloss Nymphenburg y comprueben el horario de invierno antes de salir.'}
   ]};
  let cur='rom',view='map',sel=null;try{cur=localStorage.getItem('eu-c')||'rom';view=localStorage.getItem('eu-v2')||'map'}catch(e){}
  if(new URLSearchParams(location.search).get('mapa')==='mun'){cur='mun';view='map'}
@@ -771,12 +758,12 @@ $('hotels').innerHTML=STAYS.map(s=>`<div class="hotel" style="--c:${CITY[s.k].c}
    <a target="_blank" rel="noopener" href="${esc(p.url)}">${p.key} · ${esc(p.n)} ↗</a>
    <span>${p.adults} adultos · ${p.src} · ${money(p.cop)}</span>
    ${p.room?`<span>${esc(p.room)}</span>`:''}
-   <a class="mroute" target="_blank" rel="noopener" href="${esc(route(p))}">${esc(p.walk)} · Ver ruta a Marienplatz ↗</a>
+   <a class="mroute" target="_blank" rel="noopener" href="${esc(route(p))}">${esc(p.walk)} · Ruta a la plaza principal ↗</a>
   </div>`).join('')}${offer<o.cop?`<strong>Con el descuento al iniciar sesión en Booking, el total baja a ${money(offer)} (${money(offer/12)} por persona y noche).</strong>`:''}</div>`;
  }
  const card=(o,i,inMap)=>{const L=LODGE[cur],[a,b]=L.dates,nn=nights(L);
   return `<article class="opt${o.rec?' top':''}"><div class="hd"><span class="rk">${i+1}</span><div>${o.rec?'<span class="chip rec">Recomendada: mejor calidad-precio</span>':''}<span class="chip src">${o.src?esc(o.src):'Airbnb'}</span><h3>${esc(o.n)}</h3><div class="z">${esc(o.z)}</div></div></div>
-   <div class="ck">${ck('Camas',o.fit)}${ck('2+ baños','si')}${ck('Cocina',o.coc||'si')}${ck('Lavadora',o.lav||'si')}${o.lic!==undefined?`<span class="chip ${o.lic.startsWith('VT')&&!o.lic.includes('(')?'ok':o.lic?'pend':'no'}">Licencia: ${o.lic?esc(o.lic):'no visible, preguntar'}</span>`:''}</div>
+   <div class="ck">${ck('Camas',o.fit)}${ck('2+ baños','si')}${o.parts?'<span class="chip ok">Cocina y lavadora en el apartamento</span>':ck('Cocina',o.coc||'si')+ck('Lavadora',o.lav||'si')}${o.lic!==undefined?`<span class="chip ${o.lic.startsWith('VT')&&!o.lic.includes('(')?'ok':o.lic?'pend':'no'}">Licencia: ${o.lic?esc(o.lic):'no visible, preguntar'}</span>`:''}</div>
    ${o.parts?partsHTML(o):''}
    <dl><dt>Camas</dt><dd>${esc(o.b)}</dd><dt>Transporte</dt><dd>${esc(o.t)}</dd><dt>Calificación</dt><dd>${esc(o.r)}</dd></dl>
    <p class="pro"><b>A favor:</b> ${esc(o.pro)}</p><p class="ojo"><b>Ojo:</b> ${esc(o.ojo)}</p>
@@ -819,7 +806,7 @@ $('hotels').innerHTML=STAYS.map(s=>`<div class="hotel" style="--c:${CITY[s.k].c}
    const mn=(d.minor||[]).map(a=>{let x=a[0],y=a[1],q='M'+(x*k).toFixed(1)+' '+y;for(let j=2;j<a.length;j+=2){x+=a[j];y+=a[j+1];q+='L'+(x*k).toFixed(1)+' '+y}return q}).join('');
    $('mbase').innerHTML=`<g class="pk">${d.parks.map(p=>`<path d="${pathOf(p,1)}"/>`).join('')}</g><path class="mn" d="${mn}"/><g class="rd">${d.roads.map(p=>`<path d="${pathOf(p)}"/>`).join('')}</g><g class="rv">${d.river.map(p=>`<path d="${pathOf(p)}"/>`).join('')}</g><g class="ml">${d.lines.filter(l=>okLine[c].test(l.r)).map(l=>`<g stroke="${col(l.c)}">${l.p.map(p=>`<path d="${pathOf(p)}"/>`).join('')}</g>`).join('')}</g>`;
    ST=d.st.map(([nm,x,y])=>[nm,...P(x,y)]);
-   $('mkey').innerHTML=`<span class="k h">${c==='mun'?'Alojamiento · una letra por dirección':'Alojamiento (número = puesto; precio en COP por noche por persona)'}</span><span class="k p">En el itinerario</span><span class="k s">Sugerencia que encaja</span>`+d.lines.filter(l=>okLine[c].test(l.r)).map(l=>`<span class="k l" style="--c:${col(l.c)}">${c==='rom'?'Metro ':'Línea '}${esc(l.r.replace(/^L/,''))}</span>`).join('');
+   $('mkey').innerHTML=`<span class="k h">${c==='mun'?'Número de opción · COP por noche por persona':'Alojamiento (número = puesto; precio en COP por noche por persona)'}</span><span class="k p">En el itinerario</span><span class="k s">Sugerencia que encaja</span>`+d.lines.filter(l=>okLine[c].test(l.r)).map(l=>`<span class="k l" style="--c:${col(l.c)}">${c==='rom'?'Metro ':'Línea '}${esc(l.r.replace(/^L/,''))}</span>`).join('');
    drawn=c;vb=null;$('mmsg').hidden=true;
   }
   if(!vb)fit();
@@ -865,22 +852,53 @@ $('hotels').innerHTML=STAYS.map(s=>`<div class="hotel" style="--c:${CITY[s.k].c}
 
    <circle cx="${x+dx}" cy="${y+dy}" r="14"/><text class="nb" x="${x+dx}" y="${y+dy+5}" font-size="14" text-anchor="middle">${k}</text></g>`);
   }
-  const priority=(p,i)=>sel==='p'+i?2:p.n==='Marienplatz'?1:0;
-  const pois=POI.mun.map((p,i)=>({p,i,pos:px(p),rank:priority(p,i)})).sort((a,b)=>b.rank-a.rank);
-  for(const {p,i,pos:[x,y]} of pois){
-   if(x<0||x>r.width||y<0||y>r.height)continue;
+  const addPlace=({p,i,pos:[x,y]})=>{
+   if(x<0||x>r.width||y<0||y>r.height)return;
    const on=sel==='p'+i;
-   if(!on&&!free(x-5,y-5,10,10))continue;
+   if(!on&&!free(x-5,y-5,10,10))return;
    place(x-7,y-7,14,14);
-   const name=p.n==='Marienplatz'||on?label(p.n,x,y,10):'';
-   labels.push({p,i,x,y,on,name});
-  }
+   labels.push({p,i,x,y,on,name:''});
+  };
+  const pois=POI.mun.map((p,i)=>({p,i,pos:px(p),main:!p.s||sel==='p'+i}));
+  pois.filter(o=>o.main).sort((a,b)=>(sel==='p'+b.i)-(sel==='p'+a.i)).forEach(addPlace);
+  for(const l of labels)l.name=label(l.p.label,l.x,l.y,10);
+  // Cada precio corresponde a la combinación completa. Se ancla en una de sus direcciones.
+  const L=LODGE.mun;
+  const prices=[];
+  L.list.forEach((o,i)=>{
+   if(chosen&&chosen!==o)return;
+   const key=o.priceAt||o.parts[0].key;
+   const pt=centers[key]||o.parts.map(p=>centers[p.key]).find(Boolean);
+   if(!pt)return;
+   const [x,y]=pt,rate=o.cop/nights(L)/6;
+   const w=84,h=26;
+   let best=null;
+   // Busca el hueco más cercano al marcador sin tapar otros precios ni los controles.
+   for(let dy=-196;dy<=196;dy+=7){
+    for(const dx of [0,-21,21,-42,42,-63,63,-84,84,-105,105]){
+     const left=Math.max(2,Math.min(r.width-w-2,x+dx-w/2)),top=y+dy-h/2;
+     if(top<2||top+h>r.height-2||!free(left-2,top-2,w+4,h+4))continue;
+     const score=Math.hypot(left+w/2-x,dy);
+     if(!best||score<best.score)best={left,top,score};
+    }
+   }
+   if(!best)return;
+   const {left,top}=best;
+   place(left,top,w,h);
+   const title=esc('Opción '+(i+1)+' · '+placeKeys(o)+' · '+money(rate)+' por noche por persona');
+   anchors.push(`<path d="M${x} ${y}L${left+w/2} ${top+h/2}" stroke="var(--wine)" stroke-width="1.5"/>`);
+   prices.push(`<g class="hm price" data-h="${i}" tabindex="0" role="button" aria-label="${title}" transform="translate(${left} ${top})"><title>${title}</title>
+    <rect width="${w}" height="${h}" rx="13" fill="var(--card)" stroke="var(--wine)" stroke-width="1"/>
+    <circle cx="13" cy="13" r="12"/><text class="nb" x="13" y="18" font-size="14" text-anchor="middle">${i+1}</text>
+    <text class="tg" x="28" y="17.5" font-size="12.5" style="stroke:none">${short(rate)}</text></g>`);
+  });
+  pois.filter(o=>!o.main).forEach(addPlace);
   if(chosen)for(const part of chosen.parts){
    const [x,y]=centers[part.key]||[-1,-1];
    if(x>0&&y>0&&x<r.width&&y<r.height)icons.push(`<g class="hm" pointer-events="none">${label(part.key+' · '+part.adults+' adultos',x,y,18,'tg')}</g>`);
   }
-  const places=labels.map(({p,i,x,y,on,name})=>`<g class="pm${p.s?' sug':''}${on?' on':''}" data-p="${i}" tabindex="0" role="button" aria-label="${esc(p.n)}"><title>${esc(p.n)}</title><circle cx="${x}" cy="${y}" r="${p.s?6:7}"/>${name||label(p.n,x,y,10)}</g>`).join('');
-  return `<g transform="translate(${vb.x} ${vb.y}) scale(${s})" stroke-width="3.5">${anchors.join('')}${places}${icons.join('')}</g>`;
+  const places=labels.map(({p,i,x,y,on,name})=>`<g class="pm${p.s?' sug':''}${on?' on':''}" data-p="${i}" tabindex="0" role="button" aria-label="${esc(p.n)}"><title>${esc(p.n)}</title><circle cx="${x}" cy="${y}" r="${p.s?6:7}"/>${name||label(p.label,x,y,10)}</g>`).join('');
+  return `<g transform="translate(${vb.x} ${vb.y}) scale(${s})" stroke-width="3.5">${anchors.join('')}${places}${icons.join('')}${prices.join('')}</g>`;
  }
  function munPanel(){
   const k=sel?.startsWith('l')?sel[1]:null;
@@ -889,7 +907,7 @@ $('hotels').innerHTML=STAYS.map(s=>`<div class="hotel" style="--c:${CITY[s.k].c}
     ${o.rec?'★ ':''}${esc(o.n)}<small><b>${placeKeys(o)}</b> · ${esc(o.z.split(' · ').pop())}</small>
     <small>${money(o.cop/12)} por noche y persona<br>Total del grupo · ${money(o.cop)}</small>
    </span></button></li>`).join('');
-  return `${k?`<button type="button" class="back" id="mback">← Todas las opciones</button><h3>${k} · ${esc(munPlaces[k].n)}</h3>`:'<p class="z">Elige una opción para ver sus alojamientos o toca una letra para filtrar la lista.</p>'}
+  return `${k?`<button type="button" class="back" id="mback">← Todas las opciones</button><h3>${k} · ${esc(munPlaces[k].n)}</h3>`:'<p class="z">Cada precio incluye hotel y apartamento. Toca el número para ver los dos lugares o una letra para filtrar.</p>'}
    <ol class="mlist">${rows}</ol>
    <h3 class="visits">Lugares de interés</h3><div class="places">${POI.mun.map((p,i)=>`<button type="button" data-p="${i}">${esc(p.n)}</button>`).join('')}</div>`;
  }
@@ -904,7 +922,7 @@ $('hotels').innerHTML=STAYS.map(s=>`<div class="hotel" style="--c:${CITY[s.k].c}
  }
  function marks(){if(!P||!vb)return;const r=svg.getBoundingClientRect();if(!r.width)return;
   vb.h=vb.w*r.height/r.width;const s=vb.w/r.width,L=LODGE[cur],nn=nights(L),near=vb.w<home.w*.45;
-  let h=`<g class="stn" style="stroke-width:${3*s}">${ST.map(([nm,x,y])=>`<circle cx="${x}" cy="${y}" r="${(near?3.2:2.4)*s}"/>${near&&(cur!=='mun'||!['München Hauptbahnhof','Marienplatz','Karlsplatz (Stachus)','Isartor','Sendlinger Tor','Odeonsplatz','Königsplatz'].includes(nm))?`<text x="${x+5*s}" y="${y+3.5*s}" font-size="${10.5*s}">${esc(nm)}</text>`:''}`).join('')}</g>`;
+  let h=`<g class="stn" style="stroke-width:${3*s}">${ST.map(([nm,x,y])=>`<circle cx="${x}" cy="${y}" r="${(near?3.2:2.4)*s}"/>${near&&(cur!=='mun'||!['München Hauptbahnhof','Marienplatz','Karlsplatz (Stachus)','Isartor','Sendlinger Tor','Odeonsplatz','Königsplatz'].includes(nm))?`<text x="${x+5*s}" y="${y+3.5*s}" font-size="${10.5*s}">${cur==='mun'?'Estación · ':''}${esc(nm)}</text>`:''}`).join('')}</g>`;
   if(cur==='mun')h+=munMarks(s,r);
   else{
   h+=`<g style="stroke-width:${3.5*s}">`+POI[cur].map((p,i)=>{const[x,y]=P(p.lon,p.lat);return `<g class="pm${p.s?' sug':''}${sel==='p'+i?' on':''}" data-p="${i}" tabindex="0" role="button" aria-label="${esc(p.n)}"><circle cx="${x}" cy="${y}" r="${(p.s?6:7.5)*s}"/><text x="${x+10*s}" y="${y+4.5*s}" font-size="${13*s}">${esc(p.n)}</text></g>`}).join('');
