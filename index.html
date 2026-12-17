@@ -138,6 +138,7 @@ td small{display:block;color:var(--mute);font-size:14px}
 .opt .pr{font-weight:700}
 .opt a.go{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:99px;background:var(--wine);color:#fff;text-decoration:none;font-weight:700}
 .opt a.go:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.chip.src{background:transparent;border:1px solid currentColor;opacity:.75;margin:0 6px 6px 0}
 .chip.rec{background:var(--wine);color:#fff;margin-bottom:6px}
 .chip.no{background:light-dark(#fde2e2,#3a1616);color:light-dark(#b42318,#ff8a80)}
 
@@ -283,7 +284,7 @@ footer p{margin:0}
 
 <section class="band alt" id="opciones"><div class="in">
   <h2>Dónde dormir: top 10 por ciudad</h2>
-  <p class="lede">Precios finales de Airbnb para sus fechas, en pesos colombianos y con comisiones e impuestos incluidos (consultados el 17 dic; cambian a diario). Todas estaban disponibles para sus fechas al consultarlas. Todas tienen 3 o más habitaciones (en Roma, al menos 4 camas en la zona turística), al menos 2 baños, cocina y lavadora, y están cerca del transporte. Ascensor en casi todas: donde falta confirmarlo, la ficha lo indica. Ordenadas de menor a mayor precio por noche por persona; la marcada como recomendada tiene la mejor relación calidad-precio.</p>
+  <p class="lede">Precios para sus fechas, en pesos colombianos y con comisiones e impuestos incluidos (consultados el 17 dic; cambian a diario). Todas estaban disponibles para sus fechas al consultarlas. Todas tienen 3 o más habitaciones (en Roma, al menos 4 camas en la zona turística), al menos 2 baños, cocina y lavadora, y están cerca del transporte. Ascensor en casi todas: donde falta confirmarlo, la ficha lo indica. Ordenadas de menor a mayor precio por noche por persona; la marcada como recomendada tiene la mejor relación calidad-precio.</p>
   <div class="bar2"><div class="filters" id="ctabs"></div><div class="filters" id="vtabs"></div></div>
   <div class="opts" id="opts" hidden></div>
   <div class="mapv" id="mapv">
@@ -404,7 +405,7 @@ const TAGS={'2026-12-30':'Papa','2027-01-03':'Real Madrid','2027-01-04':'Toledo'
 // Opciones de hospedaje. fit/kit/asc/tr: 'si' | 'par' | '?' | 'no'
 const LODGE={
  rom:{dates:['2026-12-28','2027-01-01'],
-  note:'<b>Precios finales de Airbnb en pesos colombianos para el 28 dic – 1 ene, 6 adultos, consultados el 17 dic 2026. Todos estaban disponibles para esas fechas.</b> Incluyen limpieza, comisión de Airbnb e impuestos: la tasa turística de Roma, que Airbnb cobra por persona y noche, ya está sumada. Todos están en la zona turística, entre Castel Sant\'Angelo, Termini, Plaza de España y el Circo Máximo, y todos tienen al menos 4 camas, 2 baños, cocina y lavadora. En esta zona casi no hay apartamentos de 4 habitaciones libres para fin de año: los pocos que hay cuestan más de $650 mil por noche por persona (los revisé también en Booking, Expedia y Vrbo a través de Holidu). Donde falta confirmar el ascensor, la ficha lo indica. Los precios cambian a diario y Nochevieja se agota rápido.',
+  note:'<b>Precios en pesos colombianos para el 28 dic – 1 ene, 6 adultos, consultados el 17 dic 2026. Todos estaban disponibles para esas fechas.</b> En los de Airbnb el precio es final: incluye limpieza, comisión e impuestos, con la tasa turística de Roma ya sumada. Todos están en la zona turística, entre Castel Sant\'Angelo, Termini, Plaza de España y el Circo Máximo, y todos tienen al menos 4 camas, 2 baños, cocina y lavadora. Hay 5 de Airbnb, con precio final exacto, y 5 de Booking, Italianway y otras plataformas, encontradas a través de Holidu: su precio es el que da el proveedor en euros para sus fechas, pasado a pesos y con la tasa turística estimada, así que hay que confirmarlo en el sitio. Los de 4 o más habitaciones solo están en otras plataformas. Donde falta confirmar el ascensor, la ficha lo indica. Los precios cambian a diario y Nochevieja se agota rápido.',
   list:[
   {n:'Cómodo apartamento con terraza en Monti',id:'53783176',lat:41.89499,lon:12.49474,cop:5952320,tax:528117,z:'Monti · 1,0 km de Piazza Venezia',
    b:'Hab. 1: king · Hab. 2: king · Hab. 3: king · sofá cama · 3 baños · terraza',fit:'par',t:'Metro Cavour (línea B) a la vuelta de la esquina; Coliseo y Termini a pie',r:'4,47',
@@ -418,24 +419,24 @@ const LODGE={
   {n:'Elegante apartamento junto a Trevi',id:'1522559540250369950',lat:41.90185,lon:12.48776,cop:7418578,tax:528117,asc:'?',z:'Trevi / Barberini · 0,8 km de Piazza Venezia',
    b:'2 dormitorios grandes, cada uno con su baño · 5 camas · sala con sofá cama',fit:'?',t:'Metro Barberini (línea A) a pocos minutos; Fontana di Trevi y Plaza de España a pie',r:'Nuevo, sin reseñas',
    pro:'Está en la mejor zona para caminar: Trevi, el Panteón y Plaza de España a pie. Cada dormitorio tiene su baño.',ojo:'Solo tiene 2 dormitorios y no tiene reseñas. No dice cómo están repartidas las camas ni si hay ascensor; la licencia no aparece.'},
-  {n:'Apartamento boutique en el Trastevere',id:'1105810824129278118',lat:41.8833,lon:12.47,cop:8119800,tax:528117,asc:'?',z:'Trastevere · 1,7 km de Piazza Venezia',
-   b:'3 dormitorios · 5 camas · 2 baños (distribución por confirmar)',fit:'?',t:'Tranvía 8 a Largo Argentina y buses; el centro a pie cruzando el río',r:'Nuevo, sin reseñas',
-   pro:'Está en Trastevere, el barrio más bonito para cenar y caminar de noche, y tiene 3 dormitorios.',ojo:'No tiene reseñas. Hay que confirmar las camas y si hay ascensor; en Trastevere casi todo es edificio antiguo.'},
   {n:'Apartamento en Cavour, Monti',id:'902619756611751054',rec:1,lat:41.8958,lon:12.4946,cop:8288064,tax:528117,z:'Monti / Cavour · 1,0 km de Piazza Venezia',
    b:'Hab. 1: doble · Hab. 2: doble · Hab. 3: doble + sofá cama · 2 baños',fit:'par',t:'Metro Cavour (línea B) a pocos pasos; Coliseo, Foros y Termini a pie',r:'4,67',
    pro:'Tiene ascensor confirmado y 3 dormitorios separados en plena zona del Coliseo, con metro al lado. Es el mejor equilibrio de la zona entre ubicación, comodidad para los abuelos y precio.',ojo:'No hay camas sencillas: son 3 dobles (más un sofá cama).'},
-  {n:'Ático en edificio histórico cerca de Via Veneto',id:'1628168961469798455',lat:41.90648,lon:12.49712,cop:9529580,tax:528117,z:'Barberini / Via Veneto · 1,7 km de Piazza Venezia',
-   b:'Hab. 1: doble + sencilla + sofá cama · Hab. 2: doble + sofá cama · sala: sofá cama · 2 baños',fit:'par',t:'Metro Barberini y Repubblica (línea A) a minutos; Termini y Villa Borghese a pie',r:'Nuevo, sin reseñas',
-   pro:'Es un último piso (5.º) con ascensor, en un edificio de época cerca de Villa Borghese.',ojo:'Solo tiene 2 dormitorios: alguien duerme en un sofá cama. No tiene reseñas.'},
-  {n:'Apartamentos Monti M18 con terraza',id:'1366489773473917887',lat:41.8981,lon:12.4906,cop:10391291,tax:528117,z:'Monti / Quirinal · 0,7 km de Piazza Venezia',
-   b:'Hab. 1: doble · Hab. 2: 2 sencillas · sofá cama en la sala · 2 baños · terraza',fit:'par',t:'Metro Cavour (línea B) y Repubblica (línea A) a pocos minutos; Trevi y el Coliseo a pie',r:'Nuevo, sin reseñas',
-   pro:'Está en un 5.º piso con ascensor y terraza, entre Trevi y el Coliseo.',ojo:'Solo tiene 2 dormitorios: una pareja duerme en el sofá cama de la sala. No tiene reseñas.'},
-  {n:'Campo de\' Fiori: la casa de Gemma',id:'1681223481440517089',lat:41.8962,lon:12.4715,cop:10992904,tax:528117,asc:'?',z:'Campo de\' Fiori · 0,9 km de Piazza Venezia',
-   b:'Hab. 1: 3 sencillas · Hab. 2: king · Hab. 3: 3 sencillas · 2 baños',fit:'par',t:'Tranvía 8 y buses en Largo Argentina (5 min); Navona, Panteón y Trastevere a pie',r:'4,8',
-   pro:'Es grande y luminoso, en pleno centro histórico, con muy buena calificación.',ojo:'Es un 2.º piso en un edificio histórico y no dice si hay ascensor. Solo hay 1 cama grande: la otra pareja juntaría 2 sencillas.'},
-  {n:'Apartamento con encanto en Trastevere, con azotea',id:'1552256474198850449',lat:41.8899,lon:12.476,cop:11053784,tax:528117,z:'Trastevere / Isla Tiberina · 0,9 km de Piazza Venezia',
-   b:'Hab. 1: queen + 2 sencillas · Hab. 2: 2 queen + 2 sencillas · 2 baños · azotea con vista',fit:'par',t:'Tranvía 8 y buses cerca; el Gueto, la Boca de la Verdad y el centro a pie',r:'5,0',
-   pro:'Tiene calificación perfecta, ascensor confirmado y una azotea con vista para ver los fuegos de Año Nuevo.',ojo:'Solo tiene 2 dormitorios: las 2 parejas no quedarían separadas de los hermanos. Es de los más caros.'}
+  {n:'Via Giulia: apartamento junto al Tíber',id:'53301397',lat:41.89895,lon:12.46574,cop:8299836,tax:528117,src:'WonderWhereToStay',eur:2062,ap:1,url:'https://www.holidu.es/d/53301397?checkin=2026-12-28&checkout=2027-01-01&adults=6',z:'Via Giulia / Campo de\' Fiori · 1,4 km de Piazza Venezia',
+   b:'Hab. 1: doble · Hab. 2: 2 sencillas · sofá cama doble · 2 baños',fit:'par',t:'Tranvía 8 y buses en Largo Argentina (10 min); Campo de\' Fiori, Navona y Trastevere a pie',r:'4,3/5 · 13 reseñas',
+   pro:'Está en Via Giulia, una de las calles más bonitas de Roma, con ascensor, lavadora y lavavajillas.',ojo:'Solo tiene 2 habitaciones: una pareja dormiría en el sofá cama doble.'},
+  {n:'iFlat Home with views: 4 habitaciones y 3 baños',id:'50426341',lat:41.89523,lon:12.49363,cop:13101568,tax:528117,src:'Booking.com',eur:3336,ap:1,url:'https://www.holidu.es/d/50426341?checkin=2026-12-28&checkout=2027-01-01&adults=6',z:'Monti / Coliseo · 0,9 km de Piazza Venezia',
+   b:'Hab. 1: king · Hab. 2: king · Hab. 3: king · Hab. 4: king · sofá cama · 3 baños · vista',fit:'par',t:'Metro Cavour (línea B) muy cerca; Coliseo y Foros a pie',r:'4,5/5 · 32 reseñas',
+   pro:'Tiene 4 habitaciones y 3 baños, con ascensor y lavadora, entre el Coliseo y el Quirinal. Cada uno tiene su cuarto.',ojo:'Las 4 camas son king: Stiven y su hermana no tendrían camas sencillas, pero sí cuarto propio.'},
+  {n:'B-STAY Via Ulpiano 47: 4 habitaciones',id:'67212703',lat:41.90475,lon:12.47148,cop:13550081,tax:528117,src:'Booking.com',eur:3455,ap:1,url:'https://www.holidu.es/d/67212703?checkin=2026-12-28&checkout=2027-01-01&adults=6',z:'Prati, junto al Palacio de Justicia · 1,4 km de Piazza Venezia',
+   b:'Hab. 1: king · Hab. 2: king · Hab. 3: king · Hab. 4: doble · 2 baños',fit:'par',t:'Navona y Castel Sant\'Angelo a pie cruzando el puente; metro Lepanto (línea A) a 10 min',r:'5,0/5 · 11 reseñas',
+   pro:'Tiene calificación perfecta, 4 habitaciones con ascensor y lavadora, a un puente de Piazza Navona.',ojo:'No hay camas sencillas, pero cada uno tiene su cuarto. Son 2 baños para 4 habitaciones.'},
+  {n:'Italianway Barberini 6 Opulentia: 150 m²',id:'49377170',lat:41.904394,lon:12.487887,cop:14224736,tax:528117,src:'Italianway',eur:3634,ap:1,url:'https://www.holidu.es/d/49377170?checkin=2026-12-28&checkout=2027-01-01&adults=6',z:'Barberini / Trevi · 1,0 km de Piazza Venezia',
+   b:'Hab. 1: doble · Hab. 2: doble · Hab. 3: doble · Hab. 4: doble + sofá cama · 2 baños',fit:'par',t:'Metro Barberini (línea A) a pocos minutos; Trevi y Plaza de España a pie',r:'4,3/5 · 11 reseñas',
+   pro:'Es un piso grande de 150 m² en un tercer piso de edificio elegante con ascensor, con 4 habitaciones y lavadora, entre Trevi y Plaza de España.',ojo:'No hay camas sencillas, pero cada uno tiene su cuarto. Es de los más caros.'},
+  {n:'iFlat Timeless Elegance: 5 habitaciones y 3 baños',id:'63403706',lat:41.90219,lon:12.495,cop:14473491,tax:528117,src:'Booking.com',eur:3700,ap:1,url:'https://www.holidu.es/d/63403706?checkin=2026-12-28&checkout=2027-01-01&adults=6',z:'Quirinal / Via Nazionale · 1,2 km de Piazza Venezia',
+   b:'Hab. 1: king · Hab. 2: king · Hab. 3: doble · Hab. 4: king · Hab. 5: sofá cama · 3 baños',fit:'par',t:'Metro Repubblica (línea A) y Termini a pie; Trevi a 10 min',r:'4,7/5 · 4 reseñas',
+   pro:'Tiene 5 habitaciones y 3 baños, con ascensor, lavadora y secadora: es el más amplio de la lista.',ojo:'Es el más caro y tiene pocas reseñas.'}
  ]},
  mad:{dates:['2027-01-01','2027-01-05'],
   note:'<b>Precios finales de Airbnb en pesos colombianos para el 1 – 5 ene, 6 adultos, consultados el 17 dic 2026. Todos estaban disponibles para esas fechas.</b> Incluyen limpieza, comisión de Airbnb e impuestos. Madrid no cobra tasa turística; algunos anfitriones suman el 10 % de IVA, que ya está en el total. Revisé los 56 pisos libres en Madrid para esas fechas con 3 habitaciones, 2 baños y cocina: <b>la mayoría son “alquiler de temporada”</b>, solo para trabajo o estudios con contrato, y los descarté. Aquí quedan los que tienen licencia turística (VT) y algunos sin registro visible, que están marcados para preguntar.',
@@ -606,12 +607,12 @@ $('hotels').innerHTML=STAYS.map(s=>`<div class="hotel" style="--c:${CITY[s.k].c}
  let cur='rom',view='map',sel=null;try{cur=localStorage.getItem('eu-c')||'rom';view=localStorage.getItem('eu-v2')||'map'}catch(e){}
  const nights=L=>Math.round((pd(L.dates[1])-pd(L.dates[0]))/864e5);
  const card=(o,i,inMap)=>{const L=LODGE[cur],[a,b]=L.dates,nn=nights(L);
-  return `<article class="opt${o.rec?' top':''}"><div class="hd"><span class="rk">${i+1}</span><div>${o.rec?'<span class="chip rec">Recomendada: mejor calidad-precio</span>':''}<h3>${esc(o.n)}</h3><div class="z">${esc(o.z)}</div></div></div>
+  return `<article class="opt${o.rec?' top':''}"><div class="hd"><span class="rk">${i+1}</span><div>${o.rec?'<span class="chip rec">Recomendada: mejor calidad-precio</span>':''}<span class="chip src">${o.src?esc(o.src)+' · vía Holidu':'Airbnb'}</span><h3>${esc(o.n)}</h3><div class="z">${esc(o.z)}</div></div></div>
    <div class="ck">${ck('Camas',o.fit)}${ck('2+ baños','si')}${ck('Cocina','si')}${ck('Ascensor',o.asc||'si')}${ck('Lavadora','si')}${o.lic!==undefined?`<span class="chip ${o.lic.startsWith('VT')&&!o.lic.includes('(')?'ok':o.lic?'pend':'no'}">Licencia: ${o.lic?esc(o.lic):'no visible, preguntar'}</span>`:''}</div>
    <dl><dt>Camas</dt><dd>${esc(o.b)}</dd><dt>Transporte</dt><dd>${esc(o.t)}</dd><dt>Calificación</dt><dd>${esc(o.r)}</dd></dl>
    <p class="pro"><b>A favor:</b> ${esc(o.pro)}</p><p class="ojo"><b>Ojo:</b> ${esc(o.ojo)}</p>
-   <div class="ft"><span class="pr"><b class="big">${money(o.cop/nn/6)}</b> por noche por persona<small><b>${money(o.cop)}</b> total ${nn} noches, con comisiones e impuestos · ${money(o.cop/nn)}/noche · ${money(o.cop/6)} por persona${o.tax?` · incluye ${money(o.tax)} de ${cur==='rom'?'tasa turística':'IVA'}`:''}</small></span>
-   <span class="bt">${inMap?'':`<button type="button" class="mapb" data-m="${i}">Ver en mapa</button>`}<a class="go" href="${esc(dated('https://www.airbnb.com.co/rooms/'+o.id,a,b))}" target="_blank" rel="noopener">Ver en Airbnb</a></span></div></article>`};
+   <div class="ft"><span class="pr"><b class="big">${money(o.cop/nn/6)}</b> por noche por persona<small><b>${money(o.cop)}</b> total ${nn} noches, ${o.ap?`aprox.: €${o.eur.toLocaleString('es-CO')} del proveedor (1 € ≈ $3.769) + tasa turística estimada; confirmar en el sitio`:'con comisiones e impuestos'} · ${money(o.cop/nn)}/noche · ${money(o.cop/6)} por persona${o.tax?` · incluye ${money(o.tax)} de ${cur==='rom'?'tasa turística':'IVA'}`:''}</small></span>
+   <span class="bt">${inMap?'':`<button type="button" class="mapb" data-m="${i}">Ver en mapa</button>`}<a class="go" href="${esc(o.url||dated('https://www.airbnb.com.co/rooms/'+o.id,a,b))}" target="_blank" rel="noopener">Ver en ${o.src?'Holidu':'Airbnb'}</a></span></div></article>`};
  const draw=()=>{const L=LODGE[cur],[a,b]=L.dates,city=CITY[cur].n,nn=nights(L);
   $('ctabs').innerHTML=Object.keys(LODGE).map(k=>`<button type="button" id="c-${k}" data-c="${k}" aria-pressed="${k===cur}">${CITY[k].n} · ${LODGE[k].list.length} opciones</button>`).join('');
   $('vtabs').innerHTML=[['cards','Fichas'],['map','Mapa']].map(([k,t])=>`<button type="button" id="v-${k}" data-v="${k}" aria-pressed="${k===view}">${t}</button>`).join('');
