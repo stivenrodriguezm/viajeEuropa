@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Europa 2026–2027</title>
-<meta name="claude:search" content="Página de viaje en grupo para un recorrido por Europa en invierno, de diciembre a enero,: ruta por ciudades, calendario día a día, vuelos, hoteles, actividades y lo que falta por reservar. Tiene una franja de ruta con las noches por ciudad, una cuenta regresiva, un calendario de colores y fichas comparativas de apartamentos por ciudad con precios, y un mapa dibujado con río, parques y líneas de metro donde se marcan los alojamientos y los puntos de interés. Es como un itinerario o planificador de viaje compartido.">
+<meta name="claude:search" content="Página de viaje en grupo para un recorrido por Europa en invierno, de diciembre a enero,: ruta por ciudades, calendario día a día, vuelos, hoteles, actividades y lo que falta por reservar. Tiene una franja de ruta con las noches por ciudad, una cuenta regresiva, un calendario de colores y fichas comparativas de apartamentos por ciudad con precios, y un mapa dibujado con calles, río, parques y líneas de metro donde se marcan los alojamientos y los puntos de interés. Es como un itinerario o planificador de viaje compartido.">
 <script>/* En el sitio público (GitHub Pages) solo se muestran: inicio, Calendario y Dónde dormir. Para mostrar todo, borren esta línea. */if(/github\.io$/.test(location.hostname))document.documentElement.classList.add('pub')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -138,6 +138,7 @@ td small{display:block;color:var(--mute);font-size:14px}
 .opt .pr{font-weight:700}
 .opt a.go{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:99px;background:var(--wine);color:#fff;text-decoration:none;font-weight:700}
 .opt a.go:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.chip.rec{background:var(--wine);color:#fff;margin-bottom:6px}
 .chip.no{background:light-dark(#fde2e2,#3a1616);color:light-dark(#b42318,#ff8a80)}
 
 /* sitio público: secciones ocultas por ahora */
@@ -157,6 +158,7 @@ td small{display:block;color:var(--mute);font-size:14px}
 .zb button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 20px Barlow,sans-serif;cursor:pointer}
 .zb button:focus-visible{outline:3px solid var(--wine)}
 .pk path{fill:light-dark(#d4e9c9,#1d3121);stroke:none}
+.mn{fill:none;stroke:light-dark(#e6dfd8,#2b252d);stroke-width:.6;vector-effect:non-scaling-stroke}
 .rd path{fill:none;stroke:light-dark(#dcd3ca,#3a323b);stroke-width:1.4;vector-effect:non-scaling-stroke}
 .rv path{fill:none;stroke:light-dark(#93c3ec,#2b5885);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 .ml path{fill:none;stroke-width:3.5;stroke-linecap:round;opacity:.8;vector-effect:non-scaling-stroke}
@@ -281,10 +283,10 @@ footer p{margin:0}
 
 <section class="band alt" id="opciones"><div class="in">
   <h2>Dónde dormir: top 10 por ciudad</h2>
-  <p class="lede">Precios finales de Airbnb para sus fechas, en pesos colombianos y con comisiones e impuestos incluidos (consultados el 16 dic; cambian a diario). Todas tienen 3 o más habitaciones, al menos 2 baños, cocina y ascensor, y están cerca del transporte. Ordenadas por calidad-precio: la número 1 es la recomendada.</p>
+  <p class="lede">Precios finales de Airbnb para sus fechas, en pesos colombianos y con comisiones e impuestos incluidos (consultados el 16 dic; cambian a diario). Todas tienen 3 o más habitaciones, al menos 2 baños y cocina, y están cerca del transporte. Ascensor en casi todas: donde falta confirmarlo, la ficha lo indica. Ordenadas de menor a mayor precio por noche por persona; la marcada como recomendada tiene la mejor relación calidad-precio.</p>
   <div class="bar2"><div class="filters" id="ctabs"></div><div class="filters" id="vtabs"></div></div>
-  <div class="opts" id="opts"></div>
-  <div class="mapv" id="mapv" hidden>
+  <div class="opts" id="opts" hidden></div>
+  <div class="mapv" id="mapv">
     <div class="mbox">
       <svg id="msvg" class="map" role="img" aria-label="Mapa de alojamientos y puntos de interés"><g id="mbase"></g><g id="mmark"></g></svg>
       <p class="mmsg" id="mmsg">Cargando mapa…</p>
@@ -404,70 +406,70 @@ const LODGE={
  rom:{dates:['2026-12-28','2027-01-01'],
   note:'<b>Precios finales de Airbnb en pesos colombianos para el 28 dic – 1 ene, 6 adultos, consultados el 16 dic 2026.</b> Incluyen limpieza, comisión de Airbnb e impuestos: la tasa turística de Roma, que Airbnb cobra por persona y noche, ya está sumada. Todos tienen ascensor, cocina y calefacción, y 3 o más habitaciones. Los precios cambian a diario y Nochevieja se agota rápido.',
   list:[
-  {n:'Departamento en la zona del Coliseo, 4 habitaciones',id:'1585764038887124506',lat:41.8898,lon:12.5004,cop:7177258,tax:528117,z:'Coliseo / San Giovanni · 1,6 km de Piazza Venezia',
-   b:'Hab. 1: doble + sencilla · Hab. 2: sencilla + doble pequeña · Hab. 3: doble · Hab. 4: sofá cama · 2 baños',fit:'si',t:'Metro Manzoni (línea A) a unos 500 m; Coliseo a 15 min caminando',r:'4,96 · 47 reseñas · Favorito',
-   pro:'Es la mejor combinación de precio, calificación y camas: cada pareja tiene su cuarto y Stiven y su hermana duermen separados.',ojo:'Tiene 2 baños para 6 personas.'},
-  {n:'Simon Vatican Garden House',id:'36931015',lat:41.90412,lon:12.44477,cop:6948554,tax:528117,z:'Prati / Vaticano · 3,2 km de Piazza Venezia',
-   b:'4 habitaciones, cada una con cama king o queen · 3 baños',fit:'si',t:'Metro Cipro (línea A) justo al lado: directo a Spagna, Barberini y Termini',r:'4,89 · 64 reseñas · Favorito',
-   pro:'Hay 4 habitaciones: cada pareja tiene la suya y Stiven y su hermana también. Tiene 3 baños y aire acondicionado, y el Vaticano queda a pie el día del Papa.',ojo:'Prati es tranquilo de noche y el centro histórico queda a 10–15 min en metro.'},
   {n:'Tuscolana Luxury Retreat',id:'1736149511000880131',lat:41.8609,lon:12.5583,cop:4758922,tax:440098,z:'Tuscolano (residencial) · 7,4 km de Piazza Venezia',
    b:'Hab. 1: doble · Hab. 2: doble · Hab. 3: sencilla · sofá cama en la sala · 2 baños',fit:'par',t:'Metro Lucio Sestio (línea A) a 100 m; 8 paradas a San Giovanni y 11 a Termini',r:'5,0 · 10 reseñas · Favorito',
-   pro:'Es el más barato de la lista, unos $2,4 millones COP menos que el primero. El metro está en la puerta y la línea A lleva directo a Spagna y al Vaticano.',ojo:'Queda lejos del centro (unos 25 min en metro) y en un barrio sin encanto para caminar de noche. Uno de los jóvenes dormiría en el sofá cama.'},
-  {n:'Amplio y céntrico, moderno apartamento',id:'5617252',lat:41.9119,lon:12.4601,cop:9366744,tax:528117,z:'Prati · 2,5 km de Piazza Venezia',
-   b:'Hab. 1: doble · Hab. 2: 2 sencillas · Hab. 3: doble + sencilla · sofá cama · 3 baños',fit:'si',t:'Metro Lepanto (línea A) a unos 300 m',r:'4,83 · 225 reseñas · Favorito',
-   pro:'Tiene exactamente las camas pedidas (2 dobles y 2 sencillas en cuartos aparte), 3 baños y es el que más reseñas acumula.',ojo:'Cuesta unos $2,2 millones COP más que el número 1.'},
-  {n:'Arte de vivir Garbatella: 3 habitaciones, 3 baños',id:'719641762681166016',lat:41.8669,lon:12.487,cop:5955987,tax:528117,z:'Garbatella · 3,3 km de Piazza Venezia',
-   b:'Hab. 1: doble · Hab. 2: doble + sofá cama · Hab. 3: doble · 3 baños',fit:'par',t:'Metro Garbatella (línea B) y tren Ostiense cerca; línea B directa al Coliseo',r:'4,7 · 79 reseñas',
-   pro:'Tiene 3 baños, buen precio y la línea B lleva al Coliseo en pocas paradas. Garbatella es un barrio con mucho carácter y restaurantes locales.',ojo:'No hay camas sencillas: los jóvenes compartirían una doble o uno usaría el sofá cama.'},
+   pro:'Es el más barato de la lista. El metro está en la puerta y la línea A lleva directo a Spagna y al Vaticano.',ojo:'Queda lejos del centro (unos 25 min en metro) y en un barrio sin encanto para caminar de noche. Uno de los jóvenes dormiría en el sofá cama.'},
   {n:'Vatican Meadows, para 7 personas',id:'53099839',lat:41.9195,lon:12.4573,cop:5899141,tax:440098,z:'Della Vittoria, cerca del Foro Itálico · 3,3 km de Piazza Venezia',
    b:'Hab. 1: 2 sencillas · Hab. 2: queen + sencilla · Hab. 3: 2 sencillas · 3 baños',fit:'par',t:'Bus a Piazzale Clodio; metro a 1,2 km (o 4 paradas de bus); taxi a 50 m',r:'4,82 · 134 reseñas · Favorito',
    pro:'Tiene muchas reseñas, 3 baños, está renovado y tiene buen precio.',ojo:'Solo hay 1 cama doble: la otra pareja dormiría en 2 sencillas. Queda más lejos del metro.'},
-  {n:'Rome@Home24, Santa María la Mayor',id:'1147698642733604596',lat:41.89703,lon:12.50321,cop:8083126,tax:528117,z:'Esquilino / Termini · 1,7 km de Piazza Venezia',
-   b:'3 suites con cama doble, cada una con baño propio y llave · 3 baños',fit:'par',t:'Metro Termini (líneas A y B) a 100 m',r:'5,0 · 19 reseñas · Favorito',
-   pro:'Cada pareja tiene suite con baño propio. Está en un 4.º piso con ascensor y tiene la mejor conexión de Roma: metro, buses y tren al aeropuerto.',ojo:'Stiven y su hermana compartirían una cama doble. La zona de Termini es menos agradable de noche.'},
-  {n:'RomeStyle: departamento Brunetti cerca de Piazza del Popolo',id:'1460143400338154509',lat:41.9093,lon:12.4747,cop:7619556,tax:528117,z:'Tridente / Piazza del Popolo · 1,6 km de Piazza Venezia',
-   b:'3 habitaciones con cama doble · 2 baños',fit:'par',t:'Metro Flaminio (línea A) a unos 10 min',r:'4,68 · 25 reseñas · Superanfitrión',
-   pro:'Está en la zona más elegante para caminar de noche (Via del Corso, Plaza de España, Popolo), en un 4.º piso con ascensor.',ojo:'Los jóvenes compartirían una cama doble.'},
-  {n:'El mejor alquiler: 3 habitaciones cerca del Coliseo',id:'902619756611751054',lat:41.8958,lon:12.4946,cop:8568627,tax:528117,z:'Monti / Cavour · 1,0 km de Piazza Venezia',
-   b:'Hab. 1: doble · Hab. 2: doble · Hab. 3: doble + sofá cama · 2 baños',fit:'par',t:'Metro Cavour (línea B) a pocos pasos; Coliseo a pie',r:'4,67 · 30 reseñas · Superanfitrión',
-   pro:'Es el más céntrico de la lista. Monti es el barrio más lindo para cenar y caminar, y el Coliseo y los Foros quedan a pie.',ojo:'No hay camas sencillas.'},
-  {n:'Amplio apartamento de 3 dormitorios con balcón junto al Vaticano',id:'1715054694071105457',lat:41.8988,lon:12.4525,cop:7496329,tax:528117,z:'Borgo / Aurelio, a 400 m de San Pedro · 2,5 km de Piazza Venezia',
-   b:'Hab. 1: doble · Hab. 2: doble · Hab. 3: doble · sofá cama en la sala · 2 baños · balcón',fit:'par',t:'Metro Valle Aurelia (línea A) a unos 800 m; buses a pocos pasos; San Pedro a pie',r:'4,82 · 56 reseñas',
-   pro:'Está a 5 min caminando de San Pedro, perfecto para la audiencia del Papa del 30 de diciembre. Tiene balcón y ascensor.',ojo:'No hay camas sencillas (los jóvenes compartirían una doble o uno usaría el sofá cama). La terraza común del 7.º piso se sube a pie.'}
+  {n:'Arte de vivir Garbatella: 3 habitaciones, 3 baños',id:'719641762681166016',rec:1,lat:41.8669,lon:12.487,cop:5955987,tax:528117,z:'Garbatella · 3,3 km de Piazza Venezia',
+   b:'Hab. 1: doble · Hab. 2: doble + sofá cama · Hab. 3: doble · 3 baños',fit:'par',t:'Metro Garbatella (línea B) y tren Ostiense cerca; línea B directa al Coliseo',r:'4,7 · 79 reseñas',
+   pro:'Tiene 3 baños, buen precio y la línea B lleva al Coliseo en pocas paradas. Garbatella es un barrio con mucho carácter y restaurantes locales.',ojo:'No hay camas sencillas: los jóvenes compartirían una doble o uno usaría el sofá cama.'},
+  {n:'La terraza de Paola, San Giovanni',id:'851214259347086058',lat:41.87806,lon:12.51713,cop:5966990,tax:528117,z:'San Giovanni / Appio · 3,5 km de Piazza Venezia',
+   b:'Hab. 1: doble · Hab. 2: 2 sencillas · Hab. 3: 2 sencillas · 2 baños · terraza',fit:'par',t:'Bus y metro cerca según el anuncio (zona de la línea A)',r:'4,48 · 33 reseñas',
+   pro:'Tiene ascensor confirmado (4.º piso) y una terraza grande. Es un barrio residencial con muchos restaurantes y bien conectado.',ojo:'Tiene una calificación más baja que el resto y solo 1 cama doble: la segunda pareja juntaría 2 sencillas.'},
+  {n:'Apartamento Superior Cozy Saint John, 3 dormitorios',id:'1767448192596701081',lat:41.8879,lon:12.5057,cop:6124691,tax:528117,asc:'?',z:'San Giovanni · 2,1 km de Piazza Venezia',
+   b:'Hab. 1: doble · Hab. 2: doble + doble pequeña · Hab. 3: queen · 2 baños',fit:'si',t:'Metro Manzoni y San Giovanni (línea A) a unos 300 m',r:'Nuevo, sin reseñas',
+   pro:'Cada pareja tiene su cuarto, y Stiven y su hermana tienen cada uno su cama en el tercero. Está en un edificio clásico de techos altos, con metro a 300 m.',ojo:'No tiene reseñas todavía y el anuncio no confirma ascensor: pregunten antes de reservar.'},
+  {n:'Monserrato: pasea a todas partes',id:'1840840640844215222',lat:41.8968,lon:12.4688,cop:6139361,tax:528117,asc:'?',z:'Centro histórico, junto a Campo de\' Fiori · 1,1 km de Piazza Venezia',
+   b:'Hab. 1: doble · Hab. 2: sencilla · Hab. 3: 2 sencillas · sofá cama · 2 baños',fit:'par',t:'Sin metro cerca; tranvía 8 y buses en Largo Argentina (unos 10 min). Todo el centro a pie',r:'Nuevo, sin reseñas',
+   pro:'Es la mejor ubicación para caminar de noche: Navona, Panteón, Campo de\' Fiori y Trastevere quedan a pie.',ojo:'Solo tiene 1 cama doble y no tiene reseñas. Es un edificio antiguo: confirmen si hay ascensor.'},
+  {n:'Nuevo apartamento con gran terraza, a 150 m del metro A',id:'1294938990721991242',lat:41.897,lon:12.4337,cop:6773835,tax:528117,asc:'par',z:'Aurelio / Cornelia · 4,0 km de Piazza Venezia',
+   b:'3 habitaciones · 4 camas · 2 baños (distribución por confirmar)',fit:'?',t:'Metro Cornelia (línea A) a 150 m: directo a Ottaviano, Spagna y Termini',r:'4,95',
+   pro:'Está muy bien calificado y solo hay 5 escalones hasta la puerta (primer piso), algo cómodo para los abuelos. Es una zona tranquila con acceso fácil al Vaticano.',ojo:'No tiene ascensor, aunque son solo 5 escalones. Hay que confirmar cómo están repartidas las camas.'},
+  {n:'Simon Vatican Garden House',id:'36931015',lat:41.90412,lon:12.44477,cop:6948554,tax:528117,z:'Prati / Vaticano · 3,2 km de Piazza Venezia',
+   b:'4 habitaciones, cada una con cama king o queen · 3 baños',fit:'si',t:'Metro Cipro (línea A) justo al lado: directo a Spagna, Barberini y Termini',r:'4,89 · 64 reseñas · Favorito',
+   pro:'Hay 4 habitaciones: cada pareja tiene la suya y Stiven y su hermana también. Tiene 3 baños y aire acondicionado, y el Vaticano queda a pie el día del Papa.',ojo:'Prati es tranquilo de noche y el centro histórico queda a 10–15 min en metro.'},
+  {n:'Museos Vaticanos con terraza',id:'1420863904107215597',lat:41.9119,lon:12.4543,cop:6988016,tax:528117,asc:'?',z:'Prati / Trionfale · 2,9 km de Piazza Venezia',
+   b:'Hab. 1: doble · Hab. 2: 2 sencillas · Hab. 3: 2 sencillas · 3 baños · terraza',fit:'par',t:'Metro Ottaviano (línea A) a unos 500 m; Museos Vaticanos a 700 m',r:'4,7',
+   pro:'Tiene 3 baños y terraza, y queda a pie del Vaticano para el día del Papa.',ojo:'Solo tiene 1 cama doble y el anuncio no confirma ascensor.'},
+  {n:'Departamento en la zona del Coliseo, 4 habitaciones',id:'1585764038887124506',lat:41.8898,lon:12.5004,cop:7177258,tax:528117,z:'Coliseo / San Giovanni · 1,6 km de Piazza Venezia',
+   b:'Hab. 1: doble + sencilla · Hab. 2: sencilla + doble pequeña · Hab. 3: doble · Hab. 4: sofá cama · 2 baños',fit:'si',t:'Metro Manzoni (línea A) a unos 500 m; Coliseo a 15 min caminando',r:'4,96 · 47 reseñas · Favorito',
+   pro:'Tiene muy buena calificación y las camas encajan: cada pareja tiene su cuarto y Stiven y su hermana duermen separados. Queda a 15 min caminando del Coliseo.',ojo:'Es el más caro de la lista y tiene 2 baños para 6 personas.'}
  ]},
  mad:{dates:['2027-01-01','2027-01-05'],
   note:'<b>Precios finales de Airbnb en pesos colombianos para el 1 – 5 ene, 6 adultos, consultados el 16 dic 2026.</b> Incluyen limpieza, comisión de Airbnb e impuestos. Madrid no cobra tasa turística; algunos anfitriones suman el 10 % de IVA, que ya está en el total. Revisé el registro de los 43 pisos con ascensor y cocina en Madrid: <b>la mayoría son “alquiler de temporada”</b>, solo para trabajo o estudios con contrato, y los descarté. Aquí quedan los que tienen licencia turística (VT) y algunos sin registro visible, que están marcados para preguntar.',
   list:[
+  {n:'Amplio piso en Chamberí by beBalmy',id:'1513150129092331582',lat:40.4363,lon:-3.7113,cop:2222493,tax:0,lic:'VT-18228 (pero pide contrato temporal)',z:'Chamberí / Ríos Rosas · 2,3 km de Sol',
+   b:'Hab. 1–3: 2 sencillas cada una · Hab. 4: sencilla · 2 baños',fit:'par',t:'Metro en Chamberí (Ríos Rosas, Canal)',r:'4,33 · 36 reseñas',
+   pro:'Cuesta menos de la cuarta parte que los demás y tiene 4 habitaciones.',ojo:'No hay camas dobles y la calificación es baja. Además, aunque muestra licencia, pide firmar un contrato temporal: pregunten si aceptan turistas.'},
+  {n:'Suites familiares elegantes en Via Monte',id:'1420879606151024243',lat:40.385,lon:-3.6714,cop:6955009,tax:632274,lic:'',z:'Puente de Vallecas · unos 4,4 km de Sol',
+   b:'Hab. 1: doble · Hab. 2: doble · Hab. 3: 1 cama · sofá cama · 2 baños',fit:'par',t:'Zona de la línea 1 de metro, directa a Atocha y Sol (unos 20 min)',r:'4,68 · 38 reseñas',
+   pro:'Es de los más baratos con 2 baños. Las 2 camas dobles están en cuartos separados y tiene secadora y aire acondicionado.',ojo:'Es un barrio residencial lejos del centro, la licencia no aparece en el anuncio (pregunten antes de reservar) y no dice de qué tamaño es la cama de la Hab. 3.'},
+  {n:'Gran Vía Signature: 3 habitaciones y 2 baños',id:'1826064369787418450',rec:1,lat:40.42378,lon:-3.70406,cop:7874813,tax:0,lic:'VT13065',z:'Gran Vía · 0,8 km de Sol',
+   b:'Hab. 1: 1 cama · Hab. 2: 2 sencillas · Hab. 3: doble · 2,5 baños',fit:'?',t:'Metro Gran Vía / Callao a pie',r:'Nuevo, sin reseñas',
+   pro:'Tiene licencia, la ubicación es céntrica y el precio es razonable para Gran Vía.',ojo:'No tiene reseñas todavía y el anuncio no dice de qué tamaño es la cama de la Hab. 1.'},
+  {n:'Apartamento moderno: 3 dormitorios, 2 baños',id:'1562372742627200746',lat:40.4276,lon:-3.6417,cop:8115766,tax:0,lic:'',asc:'?',z:'Ventas / El Carmen · 5,4 km de Sol',
+   b:'Hab. 1: king · Hab. 2: queen · Hab. 3: 2 sencillas · 2 baños',fit:'si',t:'Metro El Carmen (línea 5) muy cerca: directo a Gran Vía, Callao y Ópera (unos 20 min)',r:'4,95',
+   pro:'Tiene exactamente las camas pedidas y una calificación muy alta, y cuesta menos que los del centro.',ojo:'Queda lejos del centro. El anuncio no muestra licencia ni confirma ascensor: pregunten antes de reservar.'},
+  {n:'Chamberí: ático con terraza privada',id:'1731140445431317980',lat:40.434,lon:-3.7062,cop:8156475,tax:0,lic:'VT3384',z:'Chamberí · 1,9 km de Sol',
+   b:'Hab. 1: doble · Hab. 2: king · Hab. 3: doble · 2 baños · terraza',fit:'par',t:'Metro en Chamberí (varias líneas)',r:'Nuevo, sin reseñas',
+   pro:'Tiene licencia y terraza privada. Chamberí es un barrio tranquilo, bonito y muy madrileño.',ojo:'Los jóvenes compartirían una cama doble y no hay reseñas todavía.'},
+  {n:'Apartamento de lujo Sol–Gran Vía',id:'31983597',lat:40.41316,lon:-3.70166,cop:8185815,tax:0,lic:'',z:'Barrio de las Letras · 0,4 km de Sol',
+   b:'Hab. 1: 2 sencillas · Hab. 2: doble · Hab. 3: doble · sofá cama · 2 baños',fit:'si',t:'Metro Tirso de Molina y Antón Martín',r:'4,35 · 226 reseñas',
+   pro:'Tiene las camas exactas que piden (2 dobles y un cuarto con 2 sencillas) y es muy céntrico.',ojo:'Hay que subir unos 10 escalones antes del ascensor, lo que importa por los abuelos. La calificación es más baja y la licencia no aparece.'},
+  {n:'Espacio y confort en Salamanca',id:'1663132862442618075',lat:40.43631,lon:-3.67843,cop:8955986,tax:0,lic:'VT85963',z:'Barrio de Salamanca · 3,0 km de Sol',
+   b:'Hab. 1: doble · Hab. 2: sencilla · Hab. 3: doble · sofá cama · 2 baños',fit:'par',t:'Metro en el barrio (líneas 2, 4 y 5); Retiro cerca',r:'4,86 · 7 reseñas',
+   pro:'Tiene licencia y está en el barrio más elegante y seguro de Madrid, con las 2 camas dobles en cuartos separados.',ojo:'Solo hay 1 sencilla, así que el otro joven usaría el sofá cama. Tiene pocas reseñas.'},
+  {n:'Espectacular piso con inmensa terraza en Gran Vía',id:'2084773',lat:40.4193,lon:-3.7021,cop:9150362,tax:0,lic:'',z:'Gran Vía · 0,3 km de Sol',
+   b:'3 habitaciones con 2 sencillas cada una · sofá cama · 2 baños',fit:'par',t:'Frente al metro Gran Vía',r:'4,63 · 82 reseñas',
+   pro:'Tiene una ubicación inmejorable y una terraza grande. Está anunciado como apartamento con servicios.',ojo:'No hay camas dobles (las parejas tendrían que juntar 2 sencillas) y la licencia no aparece en el anuncio.'},
   {n:'Apartamento comfortable Atocha',id:'16446376',lat:40.40503,lon:-3.69363,cop:9993993,tax:908545,lic:'VT-2328',z:'Atocha / Delicias · 1,6 km de Sol',
    b:'Hab. 1: 2 sencillas · Hab. 2: doble · Hab. 3: 2 sencillas · 2 baños',fit:'par',t:'Metro Palos de la Frontera (L3) a 2 cuadras; Atocha (AVE a Toledo, metro L1) cerca',r:'4,96 · 360 reseñas · Favorito',
    pro:'Es el mejor valorado de Madrid y tiene licencia. Queda perfecto para el tren a Toledo del 4 de enero y cerca del Prado y del Retiro.',ojo:'Solo hay 1 cama doble.'},
   {n:'Apartamento de lujo y diseño en el centro, 3 habitaciones y 3 baños',id:'49921177',lat:40.41679,lon:-3.70928,cop:10334885,tax:939535,lic:'',z:'Centro, entre Sol y Ópera · 0,5 km de Sol',
    b:'Hab. 1: doble 180 cm · Hab. 2: 2 sencillas · Hab. 3: 2 sencillas · 3 baños',fit:'par',t:'Metro Sol y Ópera a pie; Plaza Mayor y Palacio Real a pocos minutos',r:'4,8 · 69 reseñas',
-   pro:'Tiene la ubicación ideal para caminar de noche y 3 baños.',ojo:'Solo hay 1 cama doble y la licencia no aparece en el anuncio: pregunten antes de reservar.'},
-  {n:'Gran Vía Signature: 3 habitaciones y 2 baños',id:'1826064369787418450',lat:40.42378,lon:-3.70406,cop:7874813,tax:0,lic:'VT13065',z:'Gran Vía · 0,8 km de Sol',
-   b:'Hab. 1: 1 cama · Hab. 2: 2 sencillas · Hab. 3: doble · 2,5 baños',fit:'?',t:'Metro Gran Vía / Callao a pie',r:'Nuevo, sin reseñas',
-   pro:'Tiene licencia, la ubicación es céntrica y el precio es razonable para Gran Vía.',ojo:'No tiene reseñas todavía y el anuncio no dice de qué tamaño es la cama de la Hab. 1.'},
-  {n:'Espacio y confort en Salamanca',id:'1663132862442618075',lat:40.43631,lon:-3.67843,cop:8955986,tax:0,lic:'VT85963',z:'Barrio de Salamanca · 3,0 km de Sol',
-   b:'Hab. 1: doble · Hab. 2: sencilla · Hab. 3: doble · sofá cama · 2 baños',fit:'par',t:'Metro en el barrio (líneas 2, 4 y 5); Retiro cerca',r:'4,86 · 7 reseñas',
-   pro:'Tiene licencia y está en el barrio más elegante y seguro de Madrid, con las 2 camas dobles en cuartos separados.',ojo:'Solo hay 1 sencilla, así que el otro joven usaría el sofá cama. Tiene pocas reseñas.'},
-  {n:'Chamberí: ático con terraza privada',id:'1731140445431317980',lat:40.434,lon:-3.7062,cop:8156475,tax:0,lic:'VT3384',z:'Chamberí · 1,9 km de Sol',
-   b:'Hab. 1: doble · Hab. 2: king · Hab. 3: doble · 2 baños · terraza',fit:'par',t:'Metro en Chamberí (varias líneas)',r:'Nuevo, sin reseñas',
-   pro:'Tiene licencia y terraza privada. Chamberí es un barrio tranquilo, bonito y muy madrileño.',ojo:'Los jóvenes compartirían una cama doble y no hay reseñas todavía.'},
-  {n:'Espectacular piso con inmensa terraza en Gran Vía',id:'2084773',lat:40.4193,lon:-3.7021,cop:9150362,tax:0,lic:'',z:'Gran Vía · 0,3 km de Sol',
-   b:'3 habitaciones con 2 sencillas cada una · sofá cama · 2 baños',fit:'par',t:'Frente al metro Gran Vía',r:'4,63 · 82 reseñas',
-   pro:'Tiene una ubicación inmejorable y una terraza grande. Está anunciado como apartamento con servicios.',ojo:'No hay camas dobles (las parejas tendrían que juntar 2 sencillas) y la licencia no aparece en el anuncio.'},
-  {n:'Apartamento de lujo Sol–Gran Vía',id:'31983597',lat:40.41316,lon:-3.70166,cop:8185815,tax:0,lic:'',z:'Barrio de las Letras · 0,4 km de Sol',
-   b:'Hab. 1: 2 sencillas · Hab. 2: doble · Hab. 3: doble · sofá cama · 2 baños',fit:'si',t:'Metro Tirso de Molina y Antón Martín',r:'4,35 · 226 reseñas',
-   pro:'Tiene las camas exactas que piden (2 dobles y un cuarto con 2 sencillas) y es muy céntrico.',ojo:'Hay que subir unos 10 escalones antes del ascensor, lo que importa por los abuelos. La calificación es más baja y la licencia no aparece.'},
-  {n:'Suites familiares elegantes en Via Monte',id:'1420879606151024243',lat:40.385,lon:-3.6714,cop:6955009,tax:632274,lic:'',z:'Puente de Vallecas · unos 4,4 km de Sol',
-   b:'Hab. 1: doble · Hab. 2: doble · Hab. 3: 1 cama · sofá cama · 2 baños',fit:'par',t:'Zona de la línea 1 de metro, directa a Atocha y Sol (unos 20 min)',r:'4,68 · 38 reseñas',
-   pro:'Es de los más baratos con 2 baños. Las 2 camas dobles están en cuartos separados y tiene secadora y aire acondicionado.',ojo:'Es un barrio residencial lejos del centro, la licencia no aparece en el anuncio (pregunten antes de reservar) y no dice de qué tamaño es la cama de la Hab. 3.'},
-  {n:'Amplio piso en Chamberí by beBalmy',id:'1513150129092331582',lat:40.4363,lon:-3.7113,cop:2222493,tax:0,lic:'VT-18228 (pero pide contrato temporal)',z:'Chamberí / Ríos Rosas · 2,3 km de Sol',
-   b:'Hab. 1–3: 2 sencillas cada una · Hab. 4: sencilla · 2 baños',fit:'par',t:'Metro en Chamberí (Ríos Rosas, Canal)',r:'4,33 · 36 reseñas',
-   pro:'Cuesta menos de la cuarta parte que los demás y tiene 4 habitaciones.',ojo:'No hay camas dobles y la calificación es baja. Además, aunque muestra licencia, pide firmar un contrato temporal: pregunten si aceptan turistas.'},
-  {n:'Ático penthouse de lujo en Castellana–Bernabéu',id:'33710054',lat:40.45771,lon:-3.69196,cop:13012219,tax:0,lic:'VT-4461 (también menciona temporada)',z:'Castellana / Bernabéu · 4,6 km de Sol',
-   b:'Hab. 1: 2 sencillas · Hab. 2: 2 sencillas · Hab. 3: doble · 2,5 baños',fit:'par',t:'Metro Santiago Bernabéu y Castellana',r:'4,94 · 150 reseñas · Favorito',
-   pro:'Queda al lado del Bernabéu para el partido del 3 de enero y tiene excelente calificación.',ojo:'Es el más caro de Madrid, solo tiene 1 cama doble y queda lejos del centro histórico.'}
+   pro:'Tiene la ubicación ideal para caminar de noche y 3 baños.',ojo:'Solo hay 1 cama doble y la licencia no aparece en el anuncio: pregunten antes de reservar.'}
  ]}
 };
 // ====== FIN DE DATOS ======
@@ -574,6 +576,12 @@ $('hotels').innerHTML=STAYS.map(s=>`<div class="hotel" style="--c:${CITY[s.k].c}
    {n:'Castel Sant\'Angelo',lat:41.9031,lon:12.4663,s:1,d:'Sugerencia: mié 30 dic',t:'De camino entre el Vaticano y el centro, cruzando el puente de los ángeles.'},
    {n:'Campo de\' Fiori',lat:41.8956,lon:12.4722,s:1,d:'Sugerencia: mar 29 dic',t:'Mercado por la mañana y ambiente de noche. Queda de paso hacia Trastevere.'},
    {n:'Mirador del Gianicolo',lat:41.8919,lon:12.4614,s:1,d:'Sugerencia: mar 29 dic',t:'La mejor vista de Roma, subiendo desde Trastevere. Ideal al atardecer.'},
+   {n:'Piazza Venezia y Capitolio',lat:41.8940,lon:12.4830,s:1,d:'Sugerencia: mar 29 dic',t:'Altar de la Patria (con mirador en la terraza) y la plaza del Capitolio de Miguel Ángel, entre el Foro y el centro. Queda de camino.'},
+   {n:'Boca de la Verdad y Circo Máximo',lat:41.8872,lon:12.4830,s:1,d:'Sugerencia: mar 29 dic',t:'A 10 min del Palatino, de camino a Trastevere. Hay fila corta en la Boca de la Verdad.'},
+   {n:'Santa María la Mayor',lat:41.8976,lon:12.4984,s:1,d:'Sugerencia: cualquier día',t:'Una de las 4 basílicas mayores, cerca de Termini. Entrada gratis.'},
+   {n:'San Juan de Letrán',lat:41.8859,lon:12.5057,s:1,d:'Sugerencia: cualquier día',t:'La catedral de Roma, junto al metro San Giovanni (línea A). Entrada gratis.'},
+   {n:'Villa Borghese y Galería Borghese',lat:41.9142,lon:12.4921,s:1,d:'Sugerencia: jue 31 dic',t:'Parque para caminar y mirador del Pincio sobre Piazza del Popolo. La galería exige reserva con horario.'},
+   {n:'Piazza del Popolo',lat:41.9107,lon:12.4763,s:1,d:'Sugerencia: jue 31 dic',t:'Bajando del Pincio al atardecer. Desde aquí empieza Via del Corso hasta Piazza Venezia.'},
    {n:'Termini · tren al aeropuerto',lat:41.9010,lon:12.5016,s:1,d:'Vie 1 ene',t:'Desde aquí sale el Leonardo Express a Fiumicino para el vuelo a Madrid, y también el bus del 28 dic desde el aeropuerto.'}
   ],
   mad:[
@@ -587,13 +595,19 @@ $('hotels').innerHTML=STAYS.map(s=>`<div class="hotel" style="--c:${CITY[s.k].c}
    {n:'Plaza Mayor y Mercado de San Miguel',lat:40.4155,lon:-3.7074,s:1,d:'Sugerencia: sáb 2 ene',t:'Queda entre Sol y el Palacio Real, así que entra en la misma mañana. El mercado es bueno para tapas.'},
    {n:'Templo de Debod',lat:40.4240,lon:-3.7178,s:1,d:'Sugerencia: sáb 2 ene · atardecer',t:'A 10 min del Palacio Real. Es el mejor atardecer de Madrid.'},
    {n:'Barrio de las Letras',lat:40.4146,lon:-3.6984,s:1,d:'Sugerencia: sáb 2 ene · noche',t:'Entre Sol y el Prado. Calles con tapas para cenar después del museo.'},
+   {n:'Plaza de Cibeles',lat:40.4193,lon:-3.6931,s:1,d:'Sugerencia: dom 3 ene',t:'Entre Gran Vía y el Retiro. El Palacio de Cibeles tiene mirador.'},
+   {n:'Puerta de Alcalá',lat:40.4200,lon:-3.6887,s:1,d:'Sugerencia: dom 3 ene',t:'En la entrada norte del Retiro; queda de paso.'},
+   {n:'Museo Thyssen',lat:40.4160,lon:-3.6949,s:1,d:'Sugerencia: sáb 2 ene',t:'Frente al Prado. Si les queda energía después del Prado o en otro día.'},
+   {n:'El Rastro',lat:40.4087,lon:-3.7074,s:1,d:'Sugerencia: dom 3 ene, mañana',t:'El mercadillo de los domingos en La Latina, hasta las 15:00. Encaja antes del Retiro y del partido.'},
+   {n:'Plaza de España',lat:40.4233,lon:-3.7122,s:1,d:'Sugerencia: sáb 2 ene',t:'Final de Gran Vía, entre el Palacio Real y el Templo de Debod.'},
+   {n:'Calle Serrano (rebajas)',lat:40.4256,lon:-3.6874,s:1,d:'Sugerencia: dom 3 o lun 4 ene',t:'La calle de compras del barrio de Salamanca para aprovechar las rebajas de enero.'},
    {n:'Museo Reina Sofía',lat:40.4086,lon:-3.6944,s:1,d:'Sugerencia: lun 4 ene',t:'Frente a Atocha (Guernica de Picasso). Encaja al volver de Toledo, pero confirmen el horario.'}
   ]};
- let cur='rom',view='cards',sel=null;try{cur=localStorage.getItem('eu-c')||'rom';view=localStorage.getItem('eu-v')||'cards'}catch(e){}
+ let cur='rom',view='map',sel=null;try{cur=localStorage.getItem('eu-c')||'rom';view=localStorage.getItem('eu-v2')||'map'}catch(e){}
  const nights=L=>Math.round((pd(L.dates[1])-pd(L.dates[0]))/864e5);
  const card=(o,i,inMap)=>{const L=LODGE[cur],[a,b]=L.dates,nn=nights(L);
-  return `<article class="opt${i===0?' top':''}"><div class="hd"><span class="rk">${i+1}</span><div><h3>${esc(o.n)}</h3><div class="z">${esc(o.z)}</div></div></div>
-   <div class="ck">${ck('Camas',o.fit)}${ck('2+ baños','si')}${ck('Cocina','si')}${ck('Ascensor','si')}${o.lic!==undefined?`<span class="chip ${o.lic.startsWith('VT')&&!o.lic.includes('(')?'ok':o.lic?'pend':'no'}">Licencia: ${o.lic?esc(o.lic):'no visible, preguntar'}</span>`:''}</div>
+  return `<article class="opt${o.rec?' top':''}"><div class="hd"><span class="rk">${i+1}</span><div>${o.rec?'<span class="chip rec">Recomendada: mejor calidad-precio</span>':''}<h3>${esc(o.n)}</h3><div class="z">${esc(o.z)}</div></div></div>
+   <div class="ck">${ck('Camas',o.fit)}${ck('2+ baños','si')}${ck('Cocina','si')}${ck('Ascensor',o.asc||'si')}${o.lic!==undefined?`<span class="chip ${o.lic.startsWith('VT')&&!o.lic.includes('(')?'ok':o.lic?'pend':'no'}">Licencia: ${o.lic?esc(o.lic):'no visible, preguntar'}</span>`:''}</div>
    <dl><dt>Camas</dt><dd>${esc(o.b)}</dd><dt>Transporte</dt><dd>${esc(o.t)}</dd><dt>Calificación</dt><dd>${esc(o.r)}</dd></dl>
    <p class="pro"><b>A favor:</b> ${esc(o.pro)}</p><p class="ojo"><b>Ojo:</b> ${esc(o.ojo)}</p>
    <div class="ft"><span class="pr"><b class="big">${money(o.cop/nn/6)}</b> por noche por persona<small><b>${money(o.cop)}</b> total ${nn} noches, con comisiones e impuestos · ${money(o.cop/nn)}/noche · ${money(o.cop/6)} por persona${o.tax?` · incluye ${money(o.tax)} de ${cur==='rom'?'tasa turística':'IVA'}`:''}</small></span>
@@ -606,7 +620,7 @@ $('hotels').innerHTML=STAYS.map(s=>`<div class="hotel" style="--c:${CITY[s.k].c}
   else drawMap();
   const q=encodeURIComponent(city);
   $('csearch').innerHTML=`Precios y disponibilidad cambian a diario. Búsquedas listas para ${city} del ${fd(a)} al ${fd(b)} (${nn} noches, 6 adultos): <a href="https://www.booking.com/searchresults.es.html?ss=${q}&checkin=${a}&checkout=${b}&group_adults=6&group_children=0&no_rooms=1&nflt=ht_id%3D201" target="_blank" rel="noopener">apartamentos en Booking</a> · <a href="https://www.airbnb.com/s/${q}/homes?checkin=${a}&checkout=${b}&adults=6&min_bedrooms=3&room_types%5B%5D=Entire%20home%2Fapt" target="_blank" rel="noopener">Airbnb con 3+ habitaciones</a>.`};
- const save=()=>{try{localStorage.setItem('eu-c',cur);localStorage.setItem('eu-v',view)}catch(e){}};
+ const save=()=>{try{localStorage.setItem('eu-c',cur);localStorage.setItem('eu-v2',view)}catch(e){}};
  $('ctabs').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;cur=t.dataset.c;sel=null;vb=null;save();draw()});
  $('vtabs').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;view=t.dataset.v;save();draw()});
  $('opts').addEventListener('click',e=>{const t=e.target.closest('[data-m]');if(!t)return;view='map';sel='h'+t.dataset.m;save();draw();$('vtabs').scrollIntoView({block:'start'})});
@@ -624,7 +638,8 @@ $('hotels').innerHTML=STAYS.map(s=>`<div class="hotel" style="--c:${CITY[s.k].c}
    if(!d){try{const r=await fetch(`map-${c}.json`);if(!r.ok)throw 0;d=MAP[c]=await r.json()}catch(e){$('mmsg').textContent='No se pudo cargar el mapa. Revisen la conexión y recarguen.';return}}
    if(c!==cur)return;
    const[s,w,n]=d.bbox,k=Math.cos((s+n)/2*Math.PI/180);P=(lon,lat)=>[(lon-w)*k*1e4,(n-lat)*1e4];
-   $('mbase').innerHTML=`<g class="pk">${d.parks.map(p=>`<path d="${pathOf(p,1)}"/>`).join('')}</g><g class="rd">${d.roads.map(p=>`<path d="${pathOf(p)}"/>`).join('')}</g><g class="rv">${d.river.map(p=>`<path d="${pathOf(p)}"/>`).join('')}</g><g class="ml">${d.lines.filter(l=>okLine[c].test(l.r)).map(l=>`<g stroke="${col(l.c)}">${l.p.map(p=>`<path d="${pathOf(p)}"/>`).join('')}</g>`).join('')}</g>`;
+   const mn=(d.minor||[]).map(a=>{let x=a[0],y=a[1],q='M'+(x*k).toFixed(1)+' '+y;for(let j=2;j<a.length;j+=2){x+=a[j];y+=a[j+1];q+='L'+(x*k).toFixed(1)+' '+y}return q}).join('');
+   $('mbase').innerHTML=`<g class="pk">${d.parks.map(p=>`<path d="${pathOf(p,1)}"/>`).join('')}</g><path class="mn" d="${mn}"/><g class="rd">${d.roads.map(p=>`<path d="${pathOf(p)}"/>`).join('')}</g><g class="rv">${d.river.map(p=>`<path d="${pathOf(p)}"/>`).join('')}</g><g class="ml">${d.lines.filter(l=>okLine[c].test(l.r)).map(l=>`<g stroke="${col(l.c)}">${l.p.map(p=>`<path d="${pathOf(p)}"/>`).join('')}</g>`).join('')}</g>`;
    ST=d.st.map(([nm,x,y])=>[nm,...P(x,y)]);
    $('mkey').innerHTML=`<span class="k h">Alojamiento (número = puesto; precio en COP por noche por persona)</span><span class="k p">En el itinerario</span><span class="k s">Sugerencia que encaja</span>`+d.lines.filter(l=>okLine[c].test(l.r)).map(l=>`<span class="k l" style="--c:${col(l.c)}">${c==='rom'?'Metro ':'Línea '}${esc(l.r.replace(/^L/,''))}</span>`).join('');
    drawn=c;vb=null;$('mmsg').hidden=true;
