@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Europa 2026–2027</title>
+<meta name="claude:search" content="Página de viaje en grupo para un recorrido por Europa en invierno: ruta por ciudades, calendario día a día, vuelos, hoteles, actividades y lo que falta por reservar. Tiene una franja de ruta con las noches por ciudad, una cuenta regresiva, un calendario de colores y fichas comparativas de apartamentos por ciudad con precios, y un mapa dibujado con río, parques y líneas de metro donde se marcan los alojamientos y los puntos de interés. Es como un itinerario o planificador de viaje compartido.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfaf7,#141016);--ink:light-dark(#1d1820,#f3eef2);--mute:light-dark(#6b6370,#a99fab);
+--card:light-dark(#fff,#1e1920);--line:light-dark(#e6e1e4,#332b34);
+--wine:#7d1d3f;--wine2:light-dark(#f6e8ed,#2a1620);--ok:#1f8a4c;--okbg:light-dark(#dff3e6,#123322);--pend:light-dark(#b45309,#f0a04b);--pendbg:light-dark(#fdf0dc,#3a2a14);
+--rom:#c8553d;--mad:#d99a10;--zur:#d62839;--ams:#ef7a1a;--mun:#2a6fdb;--par:#6c4bd1;--bog:#8a8a8a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Semi Condensed",Barlow,sans-serif;line-height:1.05;margin:0}
+h2{font-size:clamp(30px,4.4vw,44px);font-weight:800}
+h3{font-size:22px;font-weight:700}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.lede{color:var(--mute);max-width:68ch;margin:8px 0 24px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--wine);color:#fff}
+nav .in{display:flex;gap:4px;overflow-x:auto;padding:0 max(5vw,16px);scrollbar-width:none}
+nav a{flex:none;text-decoration:none;padding:14px 12px;font-weight:600;font-size:15px;border-bottom:3px solid transparent}
+nav a:hover,nav a:focus-visible{border-color:#fff;outline:none}
+
+/* hero */
+.hero{background:var(--wine);color:#fff;padding-top:clamp(28px,5vw,64px)}
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:flex-end}
+.hero h1{font-size:clamp(42px,7vw,76px);font-weight:800}
+.hero p{margin:10px 0 0;font-size:18px;opacity:.9}
+.count{text-align:right}
+.count b{display:block;font:800 clamp(56px,9vw,104px)/.9 "Barlow Semi Condensed",sans-serif}
+.count span{font-size:17px;opacity:.9}
+.route{margin-top:clamp(28px,4vw,48px);display:flex;gap:3px;align-items:stretch}
+.seg{flex-grow:var(--n);flex-basis:0;background:var(--c);border-radius:6px;padding:14px 12px 12px;min-height:150px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;text-decoration:none;position:relative}
+.seg:hover,.seg:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.seg strong{font:800 clamp(20px,2.6vw,30px)/1 "Barlow Semi Condensed",sans-serif;overflow-wrap:anywhere}
+.seg em{display:block;font-style:normal;font-size:14px;opacity:.92;margin-bottom:4px}
+.seg .nn{font:800 clamp(34px,4.5vw,54px)/1 "Barlow Semi Condensed",sans-serif}
+.seg .nn small{font-size:15px;font-weight:600;margin-left:4px}
+.seg.end{flex:0 0 auto;width:clamp(64px,9vw,110px);background:rgba(255,255,255,.14)}
+.seg.end strong{font-size:clamp(16px,2vw,22px)}
+.legs{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:16px;font-size:15px;opacity:.95}
+.legs span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;background:#7ee2a3}
+.legs span.p::before{background:transparent;border:2px solid #ffd08a}
+@media(max-width:700px){.route{flex-direction:column}.seg{min-height:0;flex-direction:row;align-items:center;flex-basis:auto}.seg.end{width:auto}.seg>div{display:flex;flex-direction:column}}
+
+/* status */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin-bottom:28px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.stat b{font:800 44px/1 "Barlow Semi Condensed",sans-serif}
+.stat b small{font-size:22px;color:var(--mute)}
+.stat p{margin:6px 0 10px;color:var(--mute)}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--ok)}
+.chip{display:inline-block;font-size:13px;font-weight:700;padding:2px 9px;border-radius:99px;white-space:nowrap}
+.chip.ok{background:var(--okbg);color:var(--ok)}
+.chip.pend{background:var(--pendbg);color:var(--pend)}
+.chip.idea{background:var(--line);color:var(--mute)}
+.todo{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:0 28px}
+.todo li{display:flex;gap:12px;align-items:baseline;padding:11px 0;border-bottom:1px solid var(--line)}
+.todo ul{list-style:none;margin:0;padding:0}
+.todo .w{flex:1}.todo .w small{display:block;color:var(--mute);font-size:14px}
+.todo .d{font-weight:700;font-size:14px;color:var(--mute);white-space:nowrap}
+.alert{background:var(--wine2);border-left:4px solid var(--wine);padding:14px 18px;border-radius:6px;margin:0 0 12px}
+.alert b{color:light-dark(var(--wine),#ff9fbd)}
+
+/* calendar */
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal .h{font-size:13px;font-weight:700;color:var(--mute);padding:0 4px 4px}
+.day{background:var(--card);border:1px solid var(--line);border-radius:8px;min-height:92px;padding:6px 8px;text-decoration:none;display:flex;flex-direction:column;gap:3px;position:relative;overflow:hidden}
+.day.out{opacity:.35;background:transparent}
+.day .n{font:700 20px/1 "Barlow Semi Condensed",sans-serif}
+.day .n small{font-size:13px;color:var(--mute);margin-left:3px;font-weight:600}
+.day .cty{font-size:13px;font-weight:700;color:#fff;border-radius:4px;padding:1px 6px;align-self:flex-start;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.day .tg{font-size:13px;color:var(--mute);line-height:1.25}
+.day.today{outline:3px solid var(--wine);outline-offset:-1px}
+.day[href]:hover,.day[href]:focus-visible{border-color:var(--ink)}
+@media(max-width:640px){.day{min-height:64px;padding:5px}.day .tg{display:none}.day .cty{font-size:13px;padding:1px 4px}}
+.key{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:14px;font-size:14px}
+.key span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+
+/* itinerary */
+.itin{border-top:2px solid var(--ink)}
+.row{display:grid;grid-template-columns:110px minmax(0,1fr);gap:18px;padding:18px 0;border-bottom:1px solid var(--line)}
+.row .dt b{display:block;font:800 46px/.9 "Barlow Semi Condensed",sans-serif}
+.row .dt span{font-size:15px;color:var(--mute);font-weight:600}
+.row h3{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row h3 i{width:12px;height:12px;border-radius:3px;background:var(--c);flex:none}
+.row ul{margin:8px 0 0;padding-left:20px}
+.row .note{margin:8px 0 0;font-size:15px;color:var(--mute)}
+.row .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.row.free ul{color:var(--mute);font-style:italic}
+.row.bday{background:light-dark(#fff6d9,#2b2510);margin-inline:-12px;padding-inline:12px;border-radius:8px}
+@media(max-width:560px){.row{grid-template-columns:68px minmax(0,1fr);gap:12px}.row .dt b{font-size:36px}}
+
+/* tables */
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:10px;overflow:hidden}
+th,td{text-align:left;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:14px;color:var(--mute);font-weight:700;background:light-dark(#f3f0f2,#251f27)}
+td small{display:block;color:var(--mute);font-size:14px}
+.blank{color:var(--mute);border-bottom:1px dashed var(--mute)}
+
+/* hotels */
+.hotels{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:12px}
+.hotel{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--c);border-radius:10px;padding:16px}
+.hotel .nn{font:800 40px/1 "Barlow Semi Condensed",sans-serif}
+.hotel .nn small{font-size:16px;color:var(--mute);font-weight:600;margin-left:4px}
+.hotel dl{margin:12px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 10px;font-size:15px}
+.hotel dt{color:var(--mute)}.hotel dd{margin:0}
+
+/* lodging options */
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px}
+.opt{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.opt.top{border:2px solid var(--wine)}
+.opt .hd{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start}
+.opt .rk{font:800 44px/.85 "Barlow Semi Condensed",sans-serif;color:light-dark(var(--wine),#ff9fbd)}
+.opt h3{font-size:21px}
+.opt .z{font-size:14px;color:var(--mute);margin-top:4px}
+.opt dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:5px 12px;font-size:15px}
+.opt dt{color:var(--mute)}.opt dd{margin:0}
+.ck{display:flex;flex-wrap:wrap;gap:6px}
+.opt .pro,.opt .ojo{margin:0;font-size:15px}
+.opt .pro b{color:var(--ok)}.opt .ojo b{color:var(--pend)}
+.opt .ft{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding-top:8px;border-top:1px solid var(--line)}
+.opt .pr{font-weight:700}
+.opt a.go{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:99px;background:var(--wine);color:#fff;text-decoration:none;font-weight:700}
+.opt a.go:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.chip.no{background:light-dark(#fde2e2,#3a1616);color:light-dark(#b42318,#ff8a80)}
+
+/* map */
+.bar2{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px}
+.mapv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:14px;align-items:start}
+.mapv[hidden],.opts[hidden]{display:none}
+@media(max-width:900px){.mapv{grid-template-columns:minmax(0,1fr)}}
+.mbox{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+#msvg{display:block;width:100%;height:clamp(420px,70vh,760px);touch-action:none;cursor:grab;background:light-dark(#f4f1ec,#1a161c);user-select:none}
+#msvg:active{cursor:grabbing}
+.mmsg{position:absolute;inset:0;display:grid;place-items:center;margin:0;color:var(--mute)}
+.mmsg[hidden]{display:none}
+.zb{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}
+.zb button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 20px Barlow,sans-serif;cursor:pointer}
+.zb button:focus-visible{outline:3px solid var(--wine)}
+.pk path{fill:light-dark(#d4e9c9,#1d3121);stroke:none}
+.rd path{fill:none;stroke:light-dark(#dcd3ca,#3a323b);stroke-width:1.4;vector-effect:non-scaling-stroke}
+.rv path{fill:none;stroke:light-dark(#93c3ec,#2b5885);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.ml path{fill:none;stroke-width:3.5;stroke-linecap:round;opacity:.8;vector-effect:non-scaling-stroke}
+#mmark text{paint-order:stroke;stroke:light-dark(#f4f1ec,#1a161c);stroke-linejoin:round;font-family:Barlow,sans-serif}
+.stn circle{fill:#fff;stroke:#555;stroke-width:1;vector-effect:non-scaling-stroke}
+.stn text{fill:var(--mute)}
+.pm,.hm{cursor:pointer;outline:none}
+.pm circle{fill:var(--ink);stroke:light-dark(#fff,#1a161c);stroke-width:2;vector-effect:non-scaling-stroke}
+.pm text{fill:var(--ink);font-weight:700}
+.pm.sug circle{fill:#d99a10}
+.pm.sug text{fill:light-dark(#7a4f00,#f2c35e);font-weight:600}
+.pm.on circle,.pm:focus-visible circle{stroke:var(--wine);stroke-width:4}
+.hm circle{fill:var(--wine);stroke:#fff;stroke-width:2.5;vector-effect:non-scaling-stroke}
+.hm.on circle{fill:light-dark(#1d1820,#ff9fbd)}
+.hm:focus-visible circle{stroke:#ffd166;stroke-width:4}
+.hm .nb{fill:#fff;font-weight:800;stroke:none!important}
+.hm.on .nb{fill:light-dark(#fff,#1d1820)}
+.hm .tg{fill:light-dark(var(--wine),#ff9fbd);font-weight:800}
+.mkey{display:flex;flex-wrap:wrap;gap:4px 14px;padding:10px 14px 0;font-size:14px}
+.k::before{content:"";display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.k.h::before{background:var(--wine)}.k.p::before{background:var(--ink)}.k.s::before{background:#d99a10}
+.k.l::before{background:var(--c);border-radius:2px;height:5px;width:16px;vertical-align:3px}
+.attr{margin:6px 14px 12px;font-size:13px;color:var(--mute)}
+.mpanel{max-height:clamp(420px,70vh,760px);overflow:auto}
+@media(max-width:900px){.mpanel{max-height:none}}
+.mlist{list-style:none;margin:0;padding:0;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.mlist button{width:100%;text-align:left;display:flex;gap:12px;align-items:center;min-height:56px;padding:8px 12px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:600 15px Barlow,sans-serif;cursor:pointer}
+.mlist li:last-child button{border-bottom:0}
+.mlist button:hover,.mlist button:focus-visible{background:var(--wine2);outline:none}
+.mlist small{display:block;color:var(--mute);font-size:14px;font-weight:500}
+.rk2{flex:none;width:30px;height:30px;border-radius:50%;background:var(--wine);color:#fff;display:grid;place-items:center;font-weight:800}
+.back{min-height:44px;border:0;background:none;color:light-dark(var(--wine),#ff9fbd);font:700 15px Barlow,sans-serif;cursor:pointer;padding:0 0 6px}
+.poi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px}
+.poi h3{margin:10px 0 4px}.poi p{margin:6px 0 0}
+.opt .big{font:800 30px/1 "Barlow Semi Condensed",sans-serif;color:light-dark(var(--wine),#ff9fbd)}
+.opt .pr small{display:block;font-weight:400;color:var(--mute);font-size:14px;margin-top:4px}
+.opt .bt{display:flex;gap:8px;flex-wrap:wrap}
+.mapb{min-height:44px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:none;color:var(--ink);font:600 15px Barlow,sans-serif;cursor:pointer}
+.mapb:focus-visible{outline:3px solid var(--wine)}
+
+/* activities */
+.acts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.act{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:6px}
+.act .m{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:14px;color:var(--mute);font-weight:600}
+.act .m i{font-style:normal;display:inline-flex;align-items:center;gap:6px}
+.act .m i::before{content:"";width:10px;height:10px;border-radius:3px;background:var(--c)}
+.act p{margin:0;font-size:15px;color:var(--mute)}
+.act a{font-weight:700;color:light-dark(var(--wine),#ff9fbd)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.filters button{font:600 15px Barlow,sans-serif;min-height:44px;padding:0 16px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.filters button:focus-visible{outline:3px solid var(--wine);outline-offset:2px}
+
+/* info */
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px}
+.info div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.info h3{font-size:20px;margin-bottom:8px}
+.info p,.info ul{margin:0;font-size:15px}.info ul{padding-left:18px}
+.wx{display:grid;gap:8px;margin-top:4px}
+.wx div{border:0;padding:0;background:none;display:grid;grid-template-columns:86px minmax(0,1fr) 72px;gap:8px;align-items:center;font-size:15px}
+.wx .t{height:10px;position:relative;background:var(--line);border-radius:5px}
+.wx .t i{position:absolute;top:0;bottom:0;border-radius:5px;background:linear-gradient(90deg,#4f9be8,#e8834f)}
+footer{background:var(--wine);color:#fff;font-size:15px}
+footer p{margin:0}
+.alt{background:light-dark(#f3eff1,#1a151c)}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:calc(8em + 12px);text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-weight:600}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header class="hero band">
+  <div class="in">
+    <div class="top">
+      <div>
+        <h1>Europa 2026–2027</h1>
+        <p>27 dic – 14 ene · 6 adultos · Italia, España, Suiza, Países Bajos y Alemania</p>
+      </div>
+      <div class="count" id="count"><b>–</b><span>días para salir</span></div>
+    </div>
+    <div class="route" id="route"></div>
+    <div class="legs" id="legs"></div>
+  </div>
+</header>
+
+<nav aria-label="Secciones"><div class="in">
+  <a href="#pendientes">Pendientes</a><a href="#calendario">Calendario</a><a href="#itinerario">Itinerario</a><a href="#vuelos">Vuelos y trenes</a><a href="#hoteles">Hoteles</a><a href="#opciones">Dónde dormir</a><a href="#actividades">Actividades</a><a href="#info">Info útil</a>
+</div></nav>
+
+<section class="band" id="pendientes"><div class="in">
+  <h2>Faltan los hoteles y casi todas las entradas</h2>
+  <p class="lede">Lo único comprado hasta ahora son los 5 vuelos entre ciudades. Esto es lo que queda, ordenado por fecha.</p>
+  <div class="stats" id="stats"></div>
+  <div id="alerts"></div>
+  <div class="todo" id="todo"></div>
+</div></section>
+
+<section class="band alt" id="calendario"><div class="in">
+  <h2>Calendario</h2>
+  <p class="lede">19 días, 17 noches de hotel. Toca un día para ver el detalle.</p>
+  <div class="cal" id="cal"></div>
+  <div class="key" id="key"></div>
+</div></section>
+
+<section class="band" id="itinerario"><div class="in">
+  <h2>Itinerario día a día</h2>
+  <p class="lede">Plan tentativo: actividades por confirmar salvo las marcadas como compradas.</p>
+  <div class="itin" id="itin"></div>
+</div></section>
+
+<section class="band alt" id="vuelos"><div class="in">
+  <h2>Vuelos y trenes</h2>
+  <p class="lede">Los espacios subrayados son para llenar con la aerolínea, horario y código de reserva de cada compra.</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>Fecha</th><th>Trayecto</th><th>Detalles</th><th>Estado</th></tr></thead><tbody id="flights"></tbody></table></div>
+</div></section>
+
+<section class="band" id="hoteles"><div class="in">
+  <h2>Hoteles: 5 ciudades, ninguno reservado</h2>
+  <p class="lede">Noches calculadas desde el itinerario. Para 6 adultos conviene buscar apartamento o 3 habitaciones dobles.</p>
+  <div class="hotels" id="hotels"></div>
+</div></section>
+
+<section class="band alt" id="opciones"><div class="in">
+  <h2>Dónde dormir: top 10 por ciudad</h2>
+  <p class="lede">Solo opciones con precio real para sus fechas. Todas tienen 3 o más habitaciones, cocina y ascensor, y están cerca del transporte. Ordenadas por calidad-precio: la número 1 es la recomendada.</p>
+  <div class="bar2"><div class="filters" id="ctabs"></div><div class="filters" id="vtabs"></div></div>
+  <div class="alert" id="cnote"></div>
+  <div class="opts" id="opts"></div>
+  <div class="mapv" id="mapv" hidden>
+    <div class="mbox">
+      <svg id="msvg" class="map" role="img" aria-label="Mapa de alojamientos y puntos de interés"><g id="mbase"></g><g id="mmark"></g></svg>
+      <p class="mmsg" id="mmsg">Cargando mapa…</p>
+      <div class="zb"><button type="button" id="mzin" aria-label="Acercar">+</button><button type="button" id="mzout" aria-label="Alejar">−</button><button type="button" id="mhome" aria-label="Centrar">⌂</button></div>
+      <div class="mkey" id="mkey"></div>
+      <p class="attr">Arrastra para moverte, usa la rueda o pellizca para hacer zoom. Airbnb muestra la ubicación aproximada (unos cientos de metros) hasta reservar. Datos del mapa © colaboradores de OpenStreetMap.</p>
+    </div>
+    <div class="mpanel" id="mpanel"></div>
+  </div>
+  <p class="lede" id="csearch" style="margin-top:20px"></p>
+</div></section>
+
+<section class="band alt" id="actividades"><div class="in">
+  <h2>Actividades y entradas</h2>
+  <p class="lede">Las del itinerario más las ideas sueltas del documento (ópera, Barcelona).</p>
+  <div class="filters" id="filters"></div>
+  <div class="acts" id="acts"></div>
+</div></section>
+
+<section class="band" id="info"><div class="in">
+  <h2>Info útil</h2>
+  <p class="lede">Datos generales para el grupo. Verifiquen requisitos de entrada antes de salir.</p>
+  <div class="info">
+    <div><h3>Documentos</h3><ul><li>Pasaporte vigente (mín. 3 meses después del regreso).</li><li>Colombianos entran al espacio Schengen sin visa hasta 90 días; Suiza también es Schengen.</li><li>Revisar si el permiso ETIAS ya es obligatorio en sus fechas (estaba previsto para finales de 2026).</li><li>Seguro de viaje con cobertura médica: muy recomendado.</li></ul></div>
+    <div><h3>Dinero</h3><ul><li>Euro (EUR) en Italia, España, Países Bajos y Alemania.</li><li>Franco suizo (CHF) en Zúrich; muchos lugares aceptan tarjeta.</li><li>En Países Bajos algunas tiendas no aceptan tarjetas de crédito extranjeras: llevar débito o efectivo.</li></ul></div>
+    <div><h3>Emergencias</h3><ul><li><b>112</b> funciona en todos los países del viaje.</li><li>Suiza: 117 policía, 144 ambulancia.</li><li>Embajada / consulado de Colombia: anotar dirección en cada país.</li></ul></div>
+    <div><h3>Hora y enchufes</h3><ul><li>Europa central = Bogotá <b>+6 horas</b> en invierno.</li><li>Enchufes tipo C/F (dos patas redondas). Suiza usa tipo J, pero el tipo C delgado entra.</li><li>Llevar adaptador universal.</li></ul></div>
+    <div><h3>Clima (aprox., promedios dic–ene)</h3><div class="wx" id="wx"></div></div>
+    <div><h3>Fechas especiales</h3><ul><li>31 dic: Nochevieja en Roma.</li><li>1 ene: festivo, muchos museos cerrados.</li><li>6 ene: Reyes, festivo en España e Italia (ya estarán en Suiza).</li><li>12 ene: cumpleaños de Danna en Múnich.</li></ul></div>
+  </div>
+</div></section>
+
+<footer class="band"><div class="in">
+  <p>Página del grupo · Fuente: documento “Itinerario Europa Diciembre 2026 – Enero 2027 (6 Adultos)”. Para actualizar algo, cambien los datos al inicio del script de esta página.</p>
+</div></footer>
+
+<script>
+{
+// ====== DATOS DEL VIAJE: actualizar aquí ======
+const CITY={
+  bog:{n:'Bogotá',c:'var(--bog)'},rom:{n:'Roma',c:'var(--rom)'},mad:{n:'Madrid',c:'var(--mad)'},
+  zur:{n:'Zúrich',c:'var(--zur)'},ams:{n:'Ámsterdam',c:'var(--ams)'},mun:{n:'Múnich',c:'var(--mun)'},par:{n:'París',c:'var(--par)'}
+};
+// Estancias (check-in → check-out)
+const STAYS=[
+  {k:'rom',in:'2026-12-28',out:'2027-01-01',hotel:'',addr:'',conf:'',ok:false},
+  {k:'mad',in:'2027-01-01',out:'2027-01-05',hotel:'',addr:'',conf:'',ok:false},
+  {k:'zur',in:'2027-01-05',out:'2027-01-08',hotel:'',addr:'',conf:'',ok:false},
+  {k:'ams',in:'2027-01-08',out:'2027-01-10',hotel:'',addr:'',conf:'',ok:false},
+  {k:'mun',in:'2027-01-10',out:'2027-01-14',hotel:'',addr:'',conf:'',ok:false}
+];
+// Vuelos y trenes
+const LEGS=[
+  {d:'2026-12-27',a:'bog',b:'rom',m:'Vuelo',info:'Air Europa · sale 21:35, llega 17:25 del 28 dic',conf:'',ok:true,note:'Confirmar si hay escala'},
+  {d:'2027-01-01',a:'rom',b:'mad',m:'Vuelo',info:'',conf:'',ok:true},
+  {d:'2027-01-05',a:'mad',b:'zur',m:'Vuelo',info:'',conf:'',ok:true},
+  {d:'2027-01-08',a:'zur',b:'ams',m:'Vuelo',info:'',conf:'',ok:true},
+  {d:'2027-01-10',a:'ams',b:'mun',m:'Vuelo',info:'',conf:'',ok:true},
+  {d:'2027-01-14',a:'mun',b:'par',m:'Tren',info:'',conf:'',ok:false},
+  {d:'',a:'par',b:'bog',m:'Vuelo de regreso',info:'Sin definir en el plan',conf:'',ok:false}
+];
+// Actividades: st = ok | pend | idea
+const ACTS=[
+  {d:'2026-12-28',k:'rom',t:'Paseo nocturno: Fontana di Trevi y Panteón',st:'free',p:'Gratis, sin reserva.'},
+  {d:'2026-12-29',k:'rom',t:'Coliseo, Foro Romano y Palatino',st:'pend',p:'Entrada con horario; se agota en temporada alta.'},
+  {d:'2026-12-29',k:'rom',t:'Trastevere',st:'free',p:'Paseo y cena.'},
+  {d:'2026-12-29',k:'rom',t:'Reclamar tickets de la audiencia papal',st:'pend',p:'Se recogen el día anterior en el Portón de Bronce (Vaticano).'},
+  {d:'2026-12-30',k:'rom',t:'Audiencia general del Papa · 09:00',st:'pend',p:'Aula Pablo VI. Entradas gratuitas, se solicitan con anticipación.'},
+  {d:'2026-12-30',k:'rom',t:'Basílica de San Pedro y Museos Vaticanos',st:'pend',p:'Museos con entrada con horario; Basílica gratis.'},
+  {d:'2026-12-31',k:'rom',t:'Nochevieja en Roma',st:'pend',p:'Si es cena especial, reservar restaurante.'},
+  {d:'2027-01-02',k:'mad',t:'Puerta del Sol y Palacio Real',st:'pend',p:'Palacio Real con entrada; mañana.'},
+  {d:'2027-01-02',k:'mad',t:'Museo del Prado',st:'pend',p:'Tarde. Rebajas de invierno en la ciudad.'},
+  {d:'2027-01-03',k:'mad',t:'Partido del Real Madrid · Santiago Bernabéu',st:'pend',p:'Confirmar que haya partido en casa esa fecha.',l:'https://www.realmadrid.com/es-ES/entradas?filter-tickets=vip;general&filter-football=primer-equipo-masculino'},
+  {d:'2027-01-03',k:'mad',t:'Retiro y Gran Vía',st:'free',p:'Paseo.'},
+  {d:'2027-01-04',k:'mad',t:'Toledo en AVE (ida y vuelta)',st:'pend',p:'33 min de tren. Catedral y Judería.'},
+  {d:'2027-01-08',k:'ams',t:'Rijksmuseum',st:'pend',p:'Mañana.'},
+  {d:'2027-01-08',k:'ams',t:'Museo Van Gogh',st:'pend',p:'Tarde. Solo venta online con horario.'},
+  {d:'2027-01-08',k:'ams',t:'Crucero por los canales',st:'pend',p:''},
+  {d:'2027-01-09',k:'ams',t:'Casa de Ana Frank',st:'pend',p:'Solo online; las entradas se agotan rápido. Comprar ya.'},
+  {d:'2027-01-09',k:'ams',t:'Zaanse Schans',st:'free',p:'Molinos; tren o bus desde Ámsterdam.'},
+  {d:'2027-01-10',k:'mun',t:'Hofbräuhaus y Viktualienmarkt',st:'free',p:'Ambiente bávaro.'},
+  {d:'2027-01-11',k:'mun',t:'Castillo de Neuschwanstein',st:'pend',p:'Entradas con horario online. Bayern-Ticket para tren y bus: cubre máx. 5 personas, para 6 se necesitan 2.'},
+  {d:'2027-01-12',k:'mun',t:'Recorrido por Múnich y cumpleaños de Danna',st:'pend',p:'Reservar cena de cumpleaños.'},
+  {d:'2027-01-13',k:'mun',t:'Partido del Bayern Múnich · Allianz Arena',st:'pend',p:'Confirmar calendario: en enero puede haber pausa de invierno.'},
+  {d:'',k:'',t:'Ópera o teatro',st:'idea',p:'Idea sin día ni ciudad asignados.'},
+  {d:'',k:'',t:'Barcelona',st:'idea',p:'Idea sin día asignado; no está en la ruta actual.'}
+];
+// Días
+const DAYS=[
+  ['2026-12-27',['bog','rom'],'Salida de Bogotá','Vuelo nocturno Air Europa (21:35 – 17:25 del día siguiente).','Inicio etapa Italia'],
+  ['2026-12-28',['rom'],'Llegada a Roma','Llegada, traslado al hotel y paseo nocturno por Fontana di Trevi y Panteón.'],
+  ['2026-12-29',['rom'],'Roma antigua','Coliseo, Foro Romano, Palatino y Trastevere.|Reclamar tickets del Papa.'],
+  ['2026-12-30',['rom'],'Vaticano','Audiencia general del Papa 09:00 (Aula Pablo VI).|Basílica y Museos Vaticanos.'],
+  ['2026-12-31',['rom'],'Nochevieja','Nochevieja en Roma.'],
+  ['2027-01-01',['rom','mad'],'Roma → Madrid','Vuelo a Madrid.','Inicio etapa España'],
+  ['2027-01-02',['mad'],'Madrid clásico','Puerta del Sol y Palacio Real (mañana).|Museo del Prado (tarde).|Rebajas de invierno.'],
+  ['2027-01-03',['mad'],'Fútbol en Madrid','Retiro y Gran Vía.|Partido del Real Madrid en el Santiago Bernabéu.'],
+  ['2027-01-04',['mad'],'Toledo','Excursión en AVE ida y vuelta (33 min): Catedral y Judería.'],
+  ['2027-01-05',['mad','zur'],'Madrid → Zúrich','Vuelo de España a Suiza.','Inicio etapa Suiza'],
+  ['2027-01-06',['zur'],'Zúrich',''],
+  ['2027-01-07',['zur'],'Zúrich',''],
+  ['2027-01-08',['zur','ams'],'Zúrich → Ámsterdam','Rijksmuseum (mañana), Museo Van Gogh (tarde) y crucero por canales.'],
+  ['2027-01-09',['ams'],'Ámsterdam','Casa de Ana Frank.|Zaanse Schans.'],
+  ['2027-01-10',['ams','mun'],'Ámsterdam → Múnich','Cervecería Hofbräuhaus, Viktualienmarkt y ambiente bávaro.'],
+  ['2027-01-11',['mun'],'Neuschwanstein','Excursión en tren y bus (Bayern-Ticket) al castillo en los Alpes.'],
+  ['2027-01-12',['mun'],'Cumpleaños de Danna','Recorrido por Múnich y celebración.'],
+  ['2027-01-13',['mun'],'Fútbol en Múnich','Partido del Bayern Múnich en el Allianz Arena.'],
+  ['2027-01-14',['mun','par'],'Múnich → París','En tren. Lo que sigue después no está definido.']
+];
+const TAGS={'2026-12-30':'Papa','2027-01-03':'Real Madrid','2027-01-04':'Toledo','2027-01-11':'Castillo','2027-01-12':'Cumpleaños','2027-01-13':'Bayern','2026-12-31':'Nochevieja'};
+// Opciones de hospedaje. fit/kit/asc/tr: 'si' | 'par' | '?' | 'no'
+const LODGE={
+ rom:{dates:['2026-12-28','2027-01-01'],
+  note:'<b>Precios finales de Airbnb en pesos colombianos para el 28 dic – 1 ene, 6 adultos, consultados el 16 dic 2026.</b> Incluyen limpieza, comisión de Airbnb e impuestos: la tasa turística de Roma, que Airbnb cobra por persona y noche, ya está sumada. Todos tienen ascensor, cocina y calefacción, y 3 o más habitaciones. Los precios cambian a diario y Nochevieja se agota rápido.',
+  list:[
+  {n:'Departamento en la zona del Coliseo, 4 habitaciones',id:'1585764038887124506',lat:41.8898,lon:12.5004,cop:7177258,tax:528117,z:'Coliseo / San Giovanni · 1,6 km de Piazza Venezia',
+   b:'Hab. 1: doble + sencilla · Hab. 2: sencilla + doble pequeña · Hab. 3: doble · Hab. 4: sofá cama · 2 baños',fit:'si',t:'Metro Manzoni (línea A) a unos 500 m; Coliseo a 15 min caminando',r:'4,96 · 47 reseñas · Favorito',
+   pro:'Es la mejor combinación de precio, calificación y camas: cada pareja tiene su cuarto y Stiven y su hermana duermen separados.',ojo:'Tiene 2 baños para 6 personas.'},
+  {n:'Simon Vatican Garden House',id:'36931015',lat:41.90412,lon:12.44477,cop:6948554,tax:528117,z:'Prati / Vaticano · 3,2 km de Piazza Venezia',
+   b:'4 habitaciones, cada una con cama king o queen · 3 baños',fit:'si',t:'Metro Cipro (línea A) justo al lado: directo a Spagna, Barberini y Termini',r:'4,89 · 64 reseñas · Favorito',
+   pro:'Hay 4 habitaciones: cada pareja tiene la suya y Stiven y su hermana también. Tiene 3 baños y aire acondicionado, y el Vaticano queda a pie el día del Papa.',ojo:'Prati es tranquilo de noche y el centro histórico queda a 10–15 min en metro.'},
+  {n:'Tuscolana Luxury Retreat',id:'1736149511000880131',lat:41.8609,lon:12.5583,cop:4758922,tax:440098,z:'Tuscolano (residencial) · 7,4 km de Piazza Venezia',
+   b:'Hab. 1: doble · Hab. 2: doble · Hab. 3: sencilla · sofá cama en la sala · 2 baños',fit:'par',t:'Metro Lucio Sestio (línea A) a 100 m; 8 paradas a San Giovanni y 11 a Termini',r:'5,0 · 10 reseñas · Favorito',
+   pro:'Es el más barato de la lista, unos $2,4 millones COP menos que el primero. El metro está en la puerta y la línea A lleva directo a Spagna y al Vaticano.',ojo:'Queda lejos del centro (unos 25 min en metro) y en un barrio sin encanto para caminar de noche. Uno de los jóvenes dormiría en el sofá cama.'},
+  {n:'Amplio y céntrico, moderno apartamento',id:'5617252',lat:41.9119,lon:12.4601,cop:9366744,tax:528117,z:'Prati · 2,5 km de Piazza Venezia',
+   b:'Hab. 1: doble · Hab. 2: 2 sencillas · Hab. 3: doble + sencilla · sofá cama · 3 baños',fit:'si',t:'Metro Lepanto (línea A) a unos 300 m',r:'4,83 · 225 reseñas · Favorito',
+   pro:'Tiene exactamente las camas pedidas (2 dobles y 2 sencillas en cuartos aparte), 3 baños y es el que más reseñas acumula.',ojo:'Cuesta unos $2,2 millones COP más que el número 1.'},
+  {n:'Arte de vivir Garbatella: 3 habitaciones, 3 baños',id:'719641762681166016',lat:41.8669,lon:12.487,cop:5955987,tax:528117,z:'Garbatella · 3,3 km de Piazza Venezia',
+   b:'Hab. 1: doble · Hab. 2: doble + sofá cama · Hab. 3: doble · 3 baños',fit:'par',t:'Metro Garbatella (línea B) y tren Ostiense cerca; línea B directa al Coliseo',r:'4,7 · 79 reseñas',
+   pro:'Tiene 3 baños, buen precio y la línea B lleva al Coliseo en pocas paradas. Garbatella es un barrio con mucho carácter y restaurantes locales.',ojo:'No hay camas sencillas: los jóvenes compartirían una doble o uno usaría el sofá cama.'},
+  {n:'Vatican Meadows, para 7 personas',id:'53099839',lat:41.9195,lon:12.4573,cop:5899141,tax:440098,z:'Della Vittoria, cerca del Foro Itálico · 3,3 km de Piazza Venezia',
+   b:'Hab. 1: 2 sencillas · Hab. 2: queen + sencilla · Hab. 3: 2 sencillas · 3 baños',fit:'par',t:'Bus a Piazzale Clodio; metro a 1,2 km (o 4 paradas de bus); taxi a 50 m',r:'4,82 · 134 reseñas · Favorito',
+   pro:'Tiene muchas reseñas, 3 baños, está renovado y tiene buen precio.',ojo:'Solo hay 1 cama doble: la otra pareja dormiría en 2 sencillas. Queda más lejos del metro.'},
+  {n:'Rome@Home24, Santa María la Mayor',id:'1147698642733604596',lat:41.89703,lon:12.50321,cop:8083126,tax:528117,z:'Esquilino / Termini · 1,7 km de Piazza Venezia',
+   b:'3 suites con cama doble, cada una con baño propio y llave · 3 baños',fit:'par',t:'Metro Termini (líneas A y B) a 100 m',r:'5,0 · 19 reseñas · Favorito',
+   pro:'Cada pareja tiene suite con baño propio. Está en un 4.º piso con ascensor y tiene la mejor conexión de Roma: metro, buses y tren al aeropuerto.',ojo:'Stiven y su hermana compartirían una cama doble. La zona de Termini es menos agradable de noche.'},
+  {n:'RomeStyle: departamento Brunetti cerca de Piazza del Popolo',id:'1460143400338154509',lat:41.9093,lon:12.4747,cop:7619556,tax:528117,z:'Tridente / Piazza del Popolo · 1,6 km de Piazza Venezia',
+   b:'3 habitaciones con cama doble · 2 baños',fit:'par',t:'Metro Flaminio (línea A) a unos 10 min',r:'4,68 · 25 reseñas · Superanfitrión',
+   pro:'Está en la zona más elegante para caminar de noche (Via del Corso, Plaza de España, Popolo), en un 4.º piso con ascensor.',ojo:'Los jóvenes compartirían una cama doble.'},
+  {n:'El mejor alquiler: 3 habitaciones cerca del Coliseo',id:'902619756611751054',lat:41.8958,lon:12.4946,cop:8568627,tax:528117,z:'Monti / Cavour · 1,0 km de Piazza Venezia',
+   b:'Hab. 1: doble · Hab. 2: doble · Hab. 3: doble + sofá cama · 2 baños',fit:'par',t:'Metro Cavour (línea B) a pocos pasos; Coliseo a pie',r:'4,67 · 30 reseñas · Superanfitrión',
+   pro:'Es el más céntrico de la lista. Monti es el barrio más lindo para cenar y caminar, y el Coliseo y los Foros quedan a pie.',ojo:'No hay camas sencillas.'},
+  {n:'Amplio apartamento de 3 dormitorios con balcón junto al Vaticano',id:'1715054694071105457',lat:41.8988,lon:12.4525,cop:7496329,tax:528117,z:'Borgo / Aurelio, a 400 m de San Pedro · 2,5 km de Piazza Venezia',
+   b:'Hab. 1: doble · Hab. 2: doble · Hab. 3: doble · sofá cama en la sala · 2 baños · balcón',fit:'par',t:'Metro Valle Aurelia (línea A) a unos 800 m; buses a pocos pasos; San Pedro a pie',r:'4,82 · 56 reseñas',
+   pro:'Está a 5 min caminando de San Pedro, perfecto para la audiencia del Papa del 30 de diciembre. Tiene balcón y ascensor.',ojo:'No hay camas sencillas (los jóvenes compartirían una doble o uno usaría el sofá cama). La terraza común del 7.º piso se sube a pie.'}
+ ]},
+ mad:{dates:['2027-01-01','2027-01-05'],
+  note:'<b>Precios finales de Airbnb en pesos colombianos para el 1 – 5 ene, 6 adultos, consultados el 16 dic 2026.</b> Incluyen limpieza, comisión de Airbnb e impuestos. Madrid no cobra tasa turística; algunos anfitriones suman el 10 % de IVA, que ya está en el total. Revisé el registro de los 43 pisos con ascensor y cocina en Madrid: <b>la mayoría son “alquiler de temporada”</b>, solo para trabajo o estudios con contrato, y los descarté. Aquí quedan los que tienen licencia turística (VT) y algunos sin registro visible, que están marcados para preguntar.',
+  list:[
+  {n:'Piso de 4 habitaciones con terraza en Avenida de América',id:'4202733',lat:40.4381,lon:-3.6731,cop:4877748,tax:0,lic:'VT-3973',z:'Salamanca / Prosperidad · 3,5 km de Sol',
+   b:'Hab. 1: doble · Hab. 2: 2 sencillas · Hab. 3: sencilla · Hab. 4: sencilla · 1,5 baños · terraza de 40 m²',fit:'si',t:'Metro Cartagena a 50 m, Avenida de América a 100 m y Diego de León a 150 m',r:'4,79 · 94 reseñas',
+   pro:'Tiene el mejor precio, licencia turística y 3 estaciones de metro alrededor (unos 15 min a Sol). Los jóvenes tienen cada uno su cuarto.',ojo:'Solo hay 1 cama doble: la segunda pareja usaría el cuarto de 2 sencillas. Tiene 1,5 baños para 6.'},
+  {n:'Apartamento comfortable Atocha',id:'16446376',lat:40.40503,lon:-3.69363,cop:9993993,tax:908545,lic:'VT-2328',z:'Atocha / Delicias · 1,6 km de Sol',
+   b:'Hab. 1: 2 sencillas · Hab. 2: doble · Hab. 3: 2 sencillas · 2 baños',fit:'par',t:'Metro Palos de la Frontera (L3) a 2 cuadras; Atocha (AVE a Toledo, metro L1) cerca',r:'4,96 · 360 reseñas · Favorito',
+   pro:'Es el mejor valorado de Madrid y tiene licencia. Queda perfecto para el tren a Toledo del 4 de enero y cerca del Prado y del Retiro.',ojo:'Solo hay 1 cama doble.'},
+  {n:'Apartamento de lujo y diseño en el centro, 3 habitaciones y 3 baños',id:'49921177',lat:40.41679,lon:-3.70928,cop:10334885,tax:939535,lic:'',z:'Centro, entre Sol y Ópera · 0,5 km de Sol',
+   b:'Hab. 1: doble 180 cm · Hab. 2: 2 sencillas · Hab. 3: 2 sencillas · 3 baños',fit:'par',t:'Metro Sol y Ópera a pie; Plaza Mayor y Palacio Real a pocos minutos',r:'4,8 · 69 reseñas',
+   pro:'Tiene la ubicación ideal para caminar de noche y 3 baños.',ojo:'Solo hay 1 cama doble y la licencia no aparece en el anuncio: pregunten antes de reservar.'},
+  {n:'Gran Vía Signature: 3 habitaciones y 2 baños',id:'1826064369787418450',lat:40.42378,lon:-3.70406,cop:7874813,tax:0,lic:'VT13065',z:'Gran Vía · 0,8 km de Sol',
+   b:'Hab. 1: 1 cama · Hab. 2: 2 sencillas · Hab. 3: doble · 2,5 baños',fit:'?',t:'Metro Gran Vía / Callao a pie',r:'Nuevo, sin reseñas',
+   pro:'Tiene licencia, la ubicación es céntrica y el precio es razonable para Gran Vía.',ojo:'No tiene reseñas todavía y el anuncio no dice de qué tamaño es la cama de la Hab. 1.'},
+  {n:'Espacio y confort en Salamanca',id:'1663132862442618075',lat:40.43631,lon:-3.67843,cop:8955986,tax:0,lic:'VT85963',z:'Barrio de Salamanca · 3,0 km de Sol',
+   b:'Hab. 1: doble · Hab. 2: sencilla · Hab. 3: doble · sofá cama · 2 baños',fit:'par',t:'Metro en el barrio (líneas 2, 4 y 5); Retiro cerca',r:'4,86 · 7 reseñas',
+   pro:'Tiene licencia y está en el barrio más elegante y seguro de Madrid, con las 2 camas dobles en cuartos separados.',ojo:'Solo hay 1 sencilla, así que el otro joven usaría el sofá cama. Tiene pocas reseñas.'},
+  {n:'Chamberí: ático con terraza privada',id:'1731140445431317980',lat:40.434,lon:-3.7062,cop:8156475,tax:0,lic:'VT3384',z:'Chamberí · 1,9 km de Sol',
+   b:'Hab. 1: doble · Hab. 2: king · Hab. 3: doble · 2 baños · terraza',fit:'par',t:'Metro en Chamberí (varias líneas)',r:'Nuevo, sin reseñas',
+   pro:'Tiene licencia y terraza privada. Chamberí es un barrio tranquilo, bonito y muy madrileño.',ojo:'Los jóvenes compartirían una cama doble y no hay reseñas todavía.'},
+  {n:'Espectacular piso con inmensa terraza en Gran Vía',id:'2084773',lat:40.4193,lon:-3.7021,cop:9150362,tax:0,lic:'',z:'Gran Vía · 0,3 km de Sol',
+   b:'3 habitaciones con 2 sencillas cada una · sofá cama · 2 baños',fit:'par',t:'Frente al metro Gran Vía',r:'4,63 · 82 reseñas',
+   pro:'Tiene una ubicación inmejorable y una terraza grande. Está anunciado como apartamento con servicios.',ojo:'No hay camas dobles (las parejas tendrían que juntar 2 sencillas) y la licencia no aparece en el anuncio.'},
+  {n:'Apartamento de lujo Sol–Gran Vía',id:'31983597',lat:40.41316,lon:-3.70166,cop:8185815,tax:0,lic:'',z:'Barrio de las Letras · 0,4 km de Sol',
+   b:'Hab. 1: 2 sencillas · Hab. 2: doble · Hab. 3: doble · sofá cama · 2 baños',fit:'si',t:'Metro Tirso de Molina y Antón Martín',r:'4,35 · 226 reseñas',
+   pro:'Tiene las camas exactas que piden (2 dobles y un cuarto con 2 sencillas) y es muy céntrico.',ojo:'Hay que subir unos 10 escalones antes del ascensor, lo que importa por los abuelos. La calificación es más baja y la licencia no aparece.'},
+  {n:'Amplio piso en Chamberí by beBalmy',id:'1513150129092331582',lat:40.4363,lon:-3.7113,cop:2222493,tax:0,lic:'VT-18228 (pero pide contrato temporal)',z:'Chamberí / Ríos Rosas · 2,3 km de Sol',
+   b:'Hab. 1–3: 2 sencillas cada una · Hab. 4: sencilla · 2 baños',fit:'par',t:'Metro en Chamberí (Ríos Rosas, Canal)',r:'4,33 · 36 reseñas',
+   pro:'Cuesta menos de la cuarta parte que los demás y tiene 4 habitaciones.',ojo:'No hay camas dobles y la calificación es baja. Además, aunque muestra licencia, pide firmar un contrato temporal: pregunten si aceptan turistas.'},
+  {n:'Ático penthouse de lujo en Castellana–Bernabéu',id:'33710054',lat:40.45771,lon:-3.69196,cop:13012219,tax:0,lic:'VT-4461 (también menciona temporada)',z:'Castellana / Bernabéu · 4,6 km de Sol',
+   b:'Hab. 1: 2 sencillas · Hab. 2: 2 sencillas · Hab. 3: doble · 2,5 baños',fit:'par',t:'Metro Santiago Bernabéu y Castellana',r:'4,94 · 150 reseñas · Favorito',
+   pro:'Queda al lado del Bernabéu para el partido del 3 de enero y tiene excelente calificación.',ojo:'Es el más caro de Madrid, solo tiene 1 cama doble y queda lejos del centro histórico.'}
+ ]}
+};
+// ====== FIN DE DATOS ======
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const pd=s=>{const[y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const DW=['dom','lun','mar','mié','jue','vie','sáb'],MO=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+const fd=s=>{if(!s)return 'Por definir';const d=pd(s);return `${DW[d.getDay()]} ${d.getDate()} ${MO[d.getMonth()]}`};
+const nights=s=>Math.round((pd(s.out)-pd(s.in))/864e5);
+const chip=st=>st==='ok'?'<span class="chip ok">Comprado</span>':st==='pend'?'<span class="chip pend">Por reservar</span>':st==='idea'?'<span class="chip idea">Idea</span>':'<span class="chip idea">Sin reserva</span>';
+const blank=t=>`<span class="blank">${t}</span>`;
+const today=new Date();today.setHours(0,0,0,0);
+const ymd=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const T=ymd(today);
+
+// Cuenta regresiva
+{const s=pd(DAYS[0][0]),e=pd(DAYS[DAYS.length-1][0]),n=Math.round((s-today)/864e5);
+ if(n>0)$('count').innerHTML=`<b>${n}</b><span>${n===1?'día':'días'} para salir</span>`;
+ else if(today<=e)$('count').innerHTML=`<b>Día ${Math.round((today-s)/864e5)+1}</b><span>de ${DAYS.length}</span>`;
+ else $('count').innerHTML=`<b>Fin</b><span>¡Buen regreso!</span>`;}
+
+// Ruta
+$('route').innerHTML=`<a class="seg end" href="#vuelos" style="--c:var(--bog)"><div><em>27 dic</em><strong>Bogotá</strong></div></a>`+
+ STAYS.map(s=>{const c=CITY[s.k];return `<a class="seg" href="#d-${s.in}" style="--c:${c.c};--n:${nights(s)}"><div><em>${fd(s.in)} – ${fd(s.out)}</em><strong>${c.n}</strong></div><div class="nn">${nights(s)}<small>noches</small></div></a>`}).join('')+
+ `<a class="seg end" href="#vuelos" style="--c:var(--par)"><div><em>14 ene</em><strong>París</strong></div></a>`;
+$('legs').innerHTML=LEGS.map(l=>`<span class="${l.ok?'':'p'}">${CITY[l.a].n} → ${CITY[l.b].n}${l.ok?'':' (pendiente)'}</span>`).join('');
+
+// Estado
+const flOk=LEGS.filter(l=>l.ok).length,hOk=STAYS.filter(s=>s.ok).length,res=ACTS.filter(a=>a.st==='ok'||a.st==='pend'),aOk=res.filter(a=>a.st==='ok').length;
+const stat=(a,b,t)=>`<div class="stat"><b>${a}<small>/${b}</small></b><p>${t}</p><div class="bar"><i style="width:${b?a/b*100:0}%"></i></div></div>`;
+$('stats').innerHTML=stat(flOk,LEGS.length,'Vuelos y trenes comprados')+stat(hOk,STAYS.length,'Hoteles reservados')+stat(aOk,res.length,'Entradas y reservas de actividades')+
+ `<div class="stat"><b>17</b><p>Noches de hotel en total</p><div class="bar"><i style="width:0"></i></div></div>`;
+$('alerts').innerHTML=[
+ '<b>Regreso sin definir.</b> El documento dice que la ruta termina en Alemania → Bogotá, pero el 14 de enero va en tren a París. Falta decidir dónde dormir desde el 14 y el vuelo de vuelta.',
+ '<b>Zúrich 6 y 7 de enero</b> están sin actividades.',
+ '<b>Fecha corregida:</b> el 14 de enero de 2027 es jueves (el documento decía miércoles).'
+].map(t=>`<p class="alert">${t}</p>`).join('');
+const pend=[
+ ...STAYS.filter(s=>!s.ok).map(s=>({d:s.in,t:`Hotel en ${CITY[s.k].n}`,s:`${nights(s)} noches, check-in ${fd(s.in)}`})),
+ ...LEGS.filter(l=>!l.ok).map(l=>({d:l.d,t:`${l.m} ${CITY[l.a].n} → ${CITY[l.b].n}`,s:l.info||''})),
+ ...ACTS.filter(a=>a.st==='pend').map(a=>({d:a.d,t:a.t,s:a.p}))
+].sort((a,b)=>(a.d||'9')<(b.d||'9')?-1:1);
+const half=Math.ceil(pend.length/2),li=p=>`<li><span class="d">${p.d?fd(p.d):'Por definir'}</span><span class="w">${esc(p.t)}<small>${esc(p.s)}</small></span></li>`;
+$('todo').innerHTML=`<ul>${pend.slice(0,half).map(li).join('')}</ul><ul>${pend.slice(half).map(li).join('')}</ul>`;
+
+// Calendario
+{const byD=Object.fromEntries(DAYS.map(d=>[d[0],d]));
+ const start=new Date(2026,11,21);let h=['lun','mar','mié','jue','vie','sáb','dom'].map(x=>`<div class="h">${x}</div>`).join('');
+ for(let i=0;i<28;i++){const d=new Date(start);d.setDate(start.getDate()+i);const k=ymd(d),x=byD[k];
+  const n=`<span class="n">${d.getDate()}${d.getDate()===1||i===0?`<small>${MO[d.getMonth()]}</small>`:''}</span>`;
+  if(!x){h+=`<div class="day out${k===T?' today':''}">${n}</div>`;continue}
+  const cs=x[1],bg=cs.length>1?`linear-gradient(90deg,${CITY[cs[0]].c} 50%,${CITY[cs[1]].c} 50%)`:CITY[cs[0]].c;
+  const lbl=cs.length>1?`${CITY[cs[0]].n.slice(0,3)} → ${CITY[cs[1]].n.slice(0,3)}`:CITY[cs[0]].n;
+  h+=`<a class="day${k===T?' today':''}" href="#d-${k}">${n}<span class="cty" style="background:${bg}">${lbl}</span><span class="tg">${TAGS[k]||''}</span></a>`}
+ $('cal').innerHTML=h;
+ $('key').innerHTML=['rom','mad','zur','ams','mun','par'].map(k=>`<span style="--c:${CITY[k].c}">${CITY[k].n}</span>`).join('')+'<span style="--c:linear-gradient(90deg,#999 50%,#ccc 50%)">Día de viaje (dos colores)</span>';}
+
+// Itinerario
+$('itin').innerHTML=DAYS.map(([k,cs,t,a,n])=>{const d=pd(k),items=ACTS.filter(x=>x.d===k);
+ const st=items.length?`<div class="chips">${[...new Set(items.map(x=>x.st))].map(chip).join('')}</div>`:'';
+ const leg=LEGS.find(l=>l.d===k);
+ return `<div class="row${a?'':' free'}${k==='2027-01-12'?' bday':''}" id="d-${k}"><div class="dt"><b>${d.getDate()}</b><span>${DW[d.getDay()]} · ${MO[d.getMonth()]}</span></div>
+ <div><h3 style="--c:${CITY[cs[cs.length-1]].c}"><i></i>${esc(t)}${leg?(leg.ok?' <span class="chip ok">'+leg.m+' comprado</span>':' <span class="chip pend">'+leg.m+' por comprar</span>'):''}</h3>
+ <ul>${(a||'Día libre: aún sin plan').split('|').map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${n?`<p class="note">${esc(n)}</p>`:''}${st}</div></div>`}).join('');
+
+// Vuelos
+$('flights').innerHTML=LEGS.map(l=>`<tr><td>${fd(l.d)}</td><td><b>${CITY[l.a].n} → ${CITY[l.b].n}</b><small>${esc(l.m)}</small></td>
+ <td>${l.info?esc(l.info):blank('Aerolínea / hora')}<small>Reserva: ${l.conf?esc(l.conf):blank('código')}${l.note?' · '+esc(l.note):''}</small></td><td>${chip(l.ok?'ok':'pend')}</td></tr>`).join('');
+
+// Hoteles
+$('hotels').innerHTML=STAYS.map(s=>`<div class="hotel" style="--c:${CITY[s.k].c}"><h3>${CITY[s.k].n}</h3><div class="nn">${nights(s)}<small>noches</small></div>
+ <dl><dt>Entrada</dt><dd>${fd(s.in)}</dd><dt>Salida</dt><dd>${fd(s.out)}</dd><dt>Hotel</dt><dd>${s.hotel?esc(s.hotel):blank('por definir')}</dd><dt>Dirección</dt><dd>${s.addr?esc(s.addr):blank('—')}</dd><dt>Reserva</dt><dd>${s.conf?esc(s.conf):blank('—')}</dd></dl>
+ <p style="margin:12px 0 0">${chip(s.ok?'ok':'pend')}</p></div>`).join('')+
+ `<div class="hotel" style="--c:var(--par)"><h3>París</h3><div class="nn">?<small>noches</small></div><dl><dt>Entrada</dt><dd>${fd('2027-01-14')}</dd><dt>Salida</dt><dd>${blank('por definir')}</dd></dl><p style="margin:12px 0 0"><span class="chip idea">Sin plan</span></p></div>`;
+
+// Actividades
+{const F=[['all','Todas'],['pend','Por reservar'],['ok','Compradas'],['free','Sin reserva'],['idea','Ideas']];let cur='all';
+ try{cur=localStorage.getItem('eu-f')||'all'}catch(e){}
+ const draw=()=>{$('filters').innerHTML=F.map(([k,t])=>`<button type="button" id="f-${k}" data-f="${k}" aria-pressed="${k===cur}">${t} (${k==='all'?ACTS.length:ACTS.filter(a=>a.st===k).length})</button>`).join('');
+  $('acts').innerHTML=ACTS.filter(a=>cur==='all'||a.st===cur).map(a=>`<div class="act"><div class="m"><i style="--c:${a.k?CITY[a.k].c:'var(--mute)'}">${a.k?CITY[a.k].n:'Sin ciudad'} · ${a.d?fd(a.d):'sin fecha'}</i>${chip(a.st)}</div><b>${esc(a.t)}</b>${a.p?`<p>${esc(a.p)}</p>`:''}${a.l?`<a href="${esc(a.l)}" target="_blank" rel="noopener">Ver entradas</a>`:''}</div>`).join('')||'<p>Nada en esta categoría todavía.</p>'};
+ $('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.f;try{localStorage.setItem('eu-f',cur)}catch(e){}draw()});
+ draw();}
+
+// Opciones de hospedaje (fichas + mapa)
+{const lab={si:['ok','Sí'],par:['pend','Parcial'],'?':['idea','Por confirmar'],no:['no','No']};
+ const dated=(u,a,b)=>{const j=u.includes('?')?'&':'?';return `${u}${j}check_in=${a}&check_out=${b}&adults=6`};
+ const ck=(t,v)=>`<span class="chip ${lab[v][0]}">${t}: ${lab[v][1]}</span>`;
+ const money=n=>'$'+Math.round(n).toLocaleString('es-CO')+' COP';
+ const short=n=>'$'+Math.round(n/1000).toLocaleString('es-CO')+' mil';
+ // Puntos de interés: s=1 es sugerencia que encaja con el itinerario
+ const POI={
+  rom:[
+   {n:'Fontana di Trevi',lat:41.9009,lon:12.4833,d:'Lun 28 dic · noche',t:'Paseo nocturno de llegada. De noche hay menos gente y está iluminada.'},
+   {n:'Panteón',lat:41.8986,lon:12.4769,d:'Lun 28 dic · noche',t:'A 7 min caminando de Trevi. Entrada con boleto de día.'},
+   {n:'Coliseo',lat:41.8902,lon:12.4922,d:'Mar 29 dic',t:'Entrada combinada con el Foro Romano y el Palatino, con horario. Comprar online.'},
+   {n:'Foro Romano y Palatino',lat:41.8915,lon:12.4865,d:'Mar 29 dic',t:'Misma entrada que el Coliseo.'},
+   {n:'Trastevere',lat:41.8894,lon:12.4700,d:'Mar 29 dic · tarde y noche',t:'Barrio para caminar y cenar al cruzar el río.'},
+   {n:'San Pedro y Aula Pablo VI',lat:41.9022,lon:12.4545,d:'Mar 29 (tickets) y mié 30 dic, 09:00',t:'Audiencia del Papa en el Aula Pablo VI, junto a la basílica. Los tickets se recogen el día anterior en el Portón de Bronce, en la columnata derecha.'},
+   {n:'Museos Vaticanos',lat:41.9065,lon:12.4536,d:'Mié 30 dic',t:'Después de la audiencia. Entrada con horario.'},
+   {n:'Piazza Navona',lat:41.8992,lon:12.4731,s:1,d:'Sugerencia: lun 28 dic',t:'Queda entre el Panteón y Trevi, así que se suma fácil al paseo nocturno. En diciembre suele haber mercado navideño.'},
+   {n:'Plaza de España',lat:41.9059,lon:12.4823,s:1,d:'Sugerencia: lun 28 o jue 31',t:'A 8 min de Trevi. Las escaleras y Via Condotti iluminadas de noche.'},
+   {n:'Castel Sant\'Angelo',lat:41.9031,lon:12.4663,s:1,d:'Sugerencia: mié 30 dic',t:'De camino entre el Vaticano y el centro, cruzando el puente de los ángeles.'},
+   {n:'Campo de\' Fiori',lat:41.8956,lon:12.4722,s:1,d:'Sugerencia: mar 29 dic',t:'Mercado por la mañana y ambiente de noche. Queda de paso hacia Trastevere.'},
+   {n:'Mirador del Gianicolo',lat:41.8919,lon:12.4614,s:1,d:'Sugerencia: mar 29 dic',t:'La mejor vista de Roma, subiendo desde Trastevere. Ideal al atardecer.'},
+   {n:'Termini · tren al aeropuerto',lat:41.9010,lon:12.5016,s:1,d:'Vie 1 ene',t:'Desde aquí sale el Leonardo Express a Fiumicino para el vuelo a Madrid, y también el bus del 28 dic desde el aeropuerto.'}
+  ],
+  mad:[
+   {n:'Puerta del Sol',lat:40.4169,lon:-3.7035,d:'Sáb 2 ene · mañana',t:'Punto de partida. A 2 min está la chocolatería San Ginés (churros).'},
+   {n:'Palacio Real',lat:40.4180,lon:-3.7143,d:'Sáb 2 ene · mañana',t:'Entrada con horario. Al lado está la Catedral de la Almudena.'},
+   {n:'Museo del Prado',lat:40.4138,lon:-3.6921,d:'Sáb 2 ene · tarde',t:'Las últimas 2 horas del día suelen ser gratis, pero con fila.'},
+   {n:'Gran Vía',lat:40.4196,lon:-3.7010,d:'Dom 3 ene',t:'Paseo y compras por las rebajas de invierno.'},
+   {n:'Parque del Retiro',lat:40.4153,lon:-3.6845,d:'Dom 3 ene',t:'Estanque y Palacio de Cristal.'},
+   {n:'Estadio Santiago Bernabéu',lat:40.4531,lon:-3.6883,d:'Dom 3 ene · partido',t:'Metro Santiago Bernabéu (L10). Lleguen temprano por los controles.'},
+   {n:'Estación de Atocha · AVE a Toledo',lat:40.4066,lon:-3.6892,d:'Lun 4 ene',t:'Tren de unos 33 min a Toledo. Compren ida y vuelta con anticipación.'},
+   {n:'Plaza Mayor y Mercado de San Miguel',lat:40.4155,lon:-3.7074,s:1,d:'Sugerencia: sáb 2 ene',t:'Queda entre Sol y el Palacio Real, así que entra en la misma mañana. El mercado es bueno para tapas.'},
+   {n:'Templo de Debod',lat:40.4240,lon:-3.7178,s:1,d:'Sugerencia: sáb 2 ene · atardecer',t:'A 10 min del Palacio Real. Es el mejor atardecer de Madrid.'},
+   {n:'Barrio de las Letras',lat:40.4146,lon:-3.6984,s:1,d:'Sugerencia: sáb 2 ene · noche',t:'Entre Sol y el Prado. Calles con tapas para cenar después del museo.'},
+   {n:'Museo Reina Sofía',lat:40.4086,lon:-3.6944,s:1,d:'Sugerencia: lun 4 ene',t:'Frente a Atocha (Guernica de Picasso). Encaja al volver de Toledo, pero confirmen el horario.'}
+  ]};
+ let cur='rom',view='cards',sel=null;try{cur=localStorage.getItem('eu-c')||'rom';view=localStorage.getItem('eu-v')||'cards'}catch(e){}
+ const nights=L=>Math.round((pd(L.dates[1])-pd(L.dates[0]))/864e5);
+ const card=(o,i,inMap)=>{const L=LODGE[cur],[a,b]=L.dates,nn=nights(L);
+  return `<article class="opt${i===0?' top':''}"><div class="hd"><span class="rk">${i+1}</span><div><h3>${esc(o.n)}</h3><div class="z">${esc(o.z)}</div></div></div>
+   <div class="ck">${ck('Camas',o.fit)}${ck('Cocina','si')}${ck('Ascensor','si')}${o.lic!==undefined?`<span class="chip ${o.lic.startsWith('VT')&&!o.lic.includes('(')?'ok':o.lic?'pend':'no'}">Licencia: ${o.lic?esc(o.lic):'no visible, preguntar'}</span>`:''}</div>
+   <dl><dt>Camas</dt><dd>${esc(o.b)}</dd><dt>Transporte</dt><dd>${esc(o.t)}</dd><dt>Calificación</dt><dd>${esc(o.r)}</dd></dl>
+   <p class="pro"><b>A favor:</b> ${esc(o.pro)}</p><p class="ojo"><b>Ojo:</b> ${esc(o.ojo)}</p>
+   <div class="ft"><span class="pr"><b class="big">${money(o.cop/nn/6)}</b> por noche por persona<small><b>${money(o.cop)}</b> total ${nn} noches, con comisiones e impuestos · ${money(o.cop/nn)}/noche · ${money(o.cop/6)} por persona${o.tax?` · incluye ${money(o.tax)} de ${cur==='rom'?'tasa turística':'IVA'}`:''}</small></span>
+   <span class="bt">${inMap?'':`<button type="button" class="mapb" data-m="${i}">Ver en mapa</button>`}<a class="go" href="${esc(dated('https://www.airbnb.com.co/rooms/'+o.id,a,b))}" target="_blank" rel="noopener">Ver en Airbnb</a></span></div></article>`};
+ const draw=()=>{const L=LODGE[cur],[a,b]=L.dates,city=CITY[cur].n,nn=nights(L);
+  $('ctabs').innerHTML=Object.keys(LODGE).map(k=>`<button type="button" id="c-${k}" data-c="${k}" aria-pressed="${k===cur}">${CITY[k].n} · ${LODGE[k].list.length} opciones</button>`).join('');
+  $('vtabs').innerHTML=[['cards','Fichas'],['map','Mapa']].map(([k,t])=>`<button type="button" id="v-${k}" data-v="${k}" aria-pressed="${k===view}">${t}</button>`).join('');
+  $('cnote').innerHTML=L.note;
+  $('opts').hidden=view!=='cards';$('mapv').hidden=view!=='map';
+  if(view==='cards')$('opts').innerHTML=L.list.map((o,i)=>card(o,i)).join('');
+  else drawMap();
+  const q=encodeURIComponent(city);
+  $('csearch').innerHTML=`Precios y disponibilidad cambian a diario. Búsquedas listas para ${city} del ${fd(a)} al ${fd(b)} (${nn} noches, 6 adultos): <a href="https://www.booking.com/searchresults.es.html?ss=${q}&checkin=${a}&checkout=${b}&group_adults=6&group_children=0&no_rooms=1&nflt=ht_id%3D201" target="_blank" rel="noopener">apartamentos en Booking</a> · <a href="https://www.airbnb.com/s/${q}/homes?checkin=${a}&checkout=${b}&adults=6&min_bedrooms=3&room_types%5B%5D=Entire%20home%2Fapt" target="_blank" rel="noopener">Airbnb con 3+ habitaciones</a>.`};
+ const save=()=>{try{localStorage.setItem('eu-c',cur);localStorage.setItem('eu-v',view)}catch(e){}};
+ $('ctabs').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;cur=t.dataset.c;sel=null;vb=null;save();draw()});
+ $('vtabs').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;view=t.dataset.v;save();draw()});
+ $('opts').addEventListener('click',e=>{const t=e.target.closest('[data-m]');if(!t)return;view='map';sel='h'+t.dataset.m;save();draw();$('vtabs').scrollIntoView({block:'start'})});
+
+ // ---- Mapa ----
+ const svg=$('msvg'),MAP={};let P=null,vb=null,home=null,ST=[],drawn='';
+ const col=c=>/^#[0-9a-f]{3,8}$/i.test(c)?c:'#888';
+ const okLine={rom:/^[ABC]$/,mad:/^(L\d+|R)$/};
+ const pathOf=(a,z)=>{let s='';for(let i=0;i<a.length;i+=2){const[x,y]=P(a[i],a[i+1]);s+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}return z?s+'Z':s};
+ async function drawMap(){
+  const c=cur;
+  if(drawn!==c){
+   $('mbase').innerHTML='';$('mmark').innerHTML='';$('mmsg').hidden=false;$('mmsg').textContent='Cargando mapa…';
+   let d=MAP[c];
+   if(!d){try{const r=await fetch(`map-${c}.json`);if(!r.ok)throw 0;d=MAP[c]=await r.json()}catch(e){$('mmsg').textContent='No se pudo cargar el mapa. Revisen la conexión y recarguen.';return}}
+   if(c!==cur)return;
+   const[s,w,n]=d.bbox,k=Math.cos((s+n)/2*Math.PI/180);P=(lon,lat)=>[(lon-w)*k*1e4,(n-lat)*1e4];
+   $('mbase').innerHTML=`<g class="pk">${d.parks.map(p=>`<path d="${pathOf(p,1)}"/>`).join('')}</g><g class="rd">${d.roads.map(p=>`<path d="${pathOf(p)}"/>`).join('')}</g><g class="rv">${d.river.map(p=>`<path d="${pathOf(p)}"/>`).join('')}</g><g class="ml">${d.lines.filter(l=>okLine[c].test(l.r)).map(l=>`<g stroke="${col(l.c)}">${l.p.map(p=>`<path d="${pathOf(p)}"/>`).join('')}</g>`).join('')}</g>`;
+   ST=d.st.map(([nm,x,y])=>[nm,...P(x,y)]);
+   $('mkey').innerHTML=`<span class="k h">Alojamiento (número = puesto; precio en COP por noche por persona)</span><span class="k p">En el itinerario</span><span class="k s">Sugerencia que encaja</span>`+d.lines.filter(l=>okLine[c].test(l.r)).map(l=>`<span class="k l" style="--c:${col(l.c)}">${c==='rom'?'Metro ':'Línea '}${esc(l.r.replace(/^L/,''))}</span>`).join('');
+   drawn=c;vb=null;$('mmsg').hidden=true;
+  }
+  if(!vb)fit();else marks();panel();
+ }
+ function fit(){const r=svg.getBoundingClientRect();if(!P||!r.width)return;
+  const pts=[...LODGE[cur].list.map(o=>P(o.lon,o.lat)),...POI[cur].map(p=>P(p.lon,p.lat))];
+  let x0=Math.min(...pts.map(p=>p[0])),x1=Math.max(...pts.map(p=>p[0])),y0=Math.min(...pts.map(p=>p[1])),y1=Math.max(...pts.map(p=>p[1]));
+  const pw=(x1-x0)*.08+20,ph=(y1-y0)*.08+20;x0-=pw;x1+=pw*2.2;y0-=ph;y1+=ph;
+  let w=x1-x0,h=y1-y0;const ar=r.height/r.width;
+  if(h/w<ar){const nh=w*ar;y0-=(nh-h)/2;h=nh}else{const nw=h/ar;x0-=(nw-w)/2;w=nw}
+  vb=home={x:x0,y:y0,w,h};marks()}
+ function marks(){if(!P||!vb)return;const r=svg.getBoundingClientRect();if(!r.width)return;
+  vb.h=vb.w*r.height/r.width;const s=vb.w/r.width,L=LODGE[cur],nn=nights(L),near=vb.w<home.w*.45;
+  let h=`<g class="stn" style="stroke-width:${3*s}">${ST.map(([nm,x,y])=>`<circle cx="${x}" cy="${y}" r="${(near?3.2:2.4)*s}"/>${near?`<text x="${x+5*s}" y="${y+3.5*s}" font-size="${10.5*s}">${esc(nm)}</text>`:''}`).join('')}</g>`;
+  h+=`<g style="stroke-width:${3.5*s}">`+POI[cur].map((p,i)=>{const[x,y]=P(p.lon,p.lat);return `<g class="pm${p.s?' sug':''}${sel==='p'+i?' on':''}" data-p="${i}" tabindex="0" role="button" aria-label="${esc(p.n)}"><circle cx="${x}" cy="${y}" r="${(p.s?6:7.5)*s}"/><text x="${x+10*s}" y="${y+4.5*s}" font-size="${13*s}">${esc(p.n)}</text></g>`}).join('');
+  const order=L.list.map((o,i)=>i).sort((a,b)=>(sel==='h'+a)-(sel==='h'+b)||b-a);
+  h+=order.map(i=>{const o=L.list[i],[x,y]=P(o.lon,o.lat),on=sel==='h'+i,R=(on?16:13)*s;return `<g class="hm${on?' on':''}" data-h="${i}" tabindex="0" role="button" aria-label="Opción ${i+1}: ${esc(o.n)}, ${money(o.cop/nn/6)} por noche por persona"><circle cx="${x}" cy="${y}" r="${R}"/><text class="nb" x="${x}" y="${y+4.8*s}" font-size="${14*s}" text-anchor="middle">${i+1}</text><text class="tg" x="${x+R+4*s}" y="${y+4.5*s}" font-size="${12.5*s}">${short(o.cop/nn/6)}</text></g>`}).join('')+'</g>';
+  $('mmark').innerHTML=h;svg.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`)}
+ function panel(){const L=LODGE[cur],nn=nights(L),back='<button type="button" class="back" id="mback">← Ver las 10 opciones</button>';
+  if(sel&&sel[0]==='h')$('mpanel').innerHTML=back+card(L.list[+sel.slice(1)],+sel.slice(1),true);
+  else if(sel&&sel[0]==='p'){const p=POI[cur][+sel.slice(1)];$('mpanel').innerHTML=back+`<div class="poi"><span class="chip ${p.s?'pend':'ok'}">${p.s?'Sugerencia':'En el itinerario'}</span><h3>${esc(p.n)}</h3><p class="z">${esc(p.d)}</p><p>${esc(p.t)}</p></div>`}
+  else $('mpanel').innerHTML=`<p class="z">Toca un número en el mapa o elige aquí para ver la ficha.</p><ol class="mlist">${L.list.map((o,i)=>`<li><button type="button" data-h="${i}"><span class="rk2">${i+1}</span><span>${esc(o.n)}<small>${money(o.cop/nn/6)} por noche por persona · ${money(o.cop)} total</small></span></button></li>`).join('')}</ol>`}
+ const pick=v=>{sel=v;marks();panel();if(innerWidth<900&&v)$('mpanel').scrollIntoView({block:'nearest',behavior:'smooth'})};
+ $('mpanel').addEventListener('click',e=>{if(e.target.closest('#mback'))return pick(null);const t=e.target.closest('[data-h]');if(t){sel='h'+t.dataset.h;marks();panel();$('mpanel').scrollTop=0}});
+ svg.addEventListener('click',e=>{const t=e.target.closest('[data-h],[data-p]');if(t&&!moved)pick(t.dataset.h!==undefined?'h'+t.dataset.h:'p'+t.dataset.p)});
+ svg.addEventListener('keydown',e=>{const t=e.target.closest('[data-h],[data-p]');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(t.dataset.h!==undefined?'h'+t.dataset.h:'p'+t.dataset.p)}});
+ const toSvg=(cx,cy)=>{const r=svg.getBoundingClientRect();return[vb.x+(cx-r.left)/r.width*vb.w,vb.y+(cy-r.top)/r.height*vb.h]};
+ function zoomAt(f,cx,cy){if(!vb)return;const[x,y]=toSvg(cx,cy),nw=Math.min(home.w*2.5,Math.max(home.w/14,vb.w*f)),k=nw/vb.w;vb={x:x-(x-vb.x)*k,y:y-(y-vb.y)*k,w:nw,h:vb.h*k};marks()}
+ const zc=f=>{const r=svg.getBoundingClientRect();zoomAt(f,r.left+r.width/2,r.top+r.height/2)};
+ $('mzin').addEventListener('click',()=>zc(1/1.5));$('mzout').addEventListener('click',()=>zc(1.5));$('mhome').addEventListener('click',()=>{vb=null;fit()});
+ svg.addEventListener('wheel',e=>{e.preventDefault();zoomAt(Math.pow(1.0018,e.deltaY),e.clientX,e.clientY)},{passive:false});
+ const ptr=new Map();let pdist=0,moved=0;
+ svg.addEventListener('pointerdown',e=>{moved=0;ptr.set(e.pointerId,[e.clientX,e.clientY]);if(!e.target.closest('[data-h],[data-p]'))svg.setPointerCapture(e.pointerId)});
+ svg.addEventListener('pointermove',e=>{if(!ptr.has(e.pointerId)||!vb)return;const o=ptr.get(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);const r=svg.getBoundingClientRect();
+  if(ptr.size===1){const dx=e.clientX-o[0],dy=e.clientY-o[1];if(Math.abs(dx)+Math.abs(dy)>0){moved+=Math.abs(dx)+Math.abs(dy);vb.x-=dx/r.width*vb.w;vb.y-=dy/r.height*vb.h;marks()}}
+  else if(ptr.size===2){const[p1,p2]=[...ptr.values()],dd=Math.hypot(p1[0]-p2[0],p1[1]-p2[1]);moved=99;if(pdist)zoomAt(pdist/dd,(p1[0]+p2[0])/2,(p1[1]+p2[1])/2);pdist=dd}});
+ const up=e=>{ptr.delete(e.pointerId);pdist=0;if(moved<6)moved=0};
+ svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
+ const mro=new ResizeObserver(()=>{if(view!=='map'||!P)return;if(!vb)fit();else marks()});mro.observe(svg);
+ draw();}
+
+// Clima
+{const W=[['Roma',4,13],['Madrid',1,10],['Zúrich',-2,4],['Ámsterdam',1,6],['Múnich',-4,3],['París',3,8]],lo=-6,hi=16,p=v=>(v-lo)/(hi-lo)*100;
+ $('wx').innerHTML=W.map(([c,a,b])=>`<div><span>${c}</span><span class="t"><i style="left:${p(a)}%;width:${p(b)-p(a)}%"></i></span><span>${a}° a ${b}°</span></div>`).join('');}
+}
+</script>
+</body>
+</html>
