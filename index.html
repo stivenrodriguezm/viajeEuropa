@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Europa 2026–2027</title>
 <meta name="claude:search" content="Página de viaje en grupo para un recorrido por Europa en invierno: ruta por ciudades, calendario día a día, vuelos, hoteles, actividades y lo que falta por reservar. Tiene una franja de ruta con las noches por ciudad, una cuenta regresiva, un calendario de colores y fichas comparativas de apartamentos por ciudad con precios, y un mapa dibujado con río, parques y líneas de metro donde se marcan los alojamientos y los puntos de interés. Es como un itinerario o planificador de viaje compartido.">
+<script>/* En el sitio público (GitHub Pages) solo se muestran: inicio, Pendientes, Calendario y Dónde dormir. Para mostrar todo, borren esta línea. */if(/github\.io$/.test(location.hostname))document.documentElement.classList.add('pub')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -139,6 +140,9 @@ td small{display:block;color:var(--mute);font-size:14px}
 .opt a.go:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .chip.no{background:light-dark(#fde2e2,#3a1616);color:light-dark(#b42318,#ff8a80)}
 
+/* sitio público: secciones ocultas por ahora */
+.pub #itinerario,.pub #vuelos,.pub #hoteles,.pub #actividades,.pub #info,.pub nav a[data-priv],.pub .npub{display:none}
+
 /* map */
 .bar2{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px}
 .mapv{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:14px;align-items:start}
@@ -239,7 +243,7 @@ footer p{margin:0}
 </header>
 
 <nav aria-label="Secciones"><div class="in">
-  <a href="#pendientes">Pendientes</a><a href="#calendario">Calendario</a><a href="#itinerario">Itinerario</a><a href="#vuelos">Vuelos y trenes</a><a href="#hoteles">Hoteles</a><a href="#opciones">Dónde dormir</a><a href="#actividades">Actividades</a><a href="#info">Info útil</a>
+  <a href="#pendientes">Pendientes</a><a href="#calendario">Calendario</a><a href="#itinerario" data-priv>Itinerario</a><a href="#vuelos" data-priv>Vuelos y trenes</a><a href="#hoteles" data-priv>Hoteles</a><a href="#opciones">Dónde dormir</a><a href="#actividades" data-priv>Actividades</a><a href="#info" data-priv>Info útil</a>
 </div></nav>
 
 <section class="band" id="pendientes"><div class="in">
@@ -252,7 +256,7 @@ footer p{margin:0}
 
 <section class="band alt" id="calendario"><div class="in">
   <h2>Calendario</h2>
-  <p class="lede">19 días, 17 noches de hotel. Toca un día para ver el detalle.</p>
+  <p class="lede">19 días, 17 noches de hotel.<span class="npub"> Toca un día para ver el detalle.</span></p>
   <div class="cal" id="cal"></div>
   <div class="key" id="key"></div>
 </div></section>
@@ -484,9 +488,10 @@ const T=ymd(today);
  else $('count').innerHTML=`<b>Fin</b><span>¡Buen regreso!</span>`;}
 
 // Ruta
-$('route').innerHTML=`<a class="seg end" href="#vuelos" style="--c:var(--bog)"><div><em>27 dic</em><strong>Bogotá</strong></div></a>`+
- STAYS.map(s=>{const c=CITY[s.k];return `<a class="seg" href="#d-${s.in}" style="--c:${c.c};--n:${nights(s)}"><div><em>${fd(s.in)} – ${fd(s.out)}</em><strong>${c.n}</strong></div><div class="nn">${nights(s)}<small>noches</small></div></a>`}).join('')+
- `<a class="seg end" href="#vuelos" style="--c:var(--par)"><div><em>14 ene</em><strong>París</strong></div></a>`;
+const PUB=document.documentElement.classList.contains('pub');
+$('route').innerHTML=`<a class="seg end" href="${PUB?'#pendientes':'#vuelos'}" style="--c:var(--bog)"><div><em>27 dic</em><strong>Bogotá</strong></div></a>`+
+ STAYS.map(s=>{const c=CITY[s.k];return `<a class="seg" href="${PUB?'#opciones':'#d-'+s.in}" style="--c:${c.c};--n:${nights(s)}"><div><em>${fd(s.in)} – ${fd(s.out)}</em><strong>${c.n}</strong></div><div class="nn">${nights(s)}<small>noches</small></div></a>`}).join('')+
+ `<a class="seg end" href="${PUB?'#pendientes':'#vuelos'}" style="--c:var(--par)"><div><em>14 ene</em><strong>París</strong></div></a>`;
 $('legs').innerHTML=LEGS.map(l=>`<span class="${l.ok?'':'p'}">${CITY[l.a].n} → ${CITY[l.b].n}${l.ok?'':' (pendiente)'}</span>`).join('');
 
 // Estado
@@ -515,7 +520,7 @@ $('todo').innerHTML=`<ul>${pend.slice(0,half).map(li).join('')}</ul><ul>${pend.s
   if(!x){h+=`<div class="day out${k===T?' today':''}">${n}</div>`;continue}
   const cs=x[1],bg=cs.length>1?`linear-gradient(90deg,${CITY[cs[0]].c} 50%,${CITY[cs[1]].c} 50%)`:CITY[cs[0]].c;
   const lbl=cs.length>1?`${CITY[cs[0]].n.slice(0,3)} → ${CITY[cs[1]].n.slice(0,3)}`:CITY[cs[0]].n;
-  h+=`<a class="day${k===T?' today':''}" href="#d-${k}">${n}<span class="cty" style="background:${bg}">${lbl}</span><span class="tg">${TAGS[k]||''}</span></a>`}
+  h+=`<a class="day${k===T?' today':''}" ${PUB?'':`href="#d-${k}"`}>${n}<span class="cty" style="background:${bg}">${lbl}</span><span class="tg">${TAGS[k]||''}</span></a>`}
  $('cal').innerHTML=h;
  $('key').innerHTML=['rom','mad','zur','ams','mun','par'].map(k=>`<span style="--c:${CITY[k].c}">${CITY[k].n}</span>`).join('')+'<span style="--c:linear-gradient(90deg,#999 50%,#ccc 50%)">Día de viaje (dos colores)</span>';}
 
