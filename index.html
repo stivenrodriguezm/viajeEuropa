@@ -14,7 +14,7 @@
 --bg:light-dark(#fbfaf7,#141016);--ink:light-dark(#1d1820,#f3eef2);--mute:light-dark(#6b6370,#a99fab);
 --card:light-dark(#fff,#1e1920);--line:light-dark(#e6e1e4,#332b34);
 --wine:#7d1d3f;--wine2:light-dark(#f6e8ed,#2a1620);--ok:#1f8a4c;--okbg:light-dark(#dff3e6,#123322);--pend:light-dark(#b45309,#f0a04b);--pendbg:light-dark(#fdf0dc,#3a2a14);
---rom:#c8553d;--mad:#d99a10;--zur:#d62839;--ams:#ef7a1a;--mun:#2a6fdb;--par:#6c4bd1;--bog:#8a8a8a}
+--rom:#c8553d;--mad:#d99a10;--zur:#d62839;--ams:#ef7a1a;--kol:#13897d;--nur:#a3367a;--mun:#2a6fdb;--par:#6c4bd1;--bog:#8a8a8a}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:64px;scroll-behavior:smooth}
@@ -142,6 +142,22 @@ td small{display:block;color:var(--mute);font-size:14px}
 .chip.rec{background:var(--wine);color:#fff;margin-bottom:6px}
 .chip.no{background:light-dark(#fde2e2,#3a1616);color:light-dark(#b42318,#ff8a80)}
 
+/* Alemania en tren */
+.gstops{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:14px;margin-top:8px}
+.gstop{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--c);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.gstop h3{font-size:26px}
+.gstop .when{font-size:15px;font-weight:700;color:var(--mute)}
+.gstop .tr{background:light-dark(#f3f0f2,#251f27);border-radius:8px;padding:10px 12px;font-size:15px}
+.gstop ul{margin:0;padding-left:20px;font-size:15px}
+.gstop li+li{margin-top:4px}
+.gstop h4{margin:4px 0 0;font-size:15px;text-transform:uppercase;letter-spacing:.04em;color:var(--mute)}
+.gh{list-style:none;margin:0;padding:0!important}
+.gh li{display:flex;justify-content:space-between;gap:10px;align-items:baseline;padding:7px 0;border-bottom:1px solid var(--line)}
+.gh li small{display:block;color:var(--mute);font-size:13px}
+.gh b{flex:none;text-align:right;white-space:nowrap}.gh b small{font-weight:600}
+.gstop .more{align-self:flex-start;font:inherit;font-weight:700;color:light-dark(var(--wine),#ff9fbd);background:none;border:0;padding:6px 0;cursor:pointer;text-decoration:underline}
+.gnote{margin:18px 0 0;font-size:15px;color:var(--mute);max-width:80ch}
+
 /* sitio público: secciones ocultas por ahora */
 .pub #pendientes,.pub #itinerario,.pub #vuelos,.pub #hoteles,.pub #actividades,.pub #info,.pub nav a[data-priv],.pub .npub{display:none}
 
@@ -246,12 +262,12 @@ footer p{margin:0}
 </header>
 
 <nav aria-label="Secciones"><div class="in">
-  <a href="#pendientes" data-priv>Pendientes</a><a href="#calendario">Calendario</a><a href="#itinerario" data-priv>Itinerario</a><a href="#vuelos" data-priv>Vuelos y trenes</a><a href="#hoteles" data-priv>Hoteles</a><a href="#opciones">Dónde dormir</a><a href="#actividades" data-priv>Actividades</a><a href="#info" data-priv>Info útil</a>
+  <a href="#pendientes" data-priv>Pendientes</a><a href="#calendario">Calendario</a><a href="#itinerario" data-priv>Itinerario</a><a href="#vuelos" data-priv>Vuelos y trenes</a><a href="#hoteles" data-priv>Hoteles</a><a href="#alemania">Alemania en tren</a><a href="#opciones">Dónde dormir</a><a href="#actividades" data-priv>Actividades</a><a href="#info" data-priv>Info útil</a>
 </div></nav>
 
 <section class="band" id="pendientes"><div class="in">
   <h2>Faltan los hoteles y casi todas las entradas</h2>
-  <p class="lede">Lo único comprado hasta ahora son los 5 vuelos entre ciudades. Esto es lo que queda, ordenado por fecha.</p>
+  <p class="lede">Lo único comprado hasta ahora son 4 vuelos: Bogotá–Roma, Roma–Madrid, Madrid–Zúrich y Zúrich–Ámsterdam. Esto es lo que queda, ordenado por fecha.</p>
   <div class="stats" id="stats"></div>
   <div id="alerts"></div>
   <div class="todo" id="todo"></div>
@@ -277,14 +293,23 @@ footer p{margin:0}
 </div></section>
 
 <section class="band" id="hoteles"><div class="in">
-  <h2>Hoteles: 6 ciudades, ninguno reservado</h2>
+  <h2>Hoteles: 8 ciudades, ninguno reservado</h2>
   <p class="lede">Noches calculadas desde el itinerario. Para 6 adultos conviene buscar apartamento o 3 habitaciones dobles.</p>
   <div class="hotels" id="hotels"></div>
 </div></section>
 
+<section class="band" id="alemania"><div class="in">
+  <h2>Ámsterdam → Múnich en tren, con 2 noches en el camino</h2>
+  <p class="lede">Propuesta: en vez de ir directo, dormir una noche en Colonia y otra en Núremberg. Las dos ciudades quedan sobre la línea de tren hacia Múnich y los hoteles están a pocos minutos a pie de la estación. El 12, el día del cumpleaños de Danna, solo hay 1 hora de tren por la mañana.</p>
+  <div class="scroll"><table><thead><tr><th>Fecha</th><th>Tren</th><th>Horario</th><th>Precio para los 6</th></tr></thead><tbody id="gtrains"></tbody></table></div>
+  <p class="gnote" id="gtot"></p>
+  <div class="gstops" id="gstops"></div>
+  <p class="gnote">Trenes: precios de Trainline consultados el 17 dic para 6 adultos en 2.ª clase, sin el cargo de gestión de Trainline. Son tarifas de ahorro con tren fijo, y su precio sube a medida que se venden. En bahn.de suele salir igual o más barato, pero no permitió la consulta automática. Bayern – Leverkusen: Bundesliga, miércoles 13 ene, 20:30, según fcbayern.com.</p>
+</div></section>
+
 <section class="band alt" id="opciones"><div class="in">
   <h2>Dónde dormir: top 10 por ciudad</h2>
-  <p class="lede">Precios para sus fechas, en pesos colombianos y con comisiones e impuestos incluidos (consultados el 17 dic; cambian a diario). Todas estaban disponibles para sus fechas al consultarlas. Todas tienen 3 o más habitaciones (en Roma, al menos 4 camas en la zona turística), al menos 2 baños, cocina y lavadora, y están cerca del transporte. Ascensor en casi todas: donde falta confirmarlo, la ficha lo indica. Ordenadas de menor a mayor precio por noche por persona; la marcada como recomendada tiene la mejor relación calidad-precio.</p>
+  <p class="lede">Precios para sus fechas, en pesos colombianos y con comisiones e impuestos incluidos (consultados el 17 dic; cambian a diario). Todas estaban disponibles para sus fechas al consultarlas. En Madrid y Múnich todas tienen al menos 4 camas, 2 baños, cocina y lavadora (o lavandería), y están cerca del transporte. En Colonia y Núremberg (1 noche cada una) son hoteles junto a la estación con 3 habitaciones y baño propio, sin cocina ni lavadora. Ordenadas de menor a mayor precio por noche por persona; la marcada como recomendada tiene la mejor relación calidad-precio.</p>
   <div class="bar2"><div class="filters" id="ctabs"></div><div class="filters" id="vtabs"></div></div>
   <div class="opts" id="opts" hidden></div>
   <div class="mapv" id="mapv">
@@ -329,7 +354,7 @@ footer p{margin:0}
 // ====== DATOS DEL VIAJE: actualizar aquí ======
 const CITY={
   bog:{n:'Bogotá',c:'var(--bog)'},rom:{n:'Roma',c:'var(--rom)'},mad:{n:'Madrid',c:'var(--mad)'},
-  zur:{n:'Zúrich',c:'var(--zur)'},ams:{n:'Ámsterdam',c:'var(--ams)'},mun:{n:'Múnich',c:'var(--mun)'},par:{n:'París',c:'var(--par)'}
+  zur:{n:'Zúrich',c:'var(--zur)'},ams:{n:'Ámsterdam',c:'var(--ams)'},kol:{n:'Colonia',c:'var(--kol)'},nur:{n:'Núremberg',c:'var(--nur)'},mun:{n:'Múnich',c:'var(--mun)'},par:{n:'París',c:'var(--par)'}
 };
 // Estancias (check-in → check-out)
 const STAYS=[
@@ -337,7 +362,9 @@ const STAYS=[
   {k:'mad',in:'2027-01-01',out:'2027-01-05',hotel:'',addr:'',conf:'',ok:false},
   {k:'zur',in:'2027-01-05',out:'2027-01-08',hotel:'',addr:'',conf:'',ok:false},
   {k:'ams',in:'2027-01-08',out:'2027-01-10',hotel:'',addr:'',conf:'',ok:false},
-  {k:'mun',in:'2027-01-10',out:'2027-01-14',hotel:'',addr:'',conf:'',ok:false},
+  {k:'kol',in:'2027-01-10',out:'2027-01-11',hotel:'',addr:'',conf:'',ok:false},
+  {k:'nur',in:'2027-01-11',out:'2027-01-12',hotel:'',addr:'',conf:'',ok:false},
+  {k:'mun',in:'2027-01-12',out:'2027-01-14',hotel:'',addr:'',conf:'',ok:false},
   {k:'par',in:'2027-01-14',out:'2027-01-17',hotel:'',addr:'',conf:'',ok:false}
 ];
 // Vuelos y trenes
@@ -346,7 +373,9 @@ const LEGS=[
   {d:'2027-01-01',a:'rom',b:'mad',m:'Vuelo',info:'',conf:'',ok:true},
   {d:'2027-01-05',a:'mad',b:'zur',m:'Vuelo',info:'',conf:'',ok:true},
   {d:'2027-01-08',a:'zur',b:'ams',m:'Vuelo',info:'',conf:'',ok:true},
-  {d:'2027-01-10',a:'ams',b:'mun',m:'Vuelo',info:'',conf:'',ok:true},
+  {d:'2027-01-10',a:'ams',b:'kol',m:'Tren',info:'ICE 08:31 → 11:23, 1 transbordo · unos $845 mil los 6',conf:'',ok:false},
+  {d:'2027-01-11',a:'kol',b:'nur',m:'Tren',info:'08:31 → 12:43, 1 transbordo · unos $555 mil los 6',conf:'',ok:false},
+  {d:'2027-01-12',a:'nur',b:'mun',m:'Tren',info:'ICE directo 09:55 → 11:03 · unos $337 mil los 6',conf:'',ok:false},
   {d:'2027-01-14',a:'mun',b:'par',m:'Tren',info:'',conf:'',ok:false},
   {d:'2027-01-17',a:'par',b:'bog',m:'Vuelo de regreso',info:'',conf:'',ok:false}
 ];
@@ -369,10 +398,11 @@ const ACTS=[
   {d:'2027-01-08',k:'ams',t:'Crucero por los canales',st:'pend',p:''},
   {d:'2027-01-09',k:'ams',t:'Casa de Ana Frank',st:'pend',p:'Solo online; las entradas se agotan rápido. Comprar ya.'},
   {d:'2027-01-09',k:'ams',t:'Zaanse Schans',st:'free',p:'Molinos; tren o bus desde Ámsterdam.'},
-  {d:'2027-01-10',k:'mun',t:'Hofbräuhaus y Viktualienmarkt',st:'free',p:'Ambiente bávaro.'},
-  {d:'2027-01-11',k:'mun',t:'Castillo de Neuschwanstein',st:'pend',p:'Entradas con horario online. Bayern-Ticket para tren y bus: cubre máx. 5 personas, para 6 se necesitan 2.'},
-  {d:'2027-01-12',k:'mun',t:'Recorrido por Múnich y cumpleaños de Danna',st:'pend',p:'Reservar cena de cumpleaños.'},
-  {d:'2027-01-13',k:'mun',t:'Partido del Bayern Múnich · Allianz Arena',st:'pend',p:'Confirmar calendario: en enero puede haber pausa de invierno.'},
+  {d:'2027-01-10',k:'kol',t:'Catedral de Colonia y casco antiguo',st:'free',p:'La catedral está frente a la estación. Domingo: visitas turísticas por la tarde (confirmar horario). Las tiendas cierran los domingos.'},
+  {d:'2027-01-11',k:'nur',t:'Castillo Imperial y casco antiguo de Núremberg',st:'free',p:'Casco amurallado a 5 min de la estación. El castillo tiene entrada pagada en taquilla.'},
+  {d:'2027-01-12',k:'mun',t:'Recorrido por Múnich y cumpleaños de Danna',st:'pend',p:'Llegan a las 11:03. Marienplatz, Viktualienmarkt y Hofbräuhaus. Reservar cena de cumpleaños.'},
+  {d:'2027-01-13',k:'mun',t:'Castillo de Neuschwanstein',st:'pend',p:'Pasó del 11 al 13. Salir temprano y volver hacia las 17:00 por el partido. Entradas con horario online. Bayern-Ticket para tren y bus: cubre máx. 5 personas, para 6 se necesitan 2.'},
+  {d:'2027-01-13',k:'mun',t:'Bayern Múnich – Bayer Leverkusen · 20:30, Allianz Arena',st:'pend',p:'Bundesliga, miércoles 13 ene. U6 hasta Fröttmaning.',l:'https://fcbayern.com/de/spiele/profis/bundesliga/2026-2027/fc-bayern-muenchen-bayer-04-leverkusen-13-01-2027/spieltag'},
   {d:'',k:'',t:'Ópera o teatro',st:'idea',p:'Idea sin día ni ciudad asignados.'},
   {d:'',k:'',t:'Barcelona',st:'idea',p:'Idea sin día asignado; no está en la ruta actual.'}
 ];
@@ -392,16 +422,16 @@ const DAYS=[
   ['2027-01-07',['zur'],'Zúrich',''],
   ['2027-01-08',['zur','ams'],'Zúrich → Ámsterdam','Rijksmuseum (mañana), Museo Van Gogh (tarde) y crucero por canales.'],
   ['2027-01-09',['ams'],'Ámsterdam','Casa de Ana Frank.|Zaanse Schans.'],
-  ['2027-01-10',['ams','mun'],'Ámsterdam → Múnich','Cervecería Hofbräuhaus, Viktualienmarkt y ambiente bávaro.'],
-  ['2027-01-11',['mun'],'Neuschwanstein','Excursión en tren y bus (Bayern-Ticket) al castillo en los Alpes.'],
-  ['2027-01-12',['mun'],'Cumpleaños de Danna','Recorrido por Múnich y celebración.'],
-  ['2027-01-13',['mun'],'Fútbol en Múnich','Partido del Bayern Múnich en el Allianz Arena.'],
+  ['2027-01-10',['ams','kol'],'Ámsterdam → Colonia','Tren 08:31 → 11:23.|Catedral de Colonia, puente Hohenzollern y casco antiguo junto al Rin.|Cena en una cervecería tradicional (cerveza Kölsch).','Inicio etapa Alemania'],
+  ['2027-01-11',['kol','nur'],'Colonia → Núremberg','Tren 08:31 → 12:43.|Casco antiguo amurallado, plaza del mercado y Castillo Imperial.|Cena: salchichas de Núremberg.'],
+  ['2027-01-12',['nur','mun'],'Cumpleaños de Danna','Tren directo 09:55 → 11:03 a Múnich.|Marienplatz, Viktualienmarkt y Hofbräuhaus.|Cena de cumpleaños.'],
+  ['2027-01-13',['mun'],'Neuschwanstein y Bayern','Excursión al castillo: salir temprano y volver hacia las 17:00.|20:30 Bayern – Leverkusen en el Allianz Arena.'],
   ['2027-01-14',['mun','par'],'Múnich → París','Tren a París.','Inicio etapa Francia'],
   ['2027-01-15',['par'],'París',''],
   ['2027-01-16',['par'],'París',''],
   ['2027-01-17',['par','bog'],'París → Bogotá','Vuelo de regreso a Bogotá.','Fin del viaje']
 ];
-const TAGS={'2026-12-30':'Papa','2027-01-03':'Real Madrid','2027-01-04':'Toledo','2027-01-11':'Castillo','2027-01-12':'Cumpleaños','2027-01-13':'Bayern','2026-12-31':'Nochevieja'};
+const TAGS={'2026-12-30':'Papa','2027-01-03':'Real Madrid','2027-01-04':'Toledo','2027-01-10':'Colonia','2027-01-11':'Núremberg','2027-01-12':'Cumpleaños','2027-01-13':'Castillo y Bayern','2026-12-31':'Nochevieja'};
 // Opciones de hospedaje. fit/kit/asc/tr: 'si' | 'par' | '?' | 'no'
 const LODGE={
  rom:{dates:['2026-12-28','2027-01-01'],
@@ -444,6 +474,29 @@ const LODGE={
   {n:'Apartamento confortable en Atocha',id:'16446376',lat:40.40503,lon:-3.69363,cop:9384421,tax:0,lic:'VT-2328',z:'Atocha · 1,5 km de Sol',
    b:'Hab. 1: 2 sencillas · Hab. 2: doble · Hab. 3: 2 sencillas · 2 baños',fit:'par',t:'Metro Atocha y estación de Atocha (AVE a Toledo) a pocos minutos; el Prado y el Retiro a pie',r:'4,96 · 360 reseñas',
    pro:'Es el mejor calificado de la lista (4,96 con 360 reseñas), con ascensor, lavadora y licencia turística, junto a la estación de Atocha.',ojo:'Solo hay 1 cama doble: una pareja dormiría en 2 sencillas juntas.'}
+ ]},
+ kol:{dates:['2027-01-10','2027-01-11'],
+  note:'<b>Colonia, 1 noche (dom 10 – lun 11 ene), parada del tren a Múnich.</b> Hoteles a menos de 600 m de Köln Hbf con 3 habitaciones (2 camas dobles + 2 individuales) y baño en cada una. Precios de Booking del 17 dic con impuestos; todos estaban disponibles. Para 1 noche no se buscó cocina ni lavadora.',
+  list:[
+  {n:'Premier Inn Köln City Centre',id:'bk-premier-koln',rec:1,lat:50.9453,lon:6.9554,cop:888000,tax:0,src:'Booking.com',url:'https://www.booking.com/hotel/de/premier-inn-koln-city-centre.es.html?checkin=2027-01-10&checkout=2027-01-11&group_adults=6&no_rooms=3&selected_currency=COP',z:'Junto a la estación · 350 m de Köln Hbf (5 min a pie)',b:'3 habitaciones dobles con baño. Al reservar se elige cama doble o 2 individuales: 2 con cama doble y 1 con 2 individuales',fit:'si',coc:'no',lav:'no',t:'Köln Hbf a 350 m; la catedral a 400 m',r:'8,2/10 en Booking',pro:'La más barata con buena nota, a 5 min de la estación y de la catedral.',ojo:'Hotel sin cocina ni lavadora (es 1 noche). La opción de 2 camas individuales depende de disponibilidad: pedirla al reservar. Desayuno aparte.'},
+  {n:'KONCEPT Hotel Zum Kostbaren Blut',id:'bk-koncept-koln',lat:50.9379,lon:6.9602,cop:957000,tax:0,src:'Booking.com',url:'https://www.booking.com/hotel/de/koncept-zum-kostbaren-blut.es.html?checkin=2027-01-10&checkout=2027-01-11&group_adults=6&no_rooms=3&selected_currency=COP',z:'Casco antiguo, cerca del Heumarkt · 600 m de Köln Hbf (8 min a pie)',b:'2 dobles con cama doble + 1 doble con 2 camas individuales, cada una con baño',fit:'si',coc:'no',lav:'no',t:'600 m de la estación; tranvía Heumarkt al lado',r:'8,1/10 en Booking',pro:'En pleno casco antiguo, cerca del Rin y de las cervecerías. Las camas individuales están garantizadas.',ojo:'Un poco más lejos para ir con maletas. Sin cocina ni lavadora.'},
+  {n:'ibis Hotel Köln Am Dom',id:'bk-ibis-koln-dom',lat:50.9425,lon:6.9577,cop:1068000,tax:0,src:'Booking.com',url:'https://www.booking.com/hotel/de/koln-am-dom.es.html?checkin=2027-01-10&checkout=2027-01-11&group_adults=6&no_rooms=3&selected_currency=COP',z:'En el edificio de la estación, frente a la catedral · 100 m',b:'3 habitaciones dobles con baño; se elige cama doble o 2 individuales',fit:'si',coc:'no',lav:'no',t:'Dentro de Köln Hbf',r:'8,1/10 en Booking',pro:'La más cerca: se baja del tren y se llega al hotel sin cruzar la calle. Vista a la catedral.',ojo:'Sin cocina ni lavadora. La opción de 2 camas individuales depende de disponibilidad.'},
+  {n:'Hotel Domblick Garni',id:'bk-domblick-koln',lat:50.9461,lon:6.9591,cop:1079000,tax:0,src:'Booking.com',url:'https://www.booking.com/hotel/de/koeln_domblick.es.html?checkin=2027-01-10&checkout=2027-01-11&group_adults=6&no_rooms=3&selected_currency=COP',z:'Barrio Eigelstein · 350 m al norte de Köln Hbf',b:'2 dobles (cama doble o 2 individuales) + 1 doble con 2 camas individuales, cada una con baño',fit:'si',coc:'no',lav:'no',t:'Köln Hbf a 350 m (5 min a pie)',r:'8,7/10 en Booking',pro:'La mejor calificación de Colonia, con 2 camas individuales garantizadas en una habitación.',ojo:'Hotel pequeño, solo con desayuno. Sin cocina ni lavadora.'}
+ ]},
+ nur:{dates:['2027-01-11','2027-01-12'],
+  note:'<b>Núremberg, 1 noche (lun 11 – mar 12 ene).</b> Hoteles a menos de 500 m de Nürnberg Hbf, con 3 habitaciones o estudios con baño propio. Precios de Booking del 17 dic con impuestos; todos estaban disponibles.',
+  list:[
+  {n:'Eco Smart Apartments Premium Central Station',id:'bk-ecosmart-nbg',lat:49.442,lon:11.0877,cop:699000,tax:0,src:'Booking.com',url:'https://www.booking.com/hotel/de/eco-smart-apartments-premium-central-station.es.html?checkin=2027-01-11&checkout=2027-01-12&group_adults=6&no_rooms=3&selected_currency=COP',z:'Lado sur de la estación (Südstadt) · 500 m de Nürnberg Hbf (7 min a pie)',b:'3 estudios con baño y cocina, cada uno con cama doble extragrande y sofá cama',fit:'si',coc:'si',lav:'?',t:'Nürnberg Hbf a 500 m',r:'8,1/10 en Booking',pro:'La más barata, y cada estudio tiene su propia cocina y baño.',ojo:'Está del lado sur de las vías: al casco antiguo son unos 12 min a pie. En el estudio de los hermanos, uno duerme en el sofá cama.'},
+  {n:'Best Western Hotel Nürnberg am Hauptbahnhof',id:'bk-bw-nbg',rec:1,lat:49.4438,lon:11.0863,cop:775000,tax:0,src:'Booking.com',url:'https://www.booking.com/hotel/de/nurembergbestwestern.es.html?checkin=2027-01-11&checkout=2027-01-12&group_adults=6&no_rooms=3&selected_currency=COP',z:'Junto a la estación (salida sur) · 300 m de Nürnberg Hbf',b:'3 habitaciones dobles con baño; se elige cama doble o 2 individuales',fit:'si',coc:'no',lav:'no',t:'Nürnberg Hbf a 300 m (4 min a pie)',r:'8,5/10 en Booking',pro:'Muy buena nota a buen precio y a 4 min de la estación, cómodo para llegar y salir con maletas.',ojo:'Sin cocina ni lavadora. La opción de 2 camas individuales depende de disponibilidad: pedirla al reservar.'},
+  {n:'NH Collection Nürnberg City',id:'bk-nh-nbg',lat:49.4473,lon:11.0874,cop:996000,tax:0,src:'Booking.com',url:'https://www.booking.com/hotel/de/nhnurnbergcity.es.html?checkin=2027-01-11&checkout=2027-01-12&group_adults=6&no_rooms=3&selected_currency=COP',z:'Frente a la estación, del lado del casco antiguo · 350 m',b:'3 habitaciones dobles con baño; varios tipos de cama a elegir',fit:'si',coc:'no',lav:'no',t:'Nürnberg Hbf a 350 m; la muralla al lado',r:'8,9/10 en Booking',pro:'La mejor calificación, y sale directo a la entrada del casco antiguo.',ojo:'La más cara de las tres. Sin cocina ni lavadora.'}
+ ]},
+ mun:{dates:['2027-01-12','2027-01-14'],
+  note:'<b>Múnich, 2 noches (mar 12 – jue 14 ene), cerca de la estación principal y de Marienplatz.</b> Las únicas opciones disponibles que cumplen todo: al menos 4 camas, 2 baños, cocina y lavadora o lavandería, verificadas en Booking el 17 dic. En Airbnb no hubo ninguna libre con 2 baños completos y 4 camas en la zona. Múnich está caro esas fechas porque del 11 al 15 ene es la feria BAU.',
+  list:[
+  {n:'Numa Munich Blend: 2 estudios',id:'bk-numa-blend',lat:48.1376,lon:11.5605,cop:4896000,tax:0,src:'Booking.com',url:'https://www.booking.com/hotel/de/numa-i-blend-apartments.es.html?checkin=2027-01-12&checkout=2027-01-14&group_adults=6&no_rooms=2&selected_currency=COP',z:'Ludwigsvorstadt · 300 m al sur de München Hbf (4 min a pie)',b:'2 estudios, cada uno con cama doble extragrande, sofá cama, baño y zona de cocina',fit:'si',coc:'si',lav:'si',t:'München Hbf a 300 m (trenes a Neuschwanstein y a París); U-Bahn a Marienplatz en 5 min',r:'8,3/10 en Booking',pro:'La más barata que cumple todo y la más cerca de la estación principal.',ojo:'Quedan justo 2 estudios a ese precio. Son de un solo ambiente: cada pareja comparte con uno de los hermanos, que duerme en el sofá cama. La lavadora y la secadora están en el sótano y se pagan aparte. Entrada digital, sin recepción.'},
+  {n:'Bob W Munich City Centre: 2 apartamentos',id:'bk-bobw-city',rec:1,lat:48.1374,lon:11.5564,cop:5104000,tax:0,src:'Booking.com',url:'https://www.booking.com/hotel/de/bobw-muenchen-city-centre.es.html?checkin=2027-01-12&checkout=2027-01-14&group_adults=6&no_rooms=2&selected_currency=COP',z:'Ludwigsvorstadt · 400 m al sur de München Hbf (6 min a pie)',b:'2 apartamentos, cada uno con dormitorio (cama doble grande), sofá cama en la sala, baño y cocina',fit:'si',coc:'si',lav:'si',t:'München Hbf a 400 m; U-Bahn Theresienwiese y Hauptbahnhof cerca',r:'8,1/10 en Booking',pro:'Cada pareja tiene su dormitorio cerrado y los hermanos duermen en la sala de cada apartamento. Cocina propia y lavandería en el edificio.',ojo:'Stiven y su hermana duermen en sofá cama, no en cama fija. Entrada digital.'},
+  {n:'KOOS Hotel & Apartments City: 2 estudios',id:'bk-koos-city',lat:48.1363,lon:11.5645,cop:5509000,tax:0,src:'Booking.com',url:'https://www.booking.com/hotel/de/city-aparthotel.es.html?checkin=2027-01-12&checkout=2027-01-14&group_adults=6&no_rooms=2&selected_currency=COP',z:'Entre la estación y Sendlinger Tor · 550 m de München Hbf, 800 m de Marienplatz',b:'2 estudios, cada uno con cama doble grande, sofá cama, baño y zona de cocina',fit:'si',coc:'si',lav:'si',t:'Hauptbahnhof y Karlsplatz (Stachus) a 7 min a pie; U6 al Allianz Arena desde Sendlinger Tor',r:'8,7/10 en Booking',pro:'La mejor ubicación para los planes: se llega caminando a Marienplatz, al Viktualienmarkt y a la Hofbräuhaus. Tiene lavadora en el baño y sala de lavandería.',ojo:'Son estudios de un ambiente: cada pareja comparte con uno de los hermanos, que duerme en el sofá cama.'},
+  {n:'Conlon House Central: 2 apartamentos',id:'bk-conlon',lat:48.1363,lon:11.554,cop:5968000,tax:0,src:'Booking.com',url:'https://www.booking.com/hotel/de/conlon-house-central-munchen.es.html?checkin=2027-01-12&checkout=2027-01-14&group_adults=6&no_rooms=2&selected_currency=COP',z:'Westend, junto a la Theresienwiese · 600 m al suroeste de München Hbf',b:'2 apartamentos, cada uno con dormitorio (cama doble extragrande), sofá cama en la sala, baño y cocina',fit:'si',coc:'si',lav:'si',t:'München Hbf a 8 min a pie; U4/U5 Theresienwiese cerca',r:'8,9/10 en Booking',pro:'La mejor calificación de Múnich; cada pareja con su dormitorio y los hermanos en las salas.',ojo:'La más cara de las 4. La lavandería es un servicio pagado, no una lavadora propia.'}
  ]}
 };
 // ====== FIN DE DATOS ======
@@ -469,7 +522,7 @@ const T=ymd(today);
 // Ruta
 const PUB=document.documentElement.classList.contains('pub');
 $('route').innerHTML=`<a class="seg end" href="${PUB?'#calendario':'#vuelos'}" style="--c:var(--bog)"><div><em>27 dic</em><strong>Bogotá</strong></div></a>`+
- STAYS.map(s=>{const c=CITY[s.k];return `<a class="seg" href="${PUB?'#opciones':'#d-'+s.in}" style="--c:${c.c};--n:${nights(s)}"><div><em>${fd(s.in)} – ${fd(s.out)}</em><strong>${c.n}</strong></div><div class="nn">${nights(s)}<small>noches</small></div></a>`}).join('')+
+ STAYS.map(s=>{const c=CITY[s.k];return `<a class="seg" href="${PUB?'#opciones':'#d-'+s.in}" style="--c:${c.c};--n:${nights(s)}"><div><em>${fd(s.in)} – ${fd(s.out)}</em><strong>${c.n}</strong></div><div class="nn">${nights(s)}<small>${nights(s)===1?'noche':'noches'}</small></div></a>`}).join('')+
  `<a class="seg end" href="${PUB?'#calendario':'#vuelos'}" style="--c:var(--bog)"><div><em>17 ene</em><strong>Bogotá</strong></div></a>`;
 $('legs').innerHTML=LEGS.map(l=>`<span class="${l.ok?'':'p'}">${CITY[l.a].n} → ${CITY[l.b].n}${l.ok?'':' (pendiente)'}</span>`).join('');
 
@@ -517,7 +570,7 @@ $('flights').innerHTML=LEGS.map(l=>`<tr><td>${fd(l.d)}</td><td><b>${CITY[l.a].n}
  <td>${l.info?esc(l.info):blank('Aerolínea / hora')}<small>Reserva: ${l.conf?esc(l.conf):blank('código')}${l.note?' · '+esc(l.note):''}</small></td><td>${chip(l.ok?'ok':'pend')}</td></tr>`).join('');
 
 // Hoteles
-$('hotels').innerHTML=STAYS.map(s=>`<div class="hotel" style="--c:${CITY[s.k].c}"><h3>${CITY[s.k].n}</h3><div class="nn">${nights(s)}<small>noches</small></div>
+$('hotels').innerHTML=STAYS.map(s=>`<div class="hotel" style="--c:${CITY[s.k].c}"><h3>${CITY[s.k].n}</h3><div class="nn">${nights(s)}<small>${nights(s)===1?'noche':'noches'}</small></div>
  <dl><dt>Entrada</dt><dd>${fd(s.in)}</dd><dt>Salida</dt><dd>${fd(s.out)}</dd><dt>Hotel</dt><dd>${s.hotel?esc(s.hotel):blank('por definir')}</dd><dt>Dirección</dt><dd>${s.addr?esc(s.addr):blank('—')}</dd><dt>Reserva</dt><dd>${s.conf?esc(s.conf):blank('—')}</dd></dl>
  <p style="margin:12px 0 0">${chip(s.ok?'ok':'pend')}</p></div>`).join('');
 
@@ -528,6 +581,26 @@ $('hotels').innerHTML=STAYS.map(s=>`<div class="hotel" style="--c:${CITY[s.k].c}
   $('acts').innerHTML=ACTS.filter(a=>cur==='all'||a.st===cur).map(a=>`<div class="act"><div class="m"><i style="--c:${a.k?CITY[a.k].c:'var(--mute)'}">${a.k?CITY[a.k].n:'Sin ciudad'} · ${a.d?fd(a.d):'sin fecha'}</i>${chip(a.st)}</div><b>${esc(a.t)}</b>${a.p?`<p>${esc(a.p)}</p>`:''}${a.l?`<a href="${esc(a.l)}" target="_blank" rel="noopener">Ver entradas</a>`:''}</div>`).join('')||'<p>Nada en esta categoría todavía.</p>'};
  $('filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.f;try{localStorage.setItem('eu-f',cur)}catch(e){}draw()});
  draw();}
+
+// Alemania en tren
+{const T=[
+  ['2027-01-10','Ámsterdam Centraal → Köln Hbf','ICE · 1 transbordo','08:31 → 11:23 (2 h 52)',845133,'Otros con el mismo precio: 06:40 → 09:23 y 10:31 → 13:23. Tarifa de grupo Super Sparpreis Europa.'],
+  ['2027-01-11','Köln Hbf → Nürnberg Hbf','ICE · 1 transbordo','08:31 → 12:43 (4 h 12)',555000,'El de 07:35 → 11:23 es más rápido, pero cuesta unos $893 mil.'],
+  ['2027-01-12','Nürnberg Hbf → München Hbf','ICE directo','09:55 → 11:03 (1 h 08)',337000,'Hay trenes directos cada media hora (09:25, 09:29, 10:25…), todos al mismo precio.']];
+ const m=n=>'$'+Math.round(n).toLocaleString('es-CO');
+ $('gtrains').innerHTML=T.map(r=>`<tr><td><b>${fd(r[0])}</b></td><td>${r[1]}<small>${r[2]}</small></td><td>${r[3]}<small>${r[5]}</small></td><td><b>${m(r[4])}</b><small>${m(r[4]/6)} por persona</small></td></tr>`).join('');
+ const tot=T.reduce((a,r)=>a+r[4],0);
+ $('gtot').innerHTML=`<b>Total de los 3 trenes: ${m(tot)} COP para los 6 (${m(tot/6)} por persona).</b> El 10 se puede salir a las 06:40 o a las 10:31 por el mismo precio; el de 08:31 deja la tarde completa en Colonia sin madrugar mucho.`;
+ const S=[
+  {k:'kol',w:'Dom 10 ene · 1 noche',tr:'<b>Tren:</b> Ámsterdam 08:31 → Colonia 11:23',p:['La catedral de Colonia está frente a la estación: una de las más grandes del mundo, con entrada gratis.','Puente Hohenzollern (el de los candados) y la orilla del Rin.','Casco antiguo (Alter Markt) y cena en una cervecería tradicional, como Früh am Dom, a 3 min.','Ojo: es domingo y en Alemania las tiendas cierran; restaurantes, museos y la catedral sí abren.']},
+  {k:'nur',w:'Lun 11 ene · 1 noche',tr:'<b>Tren:</b> Colonia 08:31 → Núremberg 12:43',p:['El casco antiguo amurallado empieza al cruzar la calle desde la estación.','Iglesia de San Lorenzo, plaza del mercado y la Fuente Bella.','Castillo Imperial en lo alto, con vista sobre la ciudad (entrada pagada).','Cena típica: salchichas de Núremberg, y para llevar, Lebkuchen (galletas de especias).']},
+  {k:'mun',w:'Mar 12 – jue 14 ene · 2 noches',tr:'<b>Tren:</b> Núremberg 09:55 → Múnich 11:03',p:['<b>12, cumpleaños de Danna:</b> llegan antes del mediodía. Marienplatz, Viktualienmarkt, Hofbräuhaus y cena de cumpleaños.','<b>13:</b> Neuschwanstein, saliendo temprano y volviendo hacia las 17:00. A las 20:30, Bayern – Leverkusen en el Allianz Arena (U6).','<b>14:</b> tren a París.','Cambio: Neuschwanstein pasa del 11 al 13 y Múnich queda con 2 noches en vez de 4.']}];
+ $('gstops').innerHTML=S.map(o=>{const L=LODGE[o.k],nn=Math.round((pd(L.dates[1])-pd(L.dates[0]))/864e5);
+  return `<div class="gstop" style="--c:${CITY[o.k].c}"><div><div class="when">${o.w}</div><h3>${CITY[o.k].n}</h3></div><div class="tr">${o.tr}</div><h4>Qué hacer</h4><ul>${o.p.map(x=>`<li>${x}</li>`).join('')}</ul>
+   <h4>${o.k==='mun'?'Dónde dormir (cumplen todos los requisitos)':'Dormir junto a la estación'}</h4><ul class="gh">${L.list.map(h=>`<li><span>${h.rec?'★ ':''}<a href="${esc(h.url)}" target="_blank" rel="noopener">${esc(h.n)}</a><small>${esc(h.z.split(' · ').pop())} · ${esc(h.r.replace(' en Booking',''))}</small></span><b>${m(h.cop/nn/6)}<small>noche y persona</small></b></li>`).join('')}</ul>
+   <button type="button" class="more" data-k="${o.k}">Ver fichas y mapa de ${CITY[o.k].n} →</button></div>`}).join('');
+ $('gstops').addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b)return;const t=$('c-'+b.dataset.k);if(t)t.click();$('opciones').scrollIntoView({block:'start'})});
+}
 
 // Opciones de hospedaje (fichas + mapa)
 {const lab={si:['ok','Sí'],par:['pend','Parcial'],'?':['idea','Por confirmar'],no:['no','No']};
@@ -576,18 +649,44 @@ $('hotels').innerHTML=STAYS.map(s=>`<div class="hotel" style="--c:${CITY[s.k].c}
    {n:'Plaza de España',lat:40.4233,lon:-3.7122,s:1,d:'Sugerencia: sáb 2 ene',t:'Final de Gran Vía, entre el Palacio Real y el Templo de Debod.'},
    {n:'Calle Serrano (rebajas)',lat:40.4256,lon:-3.6874,s:1,d:'Sugerencia: dom 3 o lun 4 ene',t:'La calle de compras del barrio de Salamanca para aprovechar las rebajas de enero.'},
    {n:'Museo Reina Sofía',lat:40.4086,lon:-3.6944,s:1,d:'Sugerencia: lun 4 ene',t:'Frente a Atocha (Guernica de Picasso). Encaja al volver de Toledo, pero confirmen el horario.'}
+  ],
+  kol:[
+   {n:'Köln Hbf (estación)',lat:50.9430,lon:6.9587,d:'Dom 10 ene 11:23 · lun 11 ene 08:31',t:'Llegada desde Ámsterdam y salida hacia Núremberg. Hay consignas para maletas.'},
+   {n:'Catedral de Colonia',lat:50.9413,lon:6.9583,d:'Dom 10 ene · tarde',t:'Sale uno de la estación y la tiene enfrente. Entrada gratis; el domingo las visitas turísticas son por la tarde (confirmar horario). Subir a la torre es opcional (533 escalones).'},
+   {n:'Puente Hohenzollern',lat:50.9413,lon:6.9658,d:'Dom 10 ene',t:'El puente de los candados sobre el Rin, a 5 min de la catedral.'},
+   {n:'Früh am Dom (cervecería)',lat:50.9398,lon:6.9566,d:'Dom 10 ene · cena',t:'Cervecería tradicional de Colonia para probar la cerveza Kölsch y comida local, a 3 min de la catedral.'},
+   {n:'Alter Markt y orilla del Rin',lat:50.9384,lon:6.9596,s:1,d:'Sugerencia: dom 10 ene',t:'El casco antiguo con casas de colores y el paseo junto al río.'},
+   {n:'Museo del Chocolate',lat:50.9323,lon:6.9642,s:1,d:'Sugerencia: dom 10 ene',t:'Abre los domingos. A 15 min a pie por la orilla del Rin.'},
+   {n:'Mirador KölnTriangle',lat:50.9411,lon:6.9701,s:1,d:'Sugerencia: dom 10 ene · atardecer',t:'La mejor vista de la catedral y el puente, al otro lado del Rin. Confirmar horario de invierno.'}
+  ],
+  nur:[
+   {n:'Nürnberg Hbf (estación)',lat:49.4456,lon:11.0830,d:'Lun 11 ene 12:43 · mar 12 ene 09:55',t:'Llegada desde Colonia y salida a Múnich. El casco antiguo empieza al cruzar la calle.'},
+   {n:'Castillo Imperial (Kaiserburg)',lat:49.4579,lon:11.0757,d:'Lun 11 ene · tarde',t:'En lo alto del casco antiguo, con vista sobre los techos de la ciudad. Entrada pagada en taquilla.'},
+   {n:'Hauptmarkt y Fuente Bella',lat:49.4539,lon:11.0775,d:'Lun 11 ene',t:'La plaza central, donde se pone el famoso mercado navideño (en enero ya no está).'},
+   {n:'Iglesia de San Lorenzo',lat:49.4508,lon:11.0784,d:'Lun 11 ene',t:'Gótica, de camino entre la estación y la plaza del mercado.'},
+   {n:'Casa de Alberto Durero',lat:49.4573,lon:11.0738,s:1,d:'Sugerencia: lun 11 ene',t:'Junto al castillo; casa museo del pintor.'},
+   {n:'Handwerkerhof',lat:49.4474,lon:11.0820,s:1,d:'Sugerencia: lun 11 ene',t:'Patio de artesanos dentro de la muralla, al salir de la estación. Bueno para salchichas y Lebkuchen.'}
+  ],
+  mun:[
+   {n:'München Hbf (estación)',lat:48.1402,lon:11.5600,d:'Mar 12 (llegada) · mié 13 (Neuschwanstein) · jue 14 (París)',t:'Llegada desde Núremberg a las 11:03, tren regional a Füssen para Neuschwanstein y el tren a París.'},
+   {n:'Marienplatz',lat:48.1374,lon:11.5755,d:'Mar 12 ene · tarde',t:'Ayuntamiento y su carrillón. Punto de partida del recorrido del cumpleaños.'},
+   {n:'Viktualienmarkt',lat:48.1351,lon:11.5763,d:'Mar 12 ene · tarde',t:'Mercado al aire libre a 2 min de Marienplatz.'},
+   {n:'Hofbräuhaus',lat:48.1376,lon:11.5799,d:'Mar 12 ene · noche',t:'La cervecería bávara más famosa. Opción para la cena de cumpleaños (reservar mesa).'},
+   {n:'Frauenkirche',lat:48.1386,lon:11.5736,s:1,d:'Sugerencia: mar 12 ene',t:'La catedral de las dos cúpulas, a 2 min de Marienplatz.'},
+   {n:'Odeonsplatz y Residenz',lat:48.1427,lon:11.5774,s:1,d:'Sugerencia: mar 12 ene',t:'Palacio real de Baviera. Desde aquí sale la U6 al Allianz Arena (estadio fuera del mapa, en Fröttmaning).'},
+   {n:'Jardín Inglés (surfistas del Eisbach)',lat:48.1436,lon:11.5878,s:1,d:'Sugerencia: mar 12 ene',t:'En la entrada sur del parque hay gente surfeando en el río incluso en invierno.'}
   ]};
  let cur='rom',view='map',sel=null;try{cur=localStorage.getItem('eu-c')||'rom';view=localStorage.getItem('eu-v2')||'map'}catch(e){}
  const nights=L=>Math.round((pd(L.dates[1])-pd(L.dates[0]))/864e5);
  const card=(o,i,inMap)=>{const L=LODGE[cur],[a,b]=L.dates,nn=nights(L);
-  return `<article class="opt${o.rec?' top':''}"><div class="hd"><span class="rk">${i+1}</span><div>${o.rec?'<span class="chip rec">Recomendada: mejor calidad-precio</span>':''}<span class="chip src">${o.src?esc(o.src)+' · vía Holidu':'Airbnb'}</span><h3>${esc(o.n)}</h3><div class="z">${esc(o.z)}</div></div></div>
-   <div class="ck">${ck('Camas',o.fit)}${ck('2+ baños','si')}${ck('Cocina',o.coc||'si')}${ck('Lavadora','si')}${o.lic!==undefined?`<span class="chip ${o.lic.startsWith('VT')&&!o.lic.includes('(')?'ok':o.lic?'pend':'no'}">Licencia: ${o.lic?esc(o.lic):'no visible, preguntar'}</span>`:''}</div>
+  return `<article class="opt${o.rec?' top':''}"><div class="hd"><span class="rk">${i+1}</span><div>${o.rec?'<span class="chip rec">Recomendada: mejor calidad-precio</span>':''}<span class="chip src">${o.src?esc(o.src):'Airbnb'}</span><h3>${esc(o.n)}</h3><div class="z">${esc(o.z)}</div></div></div>
+   <div class="ck">${ck('Camas',o.fit)}${ck('2+ baños','si')}${ck('Cocina',o.coc||'si')}${ck('Lavadora',o.lav||'si')}${o.lic!==undefined?`<span class="chip ${o.lic.startsWith('VT')&&!o.lic.includes('(')?'ok':o.lic?'pend':'no'}">Licencia: ${o.lic?esc(o.lic):'no visible, preguntar'}</span>`:''}</div>
    <dl><dt>Camas</dt><dd>${esc(o.b)}</dd><dt>Transporte</dt><dd>${esc(o.t)}</dd><dt>Calificación</dt><dd>${esc(o.r)}</dd></dl>
    <p class="pro"><b>A favor:</b> ${esc(o.pro)}</p><p class="ojo"><b>Ojo:</b> ${esc(o.ojo)}</p>
    <div class="ft"><span class="pr"><b class="big">${money(o.cop/nn/6)}</b> por noche por persona<small><b>${money(o.cop)}</b> total ${nn} noches, ${o.ap?`aprox.: €${o.eur.toLocaleString('es-CO')} del proveedor (1 € ≈ $3.769) + tasa turística estimada; confirmar en el sitio`:'con comisiones e impuestos'} · ${money(o.cop/nn)}/noche · ${money(o.cop/6)} por persona${o.tax?` · incluye ${money(o.tax)} de ${cur==='rom'?'tasa turística':'IVA'}`:''}</small></span>
-   <span class="bt">${inMap?'':`<button type="button" class="mapb" data-m="${i}">Ver en mapa</button>`}<a class="go" href="${esc(o.url||dated('https://www.airbnb.com.co/rooms/'+o.id,a,b))}" target="_blank" rel="noopener">Ver en ${o.src?'Holidu':'Airbnb'}</a></span></div></article>`};
+   <span class="bt">${inMap?'':`<button type="button" class="mapb" data-m="${i}">Ver en mapa</button>`}<a class="go" href="${esc(o.url||dated('https://www.airbnb.com.co/rooms/'+o.id,a,b))}" target="_blank" rel="noopener">Ver en ${o.src?esc(o.src.replace('.com','')):'Airbnb'}</a></span></div></article>`};
  const draw=()=>{const L=LODGE[cur],[a,b]=L.dates,city=CITY[cur].n,nn=nights(L);
-  $('ctabs').innerHTML=Object.keys(LODGE).map(k=>`<button type="button" id="c-${k}" data-c="${k}" aria-pressed="${k===cur}">${CITY[k].n} · ${LODGE[k].list.length} opciones</button>`).join('');
+  $('ctabs').innerHTML=Object.keys(LODGE).map(k=>`<button type="button" id="c-${k}" data-c="${k}" aria-pressed="${k===cur}">${CITY[k].n} · ${LODGE[k].list.length} ${LODGE[k].list.length===1?'opción':'opciones'}</button>`).join('');
   $('vtabs').innerHTML=[['cards','Fichas'],['map','Mapa']].map(([k,t])=>`<button type="button" id="v-${k}" data-v="${k}" aria-pressed="${k===view}">${t}</button>`).join('');
   $('opts').hidden=view!=='cards';$('mapv').hidden=view!=='map';
   if(view==='cards')$('opts').innerHTML=L.list.map((o,i)=>card(o,i)).join('');
@@ -602,7 +701,7 @@ $('hotels').innerHTML=STAYS.map(s=>`<div class="hotel" style="--c:${CITY[s.k].c}
  // ---- Mapa ----
  const svg=$('msvg'),MAP={};let P=null,vb=null,home=null,ST=[],drawn='';
  const col=c=>/^#[0-9a-f]{3,8}$/i.test(c)?c:'#888';
- const okLine={rom:/^[ABC]$/,mad:/^(L\d+|R)$/};
+ const okLine={rom:/^[ABC]$/,mad:/^(L\d+|R)$/,kol:/^\d+$/,nur:/^U[1-3]$/,mun:/^U[1-6]$/};
  const pathOf=(a,z)=>{let s='';for(let i=0;i<a.length;i+=2){const[x,y]=P(a[i],a[i+1]);s+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}return z?s+'Z':s};
  async function drawMap(){
   const c=cur;
@@ -634,7 +733,7 @@ $('hotels').innerHTML=STAYS.map(s=>`<div class="hotel" style="--c:${CITY[s.k].c}
   const order=L.list.map((o,i)=>i).sort((a,b)=>(sel==='h'+a)-(sel==='h'+b)||b-a);
   h+=order.map(i=>{const o=L.list[i],[x,y]=P(o.lon,o.lat),on=sel==='h'+i,R=(on?16:13)*s;return `<g class="hm${on?' on':''}" data-h="${i}" tabindex="0" role="button" aria-label="Opción ${i+1}: ${esc(o.n)}, ${money(o.cop/nn/6)} por noche por persona"><circle cx="${x}" cy="${y}" r="${R}"/><text class="nb" x="${x}" y="${y+4.8*s}" font-size="${14*s}" text-anchor="middle">${i+1}</text><text class="tg" x="${x+R+4*s}" y="${y+4.5*s}" font-size="${12.5*s}">${short(o.cop/nn/6)}</text></g>`}).join('')+'</g>';
   $('mmark').innerHTML=h;svg.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`)}
- function panel(){const L=LODGE[cur],nn=nights(L),back='<button type="button" class="back" id="mback">← Ver las 10 opciones</button>';
+ function panel(){const L=LODGE[cur],nn=nights(L),back=`<button type="button" class="back" id="mback">← Ver las ${L.list.length} opciones</button>`;
   if(sel&&sel[0]==='h')$('mpanel').innerHTML=back+card(L.list[+sel.slice(1)],+sel.slice(1),true);
   else if(sel&&sel[0]==='p'){const p=POI[cur][+sel.slice(1)];$('mpanel').innerHTML=back+`<div class="poi"><span class="chip ${p.s?'pend':'ok'}">${p.s?'Sugerencia':'En el itinerario'}</span><h3>${esc(p.n)}</h3><p class="z">${esc(p.d)}</p><p>${esc(p.t)}</p></div>`}
   else $('mpanel').innerHTML=`<p class="z">Toca un número en el mapa o elige aquí para ver la ficha.</p><ol class="mlist">${L.list.map((o,i)=>`<li><button type="button" data-h="${i}"><span class="rk2">${i+1}</span><span>${esc(o.n)}<small>${money(o.cop/nn/6)} por noche por persona · ${money(o.cop)} total</small></span></button></li>`).join('')}</ol>`}
