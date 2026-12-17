@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Europa 2026–2027</title>
-<meta name="claude:search" content="Página de viaje en grupo para un recorrido por Europa en invierno: ruta por ciudades, calendario día a día, vuelos, hoteles, actividades y lo que falta por reservar. Tiene una franja de ruta con las noches por ciudad, una cuenta regresiva, un calendario de colores y fichas comparativas de apartamentos por ciudad con precios, y un mapa dibujado con río, parques y líneas de metro donde se marcan los alojamientos y los puntos de interés. Es como un itinerario o planificador de viaje compartido.">
-<script>/* En el sitio público (GitHub Pages) solo se muestran: inicio, Pendientes, Calendario y Dónde dormir. Para mostrar todo, borren esta línea. */if(/github\.io$/.test(location.hostname))document.documentElement.classList.add('pub')</script>
+<meta name="claude:search" content="Página de viaje en grupo para un recorrido por Europa en invierno, de diciembre a enero,: ruta por ciudades, calendario día a día, vuelos, hoteles, actividades y lo que falta por reservar. Tiene una franja de ruta con las noches por ciudad, una cuenta regresiva, un calendario de colores y fichas comparativas de apartamentos por ciudad con precios, y un mapa dibujado con río, parques y líneas de metro donde se marcan los alojamientos y los puntos de interés. Es como un itinerario o planificador de viaje compartido.">
+<script>/* En el sitio público (GitHub Pages) solo se muestran: inicio, Calendario y Dónde dormir. Para mostrar todo, borren esta línea. */if(/github\.io$/.test(location.hostname))document.documentElement.classList.add('pub')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -141,7 +141,7 @@ td small{display:block;color:var(--mute);font-size:14px}
 .chip.no{background:light-dark(#fde2e2,#3a1616);color:light-dark(#b42318,#ff8a80)}
 
 /* sitio público: secciones ocultas por ahora */
-.pub #itinerario,.pub #vuelos,.pub #hoteles,.pub #actividades,.pub #info,.pub nav a[data-priv],.pub .npub{display:none}
+.pub #pendientes,.pub #itinerario,.pub #vuelos,.pub #hoteles,.pub #actividades,.pub #info,.pub nav a[data-priv],.pub .npub{display:none}
 
 /* map */
 .bar2{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px}
@@ -233,7 +233,7 @@ footer p{margin:0}
     <div class="top">
       <div>
         <h1>Europa 2026–2027</h1>
-        <p>27 dic – 14 ene · 6 adultos · Italia, España, Suiza, Países Bajos y Alemania</p>
+        <p>27 dic – 17 ene · 6 adultos · Italia, España, Suiza, Países Bajos, Alemania y Francia</p>
       </div>
       <div class="count" id="count"><b>–</b><span>días para salir</span></div>
     </div>
@@ -243,7 +243,7 @@ footer p{margin:0}
 </header>
 
 <nav aria-label="Secciones"><div class="in">
-  <a href="#pendientes">Pendientes</a><a href="#calendario">Calendario</a><a href="#itinerario" data-priv>Itinerario</a><a href="#vuelos" data-priv>Vuelos y trenes</a><a href="#hoteles" data-priv>Hoteles</a><a href="#opciones">Dónde dormir</a><a href="#actividades" data-priv>Actividades</a><a href="#info" data-priv>Info útil</a>
+  <a href="#pendientes" data-priv>Pendientes</a><a href="#calendario">Calendario</a><a href="#itinerario" data-priv>Itinerario</a><a href="#vuelos" data-priv>Vuelos y trenes</a><a href="#hoteles" data-priv>Hoteles</a><a href="#opciones">Dónde dormir</a><a href="#actividades" data-priv>Actividades</a><a href="#info" data-priv>Info útil</a>
 </div></nav>
 
 <section class="band" id="pendientes"><div class="in">
@@ -256,7 +256,7 @@ footer p{margin:0}
 
 <section class="band alt" id="calendario"><div class="in">
   <h2>Calendario</h2>
-  <p class="lede">19 días, 17 noches de hotel.<span class="npub"> Toca un día para ver el detalle.</span></p>
+  <p class="lede">22 días, 20 noches de hotel.<span class="npub"> Toca un día para ver el detalle.</span></p>
   <div class="cal" id="cal"></div>
   <div class="key" id="key"></div>
 </div></section>
@@ -274,7 +274,7 @@ footer p{margin:0}
 </div></section>
 
 <section class="band" id="hoteles"><div class="in">
-  <h2>Hoteles: 5 ciudades, ninguno reservado</h2>
+  <h2>Hoteles: 6 ciudades, ninguno reservado</h2>
   <p class="lede">Noches calculadas desde el itinerario. Para 6 adultos conviene buscar apartamento o 3 habitaciones dobles.</p>
   <div class="hotels" id="hotels"></div>
 </div></section>
@@ -335,7 +335,8 @@ const STAYS=[
   {k:'mad',in:'2027-01-01',out:'2027-01-05',hotel:'',addr:'',conf:'',ok:false},
   {k:'zur',in:'2027-01-05',out:'2027-01-08',hotel:'',addr:'',conf:'',ok:false},
   {k:'ams',in:'2027-01-08',out:'2027-01-10',hotel:'',addr:'',conf:'',ok:false},
-  {k:'mun',in:'2027-01-10',out:'2027-01-14',hotel:'',addr:'',conf:'',ok:false}
+  {k:'mun',in:'2027-01-10',out:'2027-01-14',hotel:'',addr:'',conf:'',ok:false},
+  {k:'par',in:'2027-01-14',out:'2027-01-17',hotel:'',addr:'',conf:'',ok:false}
 ];
 // Vuelos y trenes
 const LEGS=[
@@ -345,7 +346,7 @@ const LEGS=[
   {d:'2027-01-08',a:'zur',b:'ams',m:'Vuelo',info:'',conf:'',ok:true},
   {d:'2027-01-10',a:'ams',b:'mun',m:'Vuelo',info:'',conf:'',ok:true},
   {d:'2027-01-14',a:'mun',b:'par',m:'Tren',info:'',conf:'',ok:false},
-  {d:'',a:'par',b:'bog',m:'Vuelo de regreso',info:'Sin definir en el plan',conf:'',ok:false}
+  {d:'2027-01-17',a:'par',b:'bog',m:'Vuelo de regreso',info:'',conf:'',ok:false}
 ];
 // Actividades: st = ok | pend | idea
 const ACTS=[
@@ -393,7 +394,10 @@ const DAYS=[
   ['2027-01-11',['mun'],'Neuschwanstein','Excursión en tren y bus (Bayern-Ticket) al castillo en los Alpes.'],
   ['2027-01-12',['mun'],'Cumpleaños de Danna','Recorrido por Múnich y celebración.'],
   ['2027-01-13',['mun'],'Fútbol en Múnich','Partido del Bayern Múnich en el Allianz Arena.'],
-  ['2027-01-14',['mun','par'],'Múnich → París','En tren. Lo que sigue después no está definido.']
+  ['2027-01-14',['mun','par'],'Múnich → París','Tren a París.','Inicio etapa Francia'],
+  ['2027-01-15',['par'],'París',''],
+  ['2027-01-16',['par'],'París',''],
+  ['2027-01-17',['par','bog'],'París → Bogotá','Vuelo de regreso a Bogotá.','Fin del viaje']
 ];
 const TAGS={'2026-12-30':'Papa','2027-01-03':'Real Madrid','2027-01-04':'Toledo','2027-01-11':'Castillo','2027-01-12':'Cumpleaños','2027-01-13':'Bayern','2026-12-31':'Nochevieja'};
 // Opciones de hospedaje. fit/kit/asc/tr: 'si' | 'par' | '?' | 'no'
@@ -489,18 +493,19 @@ const T=ymd(today);
 
 // Ruta
 const PUB=document.documentElement.classList.contains('pub');
-$('route').innerHTML=`<a class="seg end" href="${PUB?'#pendientes':'#vuelos'}" style="--c:var(--bog)"><div><em>27 dic</em><strong>Bogotá</strong></div></a>`+
+$('route').innerHTML=`<a class="seg end" href="${PUB?'#calendario':'#vuelos'}" style="--c:var(--bog)"><div><em>27 dic</em><strong>Bogotá</strong></div></a>`+
  STAYS.map(s=>{const c=CITY[s.k];return `<a class="seg" href="${PUB?'#opciones':'#d-'+s.in}" style="--c:${c.c};--n:${nights(s)}"><div><em>${fd(s.in)} – ${fd(s.out)}</em><strong>${c.n}</strong></div><div class="nn">${nights(s)}<small>noches</small></div></a>`}).join('')+
- `<a class="seg end" href="${PUB?'#pendientes':'#vuelos'}" style="--c:var(--par)"><div><em>14 ene</em><strong>París</strong></div></a>`;
+ `<a class="seg end" href="${PUB?'#calendario':'#vuelos'}" style="--c:var(--bog)"><div><em>17 ene</em><strong>Bogotá</strong></div></a>`;
 $('legs').innerHTML=LEGS.map(l=>`<span class="${l.ok?'':'p'}">${CITY[l.a].n} → ${CITY[l.b].n}${l.ok?'':' (pendiente)'}</span>`).join('');
 
 // Estado
 const flOk=LEGS.filter(l=>l.ok).length,hOk=STAYS.filter(s=>s.ok).length,res=ACTS.filter(a=>a.st==='ok'||a.st==='pend'),aOk=res.filter(a=>a.st==='ok').length;
 const stat=(a,b,t)=>`<div class="stat"><b>${a}<small>/${b}</small></b><p>${t}</p><div class="bar"><i style="width:${b?a/b*100:0}%"></i></div></div>`;
 $('stats').innerHTML=stat(flOk,LEGS.length,'Vuelos y trenes comprados')+stat(hOk,STAYS.length,'Hoteles reservados')+stat(aOk,res.length,'Entradas y reservas de actividades')+
- `<div class="stat"><b>17</b><p>Noches de hotel en total</p><div class="bar"><i style="width:0"></i></div></div>`;
+ `<div class="stat"><b>${STAYS.reduce((t,s)=>t+nights(s),0)}</b><p>Noches de hotel en total</p><div class="bar"><i style="width:0"></i></div></div>`;
 $('alerts').innerHTML=[
- '<b>Regreso sin definir.</b> El documento dice que la ruta termina en Alemania → Bogotá, pero el 14 de enero va en tren a París. Falta decidir dónde dormir desde el 14 y el vuelo de vuelta.',
+ '<b>Final del viaje:</b> tren Múnich → París el 14 de enero, 3 noches en París y vuelo de regreso a Bogotá el 17 de enero. Faltan el tren, el hotel en París y el vuelo de vuelta.',
+ '<b>París 15 y 16 de enero</b> están sin actividades.',
  '<b>Zúrich 6 y 7 de enero</b> están sin actividades.',
  '<b>Fecha corregida:</b> el 14 de enero de 2027 es jueves (el documento decía miércoles).'
 ].map(t=>`<p class="alert">${t}</p>`).join('');
@@ -539,8 +544,7 @@ $('flights').innerHTML=LEGS.map(l=>`<tr><td>${fd(l.d)}</td><td><b>${CITY[l.a].n}
 // Hoteles
 $('hotels').innerHTML=STAYS.map(s=>`<div class="hotel" style="--c:${CITY[s.k].c}"><h3>${CITY[s.k].n}</h3><div class="nn">${nights(s)}<small>noches</small></div>
  <dl><dt>Entrada</dt><dd>${fd(s.in)}</dd><dt>Salida</dt><dd>${fd(s.out)}</dd><dt>Hotel</dt><dd>${s.hotel?esc(s.hotel):blank('por definir')}</dd><dt>Dirección</dt><dd>${s.addr?esc(s.addr):blank('—')}</dd><dt>Reserva</dt><dd>${s.conf?esc(s.conf):blank('—')}</dd></dl>
- <p style="margin:12px 0 0">${chip(s.ok?'ok':'pend')}</p></div>`).join('')+
- `<div class="hotel" style="--c:var(--par)"><h3>París</h3><div class="nn">?<small>noches</small></div><dl><dt>Entrada</dt><dd>${fd('2027-01-14')}</dd><dt>Salida</dt><dd>${blank('por definir')}</dd></dl><p style="margin:12px 0 0"><span class="chip idea">Sin plan</span></p></div>`;
+ <p style="margin:12px 0 0">${chip(s.ok?'ok':'pend')}</p></div>`).join('');
 
 // Actividades
 {const F=[['all','Todas'],['pend','Por reservar'],['ok','Compradas'],['free','Sin reserva'],['idea','Ideas']];let cur='all';
