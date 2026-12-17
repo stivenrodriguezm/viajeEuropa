@@ -168,6 +168,12 @@ td small{display:block;color:var(--mute);font-size:14px}
 .parts a{font-weight:700;color:light-dark(var(--wine),#ffb3cb)}
 .parts a.mroute{font-weight:500;color:var(--ink)}
 .visits{margin:18px 0 8px}
+.arenaPin{cursor:pointer;color:light-dark(var(--wine),#ffb1ca)}
+.arenaPin rect{fill:var(--card);stroke:currentColor;stroke-width:1.5}
+.arenaPin:focus-visible rect,.arenaPin:hover rect{stroke-width:3}
+#mmark .arenaPin text{stroke:none;fill:var(--ink);font-weight:700}
+#mmark .arenaPin .time{fill:currentColor;font-size:13px;font-weight:600}
+.places button.match{background:var(--wine);color:white;font-weight:700}
 .places{display:flex;flex-wrap:wrap;gap:6px}
 .places button{background:var(--card);color:var(--ink);font:600 14px Barlow,sans-serif;border:1px solid var(--line);border-radius:16px;padding:8px 10px;cursor:pointer}
 .places button:hover,.places button:focus-visible{background:var(--wine2)}
@@ -724,6 +730,8 @@ $('hotels').innerHTML=STAYS.map(s=>`<div class="hotel" style="--c:${CITY[s.k].c}
    {n:'Handwerkerhof',lat:49.4474,lon:11.0820,s:1,d:'Sugerencia: lun 11 ene',t:'Patio de artesanos dentro de la muralla, al salir de la estación. Bueno para salchichas y Lebkuchen.'}
   ],
   mun:[
+   {match:1,label:'Estadio · Allianz Arena',n:'Estadio del Bayern (Allianz Arena)',lat:48.2188,lon:11.6247,far:1,d:'Mié 13 ene · 20:30 · Bayern Múnich – Bayer Leverkusen',t:'Desde la plaza principal (Marienplatz), tomen el metro U6 hacia el norte y bajen en Fröttmaning. Son unos 16 min de metro. Desde la estación sigan a pie por la explanada hasta el estadio. Dejen tiempo para los controles de entrada.'},
+   {stadiumStop:1,label:'Metro U6 · Fröttmaning',n:'Parada del estadio (Fröttmaning · U6)',lat:48.2119,lon:11.6165,far:1,d:'Mié 13 ene · ida y regreso del partido',t:'Aquí bajan del metro para ir caminando al estadio. Al regreso, tomen la U6 hacia el centro y bajen en la plaza principal (Marienplatz).'},
    {label:'Estación central',n:'Estación central (München Hbf)',lat:48.1402,lon:11.5600,d:'Mar 12 (llegada) · mié 13 (Neuschwanstein) · jue 14 (París)',t:'Busquen «Hauptbahnhof» o «Hbf» en los letreros. Aquí llegan desde Núremberg, toman el tren a Füssen para visitar el castillo y salen hacia París.'},
    {label:'Plaza principal',n:'Plaza principal (Marienplatz)',lat:48.1374,lon:11.5755,d:'Mar 12 ene · tarde',t:'Es la plaza del Ayuntamiento. Busquen el reloj con figuras en la fachada. Aquí empieza el paseo del cumpleaños y se toma el metro U6 hacia el estadio.'},
    {label:'Mercado',n:'Mercado de alimentos (Viktualienmarkt)',lat:48.1351,lon:11.5763,d:'Mar 12 ene · tarde',t:'Puestos de comida al aire libre a 2 min de la plaza principal. Pasen por la iglesia de San Pedro para llegar al mercado.'},
@@ -742,7 +750,6 @@ $('hotels').innerHTML=STAYS.map(s=>`<div class="hotel" style="--c:${CITY[s.k].c}
    {label:'Plaza de los Reyes',n:'Plaza de los Reyes (Königsplatz)',lat:48.1458,lon:11.5655,s:1,d:'Mar 12 · barrio de los museos',t:'Plaza de edificios neoclásicos, a una parada en metro U2 desde la estación central. Se puede seguir a pie a las pinacotecas.'},
    {label:'Pinacoteca Antigua',n:'Pinacoteca Antigua (Alte Pinakothek)',lat:48.14833,lon:11.56996,s:1,d:'Mar 12 · alternativa bajo techo',t:'Pintura europea clásica en Maxvorstadt. Si prefieren arte y diseño modernos, la Pinacoteca de Arte Moderno (Pinakothek der Moderne) queda enfrente.'},
    {label:'Recinto del Oktoberfest',n:'Recinto del Oktoberfest (Theresienwiese)',lat:48.1315,lon:11.5497,s:1,d:'Mar 12 · cerca del alojamiento',t:'Explanada del Oktoberfest. En enero se puede pasear hasta la estatua de Bavaria y la columnata del Salón de la Fama (Ruhmeshalle).'},
-   {label:'Estadio del Bayern',n:'Estadio del Bayern (Allianz Arena)',lat:48.2188,lon:11.6247,far:1,d:'Mié 13 · partido de las 20:30',t:'Tomen el metro U6 en la plaza principal (Marienplatz). Bajen en Fröttmaning, la parada del estadio, tras unos 16 min. Sigan a pie por la explanada y dejen margen para el acceso y los controles.'},
    {label:'Parque Olímpico y centro BMW',n:'Parque Olímpico y centro BMW (Olympiapark y BMW Welt)',lat:48.1772,lon:11.5563,far:1,s:1,d:'Alternativa si cambia el plan',t:'Bajen del metro U3 en la estación Olympiazentrum. Pueden ver los autos en el centro de exposiciones de BMW y luego pasear por el parque olímpico.'},
    {label:'Palacio de Nymphenburg',n:'Palacio de Nymphenburg (Schloss Nymphenburg)',lat:48.1583,lon:11.5033,far:1,s:1,d:'Alternativa de medio día',t:'Palacio y jardines al oeste del centro. Busquen la parada Schloss Nymphenburg y comprueben el horario de invierno antes de salir.'}
   ]};
@@ -827,6 +834,23 @@ $('hotels').innerHTML=STAYS.map(s=>`<div class="hotel" style="--c:${CITY[s.k].c}
   const spots=Object.keys(munPlaces).filter(k=>!chosen||active.includes(k));
   const px=p=>{const [x,y]=P(p.lon,p.lat);return [(x-vb.x)/s,(y-vb.y)/s]};
   const boxes=[[r.width-65,0,r.width,166]],icons=[],anchors=[],labels=[],centers={};
+  // Mantener el estadio a la vista sin alejar el centro ni juntar los precios.
+  const game=POI.mun.findIndex(p=>p.match),stadium=POI.mun[game];
+  const [sx,sy]=px(stadium);
+  const offMap=sx<10||sx>r.width-10||sy<10||sy>r.height-10;
+  let gamePin='';
+  if(offMap){
+   boxes.push([0,0,242,76]);
+   gamePin=`<g transform="translate(10 10)" class="arenaPin" data-p="${game}" role="button" tabindex="0" aria-label="Ver estadio del Bayern, Allianz Arena, y parada de metro U6">
+    <rect width="226" height="58" rx="10"/>
+    <g transform="translate(24 29)" fill="none" stroke="currentColor" stroke-width="1.6">
+     <ellipse rx="14" ry="10"/><ellipse rx="8" ry="4"/><path d="M-14 0v4a14 10 0 0 0 28 0V0"/>
+    </g>
+    <text x="46" y="23" font-size="14">Estadio del Bayern</text>
+    <text x="46" y="43" class="time">Allianz Arena · 13 ene · 20:30</text>
+    <path d="M200 24l12-12m-10 0h10v10" fill="none" stroke="currentColor" stroke-width="2"/>
+   </g>`;
+  }
   const free=(x,y,w,h)=>!boxes.some(([a,b,c,d])=>x<c&&x+w>a&&y<d&&y+h>b);
   const place=(x,y,w,h)=>boxes.push([x,y,x+w,y+h]);
   const label=(n,x,y,pad,cls="")=>{
@@ -898,7 +922,7 @@ $('hotels').innerHTML=STAYS.map(s=>`<div class="hotel" style="--c:${CITY[s.k].c}
    if(x>0&&y>0&&x<r.width&&y<r.height)icons.push(`<g class="hm" pointer-events="none">${label(part.key+' · '+part.adults+' adultos',x,y,18,'tg')}</g>`);
   }
   const places=labels.map(({p,i,x,y,on,name})=>`<g class="pm${p.s?' sug':''}${on?' on':''}" data-p="${i}" tabindex="0" role="button" aria-label="${esc(p.n)}"><title>${esc(p.n)}</title><circle cx="${x}" cy="${y}" r="${p.s?6:7}"/>${name||label(p.label,x,y,10)}</g>`).join('');
-  return `<g transform="translate(${vb.x} ${vb.y}) scale(${s})" stroke-width="3.5">${anchors.join('')}${places}${icons.join('')}${prices.join('')}</g>`;
+  return `<g transform="translate(${vb.x} ${vb.y}) scale(${s})" stroke-width="3.5">${anchors.join('')}${places}${icons.join('')}${prices.join('')}${gamePin}</g>`;
  }
  function munPanel(){
   const k=sel?.startsWith('l')?sel[1]:null;
@@ -909,15 +933,17 @@ $('hotels').innerHTML=STAYS.map(s=>`<div class="hotel" style="--c:${CITY[s.k].c}
    </span></button></li>`).join('');
   return `${k?`<button type="button" class="back" id="mback">← Todas las opciones</button><h3>${k} · ${esc(munPlaces[k].n)}</h3>`:'<p class="z">Cada precio incluye hotel y apartamento. Toca el número para ver los dos lugares o una letra para filtrar.</p>'}
    <ol class="mlist">${rows}</ol>
-   <h3 class="visits">Lugares de interés</h3><div class="places">${POI.mun.map((p,i)=>`<button type="button" data-p="${i}">${esc(p.n)}</button>`).join('')}</div>`;
+   <h3 class="visits">Lugares de interés</h3><div class="places">${POI.mun.map((p,i)=>`<button type="button" class="${p.match?'match':''}" data-p="${i}">${esc(p.n)}${p.match?' · 13 ene · 20:30':''}</button>`).join('')}</div>`;
  }
  function munFocus(){
   if(cur!=='mun'||!home||drawn!==cur||view!=='map')return;
   const r=svg.getBoundingClientRect();
   if(!sel||sel[0]==='l'){vb={...home};return}
-  const pts=sel[0]==='p'?[POI.mun[+sel.slice(1)]]:LODGE.mun.list[+sel.slice(1)].parts;
+  const point=sel[0]==='p'?POI.mun[+sel.slice(1)]:null;
+  const matchView=point&&(point.match||point.stadiumStop);
+  const pts=matchView?POI.mun.filter(p=>p.match||p.stadiumStop):point?[point]:LODGE.mun.list[+sel.slice(1)].parts;
   const xy=pts.map(p=>P(p.lon,p.lat)),x=xy.reduce((a,p)=>a+p[0],0)/xy.length,y=xy.reduce((a,p)=>a+p[1],0)/xy.length;
-  const w=sel[0]==='p'?150:Math.max(115,...xy.map(([a,b])=>3.5*Math.max(Math.abs(a-x),Math.abs(b-y)*r.width/r.height))),h=w*r.height/r.width;
+  const w=matchView?Math.max(155,155*r.width/r.height):point?150:Math.max(115,...xy.map(([a,b])=>3.5*Math.max(Math.abs(a-x),Math.abs(b-y)*r.width/r.height))),h=w*r.height/r.width;
   vb={x:x-w/2,y:y-h/2,w,h};
  }
  function marks(){if(!P||!vb)return;const r=svg.getBoundingClientRect();if(!r.width)return;
@@ -932,7 +958,7 @@ $('hotels').innerHTML=STAYS.map(s=>`<div class="hotel" style="--c:${CITY[s.k].c}
   $('mmark').innerHTML=h;svg.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`)}
  function panel(){const L=LODGE[cur],nn=nights(L),back=`<button type="button" class="back" id="mback">← Ver las ${L.list.length} opciones</button>`;
   if(sel&&sel[0]==='h')$('mpanel').innerHTML=back+card(L.list[+sel.slice(1)],+sel.slice(1),true);
-  else if(sel&&sel[0]==='p'){const p=POI[cur][+sel.slice(1)];$('mpanel').innerHTML=back+`<div class="poi"><span class="chip ${p.s?'pend':'ok'}">${p.s?'Sugerencia':'En el itinerario'}</span><h3>${esc(p.n)}</h3><p class="z">${esc(p.d)}</p><p>${esc(p.t)}</p>${cur==='mun'?`<a href="https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lon}" target="_blank" rel="noopener">Abrir en Google Maps ↗</a>`:''}</div>`}
+  else if(sel&&sel[0]==='p'){const p=POI[cur][+sel.slice(1)];$('mpanel').innerHTML=back+`<div class="poi"><span class="chip ${p.s?'pend':'ok'}">${p.s?'Sugerencia':'En el itinerario'}</span><h3>${esc(p.n)}</h3><p class="z">${esc(p.d)}</p><p>${esc(p.t)}</p>${p.match?`<p><a href="https://www.google.com/maps/dir/?api=1&origin=Marienplatz,Munich&destination=Allianz+Arena,Munich&travelmode=transit" target="_blank" rel="noopener">Ruta desde la plaza principal ↗</a></p><p><a href="https://allianz-arena.com/en/getting-here/matchday" target="_blank" rel="noopener">Cómo llegar el día del partido ↗</a></p>`:''}${cur==='mun'?`<a href="https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lon}" target="_blank" rel="noopener">Abrir en Google Maps ↗</a>`:''}</div>`}
   else if(cur==='mun')$('mpanel').innerHTML=munPanel();
   else $('mpanel').innerHTML=`<p class="z">Toca un número en el mapa o elige aquí para ver la ficha.</p><ol class="mlist">${L.list.map((o,i)=>`<li><button type="button" data-h="${i}"><span class="rk2">${i+1}</span><span>${esc(o.n)}<small>${money(o.cop/nn/6)} por noche por persona · ${money(o.cop)} total</small></span></button></li>`).join('')}</ol>`}
  const pick=v=>{sel=v;munFocus();marks();panel();$('mpanel').scrollTop=0;if(innerWidth<900&&v&&cur!=='mun')$('mpanel').scrollIntoView({block:'nearest',behavior:'smooth'})};
@@ -943,7 +969,11 @@ $('hotels').innerHTML=STAYS.map(s=>`<div class="hotel" style="--c:${CITY[s.k].c}
   pick(targetValue(t));
   if(cur==='mun')$('mapv').scrollIntoView({block:'start',behavior:'smooth'});
  });
- svg.addEventListener('click',e=>{const t=e.target.closest('[data-h],[data-p],[data-l]');if(t&&!moved){pick(targetValue(t));if(cur==='mun'&&innerWidth<900)$('mpanel').scrollIntoView({block:'start',behavior:'smooth'})}});
+ svg.addEventListener('click',e=>{const t=e.target.closest('[data-h],[data-p],[data-l]');if(t&&!moved){
+  const stadium=t.classList.contains('arenaPin');
+  pick(targetValue(t));
+  if(cur==='mun'&&(stadium||innerWidth<900))$(stadium?'mapv':'mpanel').scrollIntoView({block:'start',behavior:'smooth'});
+ }});
  svg.addEventListener('keydown',e=>{const t=e.target.closest('[data-h],[data-p],[data-l]');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(targetValue(t))}});
  const toSvg=(cx,cy)=>{const r=svg.getBoundingClientRect();return[vb.x+(cx-r.left)/r.width*vb.w,vb.y+(cy-r.top)/r.height*vb.h]};
  function zoomAt(f,cx,cy){if(!vb)return;const[x,y]=toSvg(cx,cy),nw=Math.min(home.w*2.5,Math.max(home.w/14,vb.w*f)),k=nw/vb.w;vb={x:x-(x-vb.x)*k,y:y-(y-vb.y)*k,w:nw,h:vb.h*k};marks()}
