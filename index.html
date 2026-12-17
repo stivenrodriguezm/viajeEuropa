@@ -281,9 +281,8 @@ footer p{margin:0}
 
 <section class="band alt" id="opciones"><div class="in">
   <h2>Dónde dormir: top 10 por ciudad</h2>
-  <p class="lede">Solo opciones con precio real para sus fechas. Todas tienen 3 o más habitaciones, al menos 2 baños, cocina y ascensor, y están cerca del transporte. Ordenadas por calidad-precio: la número 1 es la recomendada.</p>
+  <p class="lede">Precios finales de Airbnb para sus fechas, en pesos colombianos y con comisiones e impuestos incluidos (consultados el 16 dic; cambian a diario). Todas tienen 3 o más habitaciones, al menos 2 baños, cocina y ascensor, y están cerca del transporte. Ordenadas por calidad-precio: la número 1 es la recomendada.</p>
   <div class="bar2"><div class="filters" id="ctabs"></div><div class="filters" id="vtabs"></div></div>
-  <div class="alert" id="cnote"></div>
   <div class="opts" id="opts"></div>
   <div class="mapv" id="mapv" hidden>
     <div class="mbox">
@@ -602,7 +601,6 @@ $('hotels').innerHTML=STAYS.map(s=>`<div class="hotel" style="--c:${CITY[s.k].c}
  const draw=()=>{const L=LODGE[cur],[a,b]=L.dates,city=CITY[cur].n,nn=nights(L);
   $('ctabs').innerHTML=Object.keys(LODGE).map(k=>`<button type="button" id="c-${k}" data-c="${k}" aria-pressed="${k===cur}">${CITY[k].n} · ${LODGE[k].list.length} opciones</button>`).join('');
   $('vtabs').innerHTML=[['cards','Fichas'],['map','Mapa']].map(([k,t])=>`<button type="button" id="v-${k}" data-v="${k}" aria-pressed="${k===view}">${t}</button>`).join('');
-  $('cnote').innerHTML=L.note;
   $('opts').hidden=view!=='cards';$('mapv').hidden=view!=='map';
   if(view==='cards')$('opts').innerHTML=L.list.map((o,i)=>card(o,i)).join('');
   else drawMap();
