@@ -277,7 +277,7 @@ footer p{margin:0}
 
 <section class="band alt" id="opciones"><div class="in">
   <h2>Dónde dormir: top 10 por ciudad</h2>
-  <p class="lede">Solo opciones con precio real para sus fechas. Todas tienen 3 o más habitaciones, cocina y ascensor, y están cerca del transporte. Ordenadas por calidad-precio: la número 1 es la recomendada.</p>
+  <p class="lede">Solo opciones con precio real para sus fechas. Todas tienen 3 o más habitaciones, al menos 2 baños, cocina y ascensor, y están cerca del transporte. Ordenadas por calidad-precio: la número 1 es la recomendada.</p>
   <div class="bar2"><div class="filters" id="ctabs"></div><div class="filters" id="vtabs"></div></div>
   <div class="alert" id="cnote"></div>
   <div class="opts" id="opts"></div>
@@ -431,9 +431,6 @@ const LODGE={
  mad:{dates:['2027-01-01','2027-01-05'],
   note:'<b>Precios finales de Airbnb en pesos colombianos para el 1 – 5 ene, 6 adultos, consultados el 16 dic 2026.</b> Incluyen limpieza, comisión de Airbnb e impuestos. Madrid no cobra tasa turística; algunos anfitriones suman el 10 % de IVA, que ya está en el total. Revisé el registro de los 43 pisos con ascensor y cocina en Madrid: <b>la mayoría son “alquiler de temporada”</b>, solo para trabajo o estudios con contrato, y los descarté. Aquí quedan los que tienen licencia turística (VT) y algunos sin registro visible, que están marcados para preguntar.',
   list:[
-  {n:'Piso de 4 habitaciones con terraza en Avenida de América',id:'4202733',lat:40.4381,lon:-3.6731,cop:4877748,tax:0,lic:'VT-3973',z:'Salamanca / Prosperidad · 3,5 km de Sol',
-   b:'Hab. 1: doble · Hab. 2: 2 sencillas · Hab. 3: sencilla · Hab. 4: sencilla · 1,5 baños · terraza de 40 m²',fit:'si',t:'Metro Cartagena a 50 m, Avenida de América a 100 m y Diego de León a 150 m',r:'4,79 · 94 reseñas',
-   pro:'Tiene el mejor precio, licencia turística y 3 estaciones de metro alrededor (unos 15 min a Sol). Los jóvenes tienen cada uno su cuarto.',ojo:'Solo hay 1 cama doble: la segunda pareja usaría el cuarto de 2 sencillas. Tiene 1,5 baños para 6.'},
   {n:'Apartamento comfortable Atocha',id:'16446376',lat:40.40503,lon:-3.69363,cop:9993993,tax:908545,lic:'VT-2328',z:'Atocha / Delicias · 1,6 km de Sol',
    b:'Hab. 1: 2 sencillas · Hab. 2: doble · Hab. 3: 2 sencillas · 2 baños',fit:'par',t:'Metro Palos de la Frontera (L3) a 2 cuadras; Atocha (AVE a Toledo, metro L1) cerca',r:'4,96 · 360 reseñas · Favorito',
    pro:'Es el mejor valorado de Madrid y tiene licencia. Queda perfecto para el tren a Toledo del 4 de enero y cerca del Prado y del Retiro.',ojo:'Solo hay 1 cama doble.'},
@@ -455,6 +452,9 @@ const LODGE={
   {n:'Apartamento de lujo Sol–Gran Vía',id:'31983597',lat:40.41316,lon:-3.70166,cop:8185815,tax:0,lic:'',z:'Barrio de las Letras · 0,4 km de Sol',
    b:'Hab. 1: 2 sencillas · Hab. 2: doble · Hab. 3: doble · sofá cama · 2 baños',fit:'si',t:'Metro Tirso de Molina y Antón Martín',r:'4,35 · 226 reseñas',
    pro:'Tiene las camas exactas que piden (2 dobles y un cuarto con 2 sencillas) y es muy céntrico.',ojo:'Hay que subir unos 10 escalones antes del ascensor, lo que importa por los abuelos. La calificación es más baja y la licencia no aparece.'},
+  {n:'Suites familiares elegantes en Via Monte',id:'1420879606151024243',lat:40.385,lon:-3.6714,cop:6955009,tax:632274,lic:'',z:'Puente de Vallecas · unos 4,4 km de Sol',
+   b:'Hab. 1: doble · Hab. 2: doble · Hab. 3: 1 cama · sofá cama · 2 baños',fit:'par',t:'Zona de la línea 1 de metro, directa a Atocha y Sol (unos 20 min)',r:'4,68 · 38 reseñas',
+   pro:'Es de los más baratos con 2 baños. Las 2 camas dobles están en cuartos separados y tiene secadora y aire acondicionado.',ojo:'Es un barrio residencial lejos del centro, la licencia no aparece en el anuncio (pregunten antes de reservar) y no dice de qué tamaño es la cama de la Hab. 3.'},
   {n:'Amplio piso en Chamberí by beBalmy',id:'1513150129092331582',lat:40.4363,lon:-3.7113,cop:2222493,tax:0,lic:'VT-18228 (pero pide contrato temporal)',z:'Chamberí / Ríos Rosas · 2,3 km de Sol',
    b:'Hab. 1–3: 2 sencillas cada una · Hab. 4: sencilla · 2 baños',fit:'par',t:'Metro en Chamberí (Ríos Rosas, Canal)',r:'4,33 · 36 reseñas',
    pro:'Cuesta menos de la cuarta parte que los demás y tiene 4 habitaciones.',ojo:'No hay camas dobles y la calificación es baja. Además, aunque muestra licencia, pide firmar un contrato temporal: pregunten si aceptan turistas.'},
@@ -585,7 +585,7 @@ $('hotels').innerHTML=STAYS.map(s=>`<div class="hotel" style="--c:${CITY[s.k].c}
  const nights=L=>Math.round((pd(L.dates[1])-pd(L.dates[0]))/864e5);
  const card=(o,i,inMap)=>{const L=LODGE[cur],[a,b]=L.dates,nn=nights(L);
   return `<article class="opt${i===0?' top':''}"><div class="hd"><span class="rk">${i+1}</span><div><h3>${esc(o.n)}</h3><div class="z">${esc(o.z)}</div></div></div>
-   <div class="ck">${ck('Camas',o.fit)}${ck('Cocina','si')}${ck('Ascensor','si')}${o.lic!==undefined?`<span class="chip ${o.lic.startsWith('VT')&&!o.lic.includes('(')?'ok':o.lic?'pend':'no'}">Licencia: ${o.lic?esc(o.lic):'no visible, preguntar'}</span>`:''}</div>
+   <div class="ck">${ck('Camas',o.fit)}${ck('2+ baños','si')}${ck('Cocina','si')}${ck('Ascensor','si')}${o.lic!==undefined?`<span class="chip ${o.lic.startsWith('VT')&&!o.lic.includes('(')?'ok':o.lic?'pend':'no'}">Licencia: ${o.lic?esc(o.lic):'no visible, preguntar'}</span>`:''}</div>
    <dl><dt>Camas</dt><dd>${esc(o.b)}</dd><dt>Transporte</dt><dd>${esc(o.t)}</dd><dt>Calificación</dt><dd>${esc(o.r)}</dd></dl>
    <p class="pro"><b>A favor:</b> ${esc(o.pro)}</p><p class="ojo"><b>Ojo:</b> ${esc(o.ojo)}</p>
    <div class="ft"><span class="pr"><b class="big">${money(o.cop/nn/6)}</b> por noche por persona<small><b>${money(o.cop)}</b> total ${nn} noches, con comisiones e impuestos · ${money(o.cop/nn)}/noche · ${money(o.cop/6)} por persona${o.tax?` · incluye ${money(o.tax)} de ${cur==='rom'?'tasa turística':'IVA'}`:''}</small></span>
