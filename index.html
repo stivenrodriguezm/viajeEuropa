@@ -14,7 +14,7 @@
 --bg:light-dark(#fbfaf7,#141016);--ink:light-dark(#1d1820,#f3eef2);--mute:light-dark(#6b6370,#a99fab);
 --card:light-dark(#fff,#1e1920);--line:light-dark(#e6e1e4,#332b34);
 --wine:#7d1d3f;--wine2:light-dark(#f6e8ed,#2a1620);--ok:#1f8a4c;--okbg:light-dark(#dff3e6,#123322);--pend:light-dark(#b45309,#f0a04b);--pendbg:light-dark(#fdf0dc,#3a2a14);
---rom:#c8553d;--mad:#d99a10;--zur:#d62839;--ams:#ef7a1a;--kol:#13897d;--nur:#a3367a;--mun:#2a6fdb;--par:#6c4bd1;--bog:#8a8a8a}
+--rom:#c8553d;--mad:#d99a10;--zur:#d62839;--eng:#2e8b57;--ams:#ef7a1a;--kol:#13897d;--nur:#a3367a;--mun:#2a6fdb;--par:#6c4bd1;--bog:#8a8a8a}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:64px;scroll-behavior:smooth}
@@ -315,7 +315,7 @@ footer p{margin:0}
 </div></section>
 
 <section class="band" id="hoteles"><div class="in">
-  <h2>Hoteles: 6 ciudades, ninguno reservado</h2>
+  <h2>Hoteles: 7 lugares, ninguno reservado</h2>
   <p class="lede">Noches calculadas desde el itinerario. Para 6 adultos conviene buscar apartamento o 3 habitaciones dobles.</p>
   <div class="hotels" id="hotels"></div>
 </div></section>
@@ -352,7 +352,7 @@ footer p{margin:0}
   <p class="lede">Datos generales para el grupo. Verifiquen requisitos de entrada antes de salir.</p>
   <div class="info">
     <div><h3>Documentos</h3><ul><li>Pasaporte vigente (mín. 3 meses después del regreso).</li><li>Colombianos entran al espacio Schengen sin visa hasta 90 días; Suiza también es Schengen.</li><li>Revisar si el permiso ETIAS ya es obligatorio en sus fechas (estaba previsto para finales de 2026).</li><li>Seguro de viaje con cobertura médica: muy recomendado.</li></ul></div>
-    <div><h3>Dinero</h3><ul><li>Euro (EUR) en Italia, España, Países Bajos y Alemania.</li><li>Franco suizo (CHF) en Zúrich; muchos lugares aceptan tarjeta.</li><li>En Países Bajos algunas tiendas no aceptan tarjetas de crédito extranjeras: llevar débito o efectivo.</li></ul></div>
+    <div><h3>Dinero</h3><ul><li>Euro (EUR) en Italia, España, Países Bajos y Alemania.</li><li>Franco suizo (CHF) en Suiza (Engelberg, Lucerna y Zúrich); muchos lugares aceptan tarjeta.</li><li>En Países Bajos algunas tiendas no aceptan tarjetas de crédito extranjeras: llevar débito o efectivo.</li></ul></div>
     <div><h3>Emergencias</h3><ul><li><b>112</b> funciona en todos los países del viaje.</li><li>Suiza: 117 policía, 144 ambulancia.</li><li>Embajada / consulado de Colombia: anotar dirección en cada país.</li></ul></div>
     <div><h3>Hora y enchufes</h3><ul><li>Europa central = Bogotá <b>+6 horas</b> en invierno.</li><li>Enchufes tipo C/F (dos patas redondas). Suiza usa tipo J, pero el tipo C delgado entra.</li><li>Llevar adaptador universal.</li></ul></div>
     <div><h3>Clima (aprox., promedios dic–ene)</h3><div class="wx" id="wx"></div></div>
@@ -369,13 +369,14 @@ footer p{margin:0}
 // ====== DATOS DEL VIAJE: actualizar aquí ======
 const CITY={
   bog:{n:'Bogotá',c:'var(--bog)'},rom:{n:'Roma',c:'var(--rom)'},mad:{n:'Madrid',c:'var(--mad)'},
-  zur:{n:'Zúrich',c:'var(--zur)'},ams:{n:'Ámsterdam',c:'var(--ams)'},kol:{n:'Colonia',c:'var(--kol)'},nur:{n:'Núremberg',c:'var(--nur)'},mun:{n:'Múnich',c:'var(--mun)'},par:{n:'París',c:'var(--par)'}
+  eng:{n:'Engelberg',c:'var(--eng)'},zur:{n:'Zúrich',c:'var(--zur)'},ams:{n:'Ámsterdam',c:'var(--ams)'},kol:{n:'Colonia',c:'var(--kol)'},nur:{n:'Núremberg',c:'var(--nur)'},mun:{n:'Múnich',c:'var(--mun)'},par:{n:'París',c:'var(--par)'}
 };
 // Estancias (check-in → check-out)
 const STAYS=[
   {k:'rom',in:'2026-12-28',out:'2027-01-01',hotel:'Airbnb · Apartamento en Cavour, Monti',addr:'Zona Cavour / Monti',conf:'',ok:false},
   {k:'mad',in:'2027-01-01',out:'2027-01-05',hotel:'',addr:'',conf:'',ok:false},
-  {k:'zur',in:'2027-01-05',out:'2027-01-08',hotel:'',addr:'',conf:'',ok:false},
+  {k:'eng',in:'2027-01-05',out:'2027-01-07',hotel:'Cabaña en Engelberg o cerca de Lucerna (por elegir)',addr:'',conf:'',ok:false},
+  {k:'zur',in:'2027-01-07',out:'2027-01-08',hotel:'Cerca de la estación central, para ir al aeropuerto',addr:'',conf:'',ok:false},
   {k:'ams',in:'2027-01-08',out:'2027-01-10',hotel:'',addr:'',conf:'',ok:false},
   {k:'mun',in:'2027-01-10',out:'2027-01-14',hotel:'',addr:'',conf:'',ok:false},
   {k:'par',in:'2027-01-14',out:'2027-01-17',hotel:'',addr:'',conf:'',ok:false}
@@ -385,6 +386,8 @@ const LEGS=[
   {d:'2026-12-27',a:'bog',b:'rom',m:'Vuelo',info:'Air Europa · sale 21:35, llega 17:25 del 28 dic',conf:'',ok:true,note:'Confirmar si hay escala'},
   {d:'2027-01-01',a:'rom',b:'mad',m:'Vuelo',info:'Ryanair · 13:25 → 16:00',conf:'',ok:true},
   {d:'2027-01-05',a:'mad',b:'zur',m:'Vuelo',info:'Iberia · 11:15 → 13:35',conf:'',ok:true},
+  {d:'2027-01-05',a:'zur',b:'eng',m:'Tren',info:'Aeropuerto de Zúrich → Lucerna → Engelberg, unas 2 h. No hace falta comprar antes (hay billetes ahorro en la app SBB).',conf:'',ok:false},
+  {d:'2027-01-07',a:'eng',b:'zur',m:'Tren',info:'Lucerna → Zúrich, unos 45 min, cada 30 min',conf:'',ok:false},
   {d:'2027-01-08',a:'zur',b:'ams',m:'Vuelo',info:'KLM · 9:10 → 10:55',conf:'',ok:true},
   {d:'2027-01-10',a:'ams',b:'mun',m:'Vuelo',info:'Sale 9:30 · llega hacia las 10:45',conf:'',ok:true},
   {d:'2027-01-14',a:'mun',b:'par',m:'Tren',info:'',conf:'',ok:false},
@@ -427,10 +430,10 @@ const DAYS=[
   ['2027-01-02',['mad'],'Madrid clásico','10:00 · Palacio Real (invierno: 10:00–18:00; entrada online).|12:30 · Plaza Mayor y almuerzo en el Mercado de San Miguel.|19:00 · Gran Vía y tiendas (las rebajas grandes suelen empezar el 7 de enero).'],
   ['2027-01-03',['mad'],'Fútbol en Madrid','10:30 · Parque del Retiro: estanque y Palacio de Cristal.|13:30 · Almuerzo.|16:00 · Gran Vía y Callao.|Partido del Real Madrid en el Santiago Bernabéu: fecha y hora por confirmar (LaLiga las publica pocas semanas antes). Metro línea 10, estación Santiago Bernabéu.'],
   ['2027-01-04',['mad'],'Toledo','08:45 · Salir a la estación de Atocha.|09:20 · Tren Avant a Toledo (33 min). Comprar ida y vuelta con horario.|10:30 · Subir al casco antiguo (bus urbano o escaleras mecánicas desde la estación).|11:00 · Catedral (lunes a sábado, 10:00–18:30).|13:30 · Almuerzo.|15:00 · Judería y miradores. Ojo: los lunes cierran el Alcázar, el Museo Sefardí y el Museo del Greco.|18:00 · Tren de regreso a Madrid.'],
-  ['2027-01-05',['mad','zur'],'Madrid → Zúrich','08:30 · Salir al aeropuerto (Iberia sale de la T4; taxi con tarifa fija o tren Cercanías C1).|11:15 · Sale el vuelo de Iberia.|13:35 · Llegan a Zúrich. Tren al centro (Zürich HB) en 10–12 min, sale cada pocos minutos.|15:00 · Entrada al alojamiento.|16:00 · Paseo: calle Bahnhofstrasse, mirador de Lindenhof, catedral Grossmünster y casco antiguo.','Inicio etapa Suiza'],
-  ['2027-01-06',['zur'],'Zúrich: sugerencia Lucerna','Sugerencia, sin reserva.|09:00 · Tren a Lucerna (unos 45 min, cada 30 min).|10:00 · Puente de la Capilla, casco antiguo y el León de Lucerna.|13:00 · Almuerzo junto al lago.|15:00 · Opcional: teleférico al monte Pilatus desde Kriens (en invierno solo funciona el teleférico, no el tren de cremallera).|18:00 · Regreso a Zúrich.'],
-  ['2027-01-07',['zur'],'Zúrich: sugerencia chocolate y lago','Sugerencia, sin reserva.|10:00 · Museo del chocolate Lindt Home of Chocolate en Kilchberg (abre 10:00–19:00; tren S8 o barco; entrada con horario).|13:00 · Almuerzo.|15:00 · Paseo por el lago y el barrio de Niederdorf.|Si está despejado: monte Uetliberg (tren S10, 20 min) para ver la ciudad y los Alpes.'],
-  ['2027-01-08',['zur','ams'],'Zúrich → Ámsterdam','07:00 · Tren al aeropuerto de Zúrich (10–12 min).|09:10 · Sale el vuelo de KLM.|10:55 · Llegan a Ámsterdam-Schiphol. Tren a Centraal (15 min, cada pocos minutos).|12:30 · Dejar maletas (la entrada al alojamiento suele ser a las 15:00) y almorzar.|14:00 · Rijksmuseum (abre 9:00–17:00; entrada con horario).|18:30 · Crucero por los canales con la ciudad iluminada (1 h).'],
+  ['2027-01-05',['mad','eng'],'Madrid → Engelberg','08:30 · Salir al aeropuerto (Iberia sale de la T4; taxi con tarifa fija o tren Cercanías C1).|11:15 · Sale el vuelo de Iberia.|13:35 · Llegan a Zúrich.|14:45 · Tren desde el mismo aeropuerto a Lucerna (unos 1 h 10, cada hora).|16:00 · En Lucerna, tren a Engelberg (43 min, cada hora).|17:00 · Llegan a la cabaña. Mercado y cena (en Suiza los supermercados cierran hacia las 19:00–20:00).','Inicio etapa Suiza'],
+  ['2027-01-06',['eng'],'Monte Titlis y nieve','08:30 · Teleférico al monte Titlis desde Engelberg (estación a 10 min a pie del centro): primero la cabina Titlis Xpress y luego el Rotair, la cabina que gira.|10:00 · En la cima (3.020 m): puente colgante Cliff Walk, cueva de hielo y nieve. Hace mucho frío: ropa de nieve, guantes y gafas de sol.|13:00 · Almuerzo arriba o en Engelberg.|15:00 · Tarde en el pueblo: trineo, pista de patinaje o descanso en la cabaña.|Si está nublado, cambien la cima por la mañana del 7 o hagan Lucerna este día.'],
+  ['2027-01-07',['eng','zur'],'Lucerna → Zúrich','09:00 · Salir de la cabaña y tren a Lucerna (43 min). Dejen las maletas en los casilleros de la estación.|10:00 · Lucerna: Puente de la Capilla, casco antiguo y el León de Lucerna.|13:00 · Almuerzo junto al lago.|15:30 · Tren a Zúrich (unos 45 min).|17:00 · Entrada al alojamiento cerca de la estación central.|18:00 · Paseo por el casco antiguo (Niederdorf) y la calle Bahnhofstrasse, y cena. Dejar las maletas listas para el vuelo.'],
+  ['2027-01-08',['zur','ams'],'Zúrich → Ámsterdam','06:45 · Tren al aeropuerto de Zúrich (10–12 min desde la estación central, cada pocos minutos). Estar allá 2 h antes.|09:10 · Sale el vuelo de KLM.|10:55 · Llegan a Ámsterdam-Schiphol. Tren a Centraal (15 min, cada pocos minutos).|12:30 · Dejar maletas (la entrada al alojamiento suele ser a las 15:00) y almorzar.|14:00 · Rijksmuseum (abre 9:00–17:00; entrada con horario).|18:30 · Crucero por los canales con la ciudad iluminada (1 h).'],
   ['2027-01-09',['ams'],'Ámsterdam','09:00 · Tren a Zaanse Schans (17 min hasta Zaandijk Zaanse Schans y 15 min a pie). Molinos y casas de madera; en invierno cierran temprano.|13:30 · Regreso y almuerzo.|15:00 · Museo Van Gogh (entrada con horario, solo online).|19:00 · Casa de Ana Frank (solo online, se agota: comprar ya).|Cena en el barrio Jordaan, al lado de la casa de Ana Frank.'],
   ['2027-01-10',['ams','mun'],'Ámsterdam → Múnich','07:00 · Tren a Schiphol (15 min). Estar en el aeropuerto 2 h antes.|09:30 · Sale el vuelo a Múnich (aerolínea por confirmar en el pasaje).|10:45 · Llegan a Múnich (vuelo de unos 1 h 15 min).|11:15 · Tren S1 o S8 a la estación central o a Marienplatz (40–45 min). Para 6 sirve un billete de grupo (hasta 5 personas) más uno individual.|12:30 · Dejar maletas y almorzar.|14:30 · Marienplatz, catedral (Frauenkirche) y mirador de San Pedro. Es domingo: las tiendas y el mercado Viktualienmarkt están cerrados.|19:00 · Cena en la cervecería Hofbräuhaus (como en el plan original).','Inicio etapa Alemania'],
   ['2027-01-11',['mun'],'Castillo de Neuschwanstein','09:00 · Tren regional a Füssen con el Bayern-Ticket (entre semana vale desde las 9:00; cubre hasta 5 personas, así que necesitan 2).|11:00 · Llegan a Füssen. Bus 73 o 78 a Hohenschwangau (10 min).|11:30 · Subida al castillo a pie (30–40 min) o en carruaje.|13:30 · Visita guiada con horario (entradas online; en invierno las visitas son de 10:00 a 16:00).|15:30 · Bajada y bus a Füssen.|16:00 · Tren de regreso; llegan a Múnich hacia las 18:00.'],
@@ -587,11 +590,11 @@ $('stats').innerHTML=stat(flOk,LEGS.length,'Vuelos y trenes comprados')+stat(hOk
 $('alerts').innerHTML=[
  '<b>Final del viaje:</b> tren Múnich → París el 14 de enero, 3 noches en París y vuelo de regreso a Bogotá el 17 de enero. Faltan el tren, el hotel en París y el vuelo de vuelta.',
  '<b>París 15 y 16 de enero</b> están sin actividades.',
- '<b>Zúrich 6 y 7 de enero</b> están sin actividades.',
+ '<b>Suiza:</b> del 5 al 7 de enero en una cabaña en Engelberg o cerca de Lucerna, y la noche del 7 en Zúrich para tomar el vuelo del 8 sin contratiempos. Falta elegir la cabaña y el hotel en Zúrich.',
  '<b>Fecha corregida:</b> el 14 de enero de 2027 es jueves (el documento decía miércoles).'
 ].map(t=>`<p class="alert">${t}</p>`).join('');
 const pend=[
- ...STAYS.filter(s=>!s.ok).map(s=>({d:s.in,t:`Hotel en ${CITY[s.k].n}`,s:`${nights(s)} noches, check-in ${fd(s.in)}`})),
+ ...STAYS.filter(s=>!s.ok).map(s=>({d:s.in,t:`Hotel en ${CITY[s.k].n}`,s:`${nights(s)} ${nights(s)===1?'noche':'noches'}, check-in ${fd(s.in)}`})),
  ...LEGS.filter(l=>!l.ok).map(l=>({d:l.d,t:`${l.m} ${CITY[l.a].n} → ${CITY[l.b].n}`,s:l.info||''})),
  ...ACTS.filter(a=>a.st==='pend').map(a=>({d:a.d,t:a.t,s:a.p}))
 ].sort((a,b)=>(a.d||'9')<(b.d||'9')?-1:1);
@@ -608,7 +611,7 @@ $('todo').innerHTML=`<ul>${pend.slice(0,half).map(li).join('')}</ul><ul>${pend.s
   const lbl=cs.length>1?`${CITY[cs[0]].n.slice(0,3)} → ${CITY[cs[1]].n.slice(0,3)}`:CITY[cs[0]].n;
   h+=`<a class="day${k===T?' today':''}" ${PUB?'':`href="#d-${k}"`}>${n}<span class="cty" style="background:${bg}">${lbl}</span><span class="tg">${TAGS[k]||''}</span></a>`}
  $('cal').innerHTML=h;
- $('key').innerHTML=['rom','mad','zur','ams','mun','par'].map(k=>`<span style="--c:${CITY[k].c}">${CITY[k].n}</span>`).join('')+'<span style="--c:linear-gradient(90deg,#999 50%,#ccc 50%)">Día de viaje (dos colores)</span>';}
+ $('key').innerHTML=['rom','mad','eng','zur','ams','mun','par'].map(k=>`<span style="--c:${CITY[k].c}">${CITY[k].n}</span>`).join('')+'<span style="--c:linear-gradient(90deg,#999 50%,#ccc 50%)">Día de viaje (dos colores)</span>';}
 
 // Itinerario
 $('itin').innerHTML=DAYS.map(([k,cs,t,a,n])=>{const d=pd(k),items=ACTS.filter(x=>x.d===k);
@@ -971,7 +974,7 @@ $('hotels').innerHTML=STAYS.map(s=>`<div class="hotel" style="--c:${CITY[s.k].c}
  draw();}
 
 // Clima
-{const W=[['Roma',4,13],['Madrid',1,10],['Zúrich',-2,4],['Ámsterdam',1,6],['Múnich',-4,3],['París',3,8]],lo=-6,hi=16,p=v=>(v-lo)/(hi-lo)*100;
+{const W=[['Roma',4,13],['Madrid',1,10],['Engelberg',-6,2],['Zúrich',-2,4],['Ámsterdam',1,6],['Múnich',-4,3],['París',3,8]],lo=-6,hi=16,p=v=>(v-lo)/(hi-lo)*100;
  $('wx').innerHTML=W.map(([c,a,b])=>`<div><span>${c}</span><span class="t"><i style="left:${p(a)}%;width:${p(b)-p(a)}%"></i></span><span>${a}° a ${b}°</span></div>`).join('');}
 }
 </script>
