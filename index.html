@@ -395,7 +395,8 @@ const LEGS=[
 ];
 // Actividades: st = ok | pend | idea
 const ACTS=[
-  {d:'2026-12-28',k:'rom',t:'Paseo nocturno: Fontana di Trevi y Panteón',st:'free',p:'Gratis, sin reserva.'},
+  {d:'2026-12-28',k:'rom',t:'Caminata nocturna y pizza',st:'free',p:'Sin reserva.'},
+  {d:'2026-12-29',k:'rom',t:'Fontana di Trevi al atardecer',st:'free',p:'El sol se pone hacia las 16:45. Para acercarse al borde de la fuente cobran €2 por persona.'},
   {d:'2026-12-29',k:'rom',t:'Coliseo, Foro Romano y Palatino',st:'pend',p:'Entrada con horario; se agota en temporada alta.'},
   {d:'2026-12-29',k:'rom',t:'Trastevere',st:'free',p:'Paseo y cena.'},
   {d:'2026-12-29',k:'rom',t:'Reclamar tickets de la audiencia papal',st:'pend',p:'Se recogen el día anterior en el Portón de Bronce (Vaticano).'},
@@ -422,7 +423,7 @@ const ACTS=[
 const DAYS=[
   ['2026-12-27',['bog','rom'],'Salida de Bogotá','18:30 · Estar en el aeropuerto El Dorado (3 h antes, vuelo internacional).|21:35 · Sale el vuelo de Air Europa (escala en Madrid, por confirmar en el pasaje).','Inicio etapa Italia'],
   ['2026-12-28',['rom'],'Llegada a Roma','17:25 · Llegan a Roma-Fiumicino (hora de Italia, 6 h más que Bogotá). Migración y maletas: cuenten 1 h.|18:45 · Al apartamento: tren Leonardo Express a Termini (32 min, cada 15 min) y metro B una parada hasta Cavour. Con maletas, mejor una van o 2 taxis (tarifa fija al centro).|20:00 · Entrada al apartamento en Cavour (Monti).|21:00 · Caminata nocturna y comer pizza por ahí.'],
-  ['2026-12-29',['rom'],'Roma antigua','08:30 · Coliseo (en invierno abre 8:30–16:30; entrada con horario, comprarla ya). Está a 10 min a pie del apartamento.|10:30 · Foro Romano y Palatino (la misma entrada).|13:30 · Almuerzo en Monti.|15:00 · Recoger las entradas del Papa en el Portón de Bronce, columnata derecha de San Pedro (el día antes, por la tarde; confirmar horario).|17:30 · Atardecer y cena en Trastevere (cruzan el río a pie desde el Vaticano, 25 min).'],
+  ['2026-12-29',['rom'],'Roma antigua','08:30 · Coliseo (en invierno abre 8:30–16:30; entrada con horario, comprarla ya). Está a 10 min a pie del apartamento.|10:30 · Foro Romano y Palatino (la misma entrada).|13:30 · Almuerzo en Monti.|15:00 · Recoger las entradas del Papa en el Portón de Bronce, columnata derecha de San Pedro (el día antes, por la tarde; confirmar horario).|16:15 · Caminata a la Fontana di Trevi para el atardecer (el sol se pone hacia las 16:45). Desde el Vaticano son unos 30 min a pie o 10 min en taxi.|18:00 · Cena en Trastevere (unos 25 min a pie desde Trevi, o taxi).'],
   ['2026-12-30',['rom'],'Vaticano','07:45 · Salir del apartamento (metro A hasta Ottaviano, unos 25 min, y 10 min a pie).|08:30 · Llegar al Vaticano con tiempo: hay fila y control de seguridad antes de entrar.|10:00 · Audiencia general del Papa (entradas ya separadas). Termina hacia el mediodía.|12:30 · Basílica de San Pedro (gratis).|13:30 · Almuerzo en Prati.|15:00 · Museos Vaticanos y Capilla Sixtina (entrada con horario; última entrada 17:00, cierran 19:00).'],
   ['2026-12-31',['rom'],'Nochevieja','09:00 · Tumba del papa Francisco en la Basílica de Santa María la Mayor, a 5 min a pie del apartamento. Gratis; la tumba está en el pasillo izquierdo, junto a la Capilla Paulina.|10:00 · Plaza de España, Via del Corso y Piazza Navona (mercado navideño).|13:30 · Almuerzo y descanso en el apartamento.|20:30 · Cena de fin de año (reservar; muchos restaurantes tienen menú fijo esa noche).|23:30 · Medianoche: el concierto gratis de fin de año suele ser en el Circo Máximo (confirmar a finales de diciembre).'],
   ['2027-01-01',['rom','mad'],'Roma → Madrid','10:00 · Salir del apartamento (1 de enero: transporte reducido, mejor van o taxi). Confirmar en el pasaje si sale de Fiumicino o Ciampino.|13:25 · Sale el vuelo de Ryanair.|16:00 · Llegan a Madrid-Barajas.|16:45 · Al centro: taxi con tarifa fija (2 taxis o una van) o metro línea 8.|18:00 · Entrada al apartamento.|20:00 · Paseo por la Puerta del Sol y la Plaza Mayor, y cena.','Inicio etapa España'],
@@ -646,15 +647,15 @@ $('hotels').innerHTML=STAYS.map(s=>`<div class="hotel" style="--c:${CITY[s.k].c}
  // Puntos de interés: s=1 es sugerencia que encaja con el itinerario
  const POI={
   rom:[
-   {n:'Fontana di Trevi',lat:41.9009,lon:12.4833,d:'Lun 28 dic · noche',t:'Paseo nocturno de llegada. De noche hay menos gente y está iluminada.'},
-   {n:'Panteón',lat:41.8986,lon:12.4769,d:'Lun 28 dic · noche',t:'A 7 min caminando de Trevi. Entrada con boleto de día.'},
+   {n:'Fontana di Trevi',lat:41.9009,lon:12.4833,d:'Mar 29 dic · atardecer',t:'Caminata al atardecer (el sol se pone hacia las 16:45). Para acercarse al borde de la fuente cobran €2 por persona.'},
+   {n:'Panteón',lat:41.8986,lon:12.4769,s:1,d:'Por definir',t:'A 7 min caminando de Trevi. Entrada con boleto de día.'},
    {n:'Coliseo',lat:41.8902,lon:12.4922,d:'Mar 29 dic',t:'Entrada combinada con el Foro Romano y el Palatino, con horario. Comprar online.'},
    {n:'Foro Romano y Palatino',lat:41.8915,lon:12.4865,d:'Mar 29 dic',t:'Misma entrada que el Coliseo.'},
    {n:'Trastevere',lat:41.8894,lon:12.4700,d:'Mar 29 dic · tarde y noche',t:'Barrio para caminar y cenar al cruzar el río.'},
    {n:'San Pedro y Aula Pablo VI',lat:41.9022,lon:12.4545,d:'Mar 29 (tickets) y mié 30 dic, 10:00',t:'Audiencia del Papa en el Aula Pablo VI, junto a la basílica. Los tickets se recogen el día anterior en el Portón de Bronce, en la columnata derecha.'},
    {n:'Museos Vaticanos',lat:41.9065,lon:12.4536,d:'Mié 30 dic',t:'Después de la audiencia. Entrada con horario.'},
-   {n:'Piazza Navona',lat:41.8992,lon:12.4731,s:1,d:'Sugerencia: lun 28 dic',t:'Queda entre el Panteón y Trevi, así que se suma fácil al paseo nocturno. En diciembre suele haber mercado navideño.'},
-   {n:'Plaza de España',lat:41.9059,lon:12.4823,s:1,d:'Sugerencia: lun 28 o jue 31',t:'A 8 min de Trevi. Las escaleras y Via Condotti iluminadas de noche.'},
+   {n:'Piazza Navona',lat:41.8992,lon:12.4731,s:1,d:'Por definir',t:'Queda entre el Panteón y Trevi. En diciembre suele haber mercado navideño.'},
+   {n:'Plaza de España',lat:41.9059,lon:12.4823,s:1,d:'Por definir',t:'A 8 min de Trevi. Las escaleras y Via Condotti iluminadas de noche.'},
    {n:'Castel Sant\'Angelo',lat:41.9031,lon:12.4663,s:1,d:'Sugerencia: mié 30 dic',t:'De camino entre el Vaticano y el centro, cruzando el puente de los ángeles.'},
    {n:'Campo de\' Fiori',lat:41.8956,lon:12.4722,s:1,d:'Sugerencia: mar 29 dic',t:'Mercado por la mañana y ambiente de noche. Queda de paso hacia Trastevere.'},
    {n:'Mirador del Gianicolo',lat:41.8919,lon:12.4614,s:1,d:'Sugerencia: mar 29 dic',t:'La mejor vista de Roma, subiendo desde Trastevere. Ideal al atardecer.'},
