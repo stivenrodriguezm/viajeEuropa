@@ -20,12 +20,13 @@ for u in ['https://overpass-api.de/api/interpreter','https://maps.mail.ru/osm/to
     try: d=json.loads(r);break
     except Exception: print('falló',u,r[:100],file=sys.stderr)
 if d is None: sys.exit(1)
-R=lambda v:round(v,5);flat=lambda g:[c for p in g for c in (R(p['lon']),R(p['lat']))]
+R=lambda v:round(v,5);flat=lambda g:[c for p in g if p for c in (R(p['lon']),R(p['lat']))]
 river=[];parks=[];roads=[];minor=[];lines={};st=[]
 for el in d['elements']:
     t=el.get('tags',{})
     if el['type']=='way' and 'geometry' in el:
-        g=el['geometry']
+        g=[p for p in el['geometry'] if p]
+        if len(g)<2: continue
         if t.get('waterway')=='river': river.append(flat(g))
         elif t.get('leisure')=='park': parks.append(flat(g))
         elif t.get('highway') in ('motorway','trunk','primary','secondary','tertiary'): roads.append(flat(g))

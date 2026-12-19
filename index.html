@@ -192,7 +192,7 @@ td small{display:block;color:var(--mute);font-size:14px}
 #msvg{display:block;width:100%;height:clamp(420px,70vh,760px);touch-action:none;cursor:grab;background:light-dark(#f4f1ec,#1a161c);user-select:none}
 #msvg:active{cursor:grabbing}
 .mmsg{position:absolute;inset:0;display:grid;place-items:center;margin:0;color:var(--mute)}
-.mmsg[hidden]{display:none}
+.mmsg[hidden],#mealOptions[hidden]{display:none}
 .zb{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}
 .zb button{width:44px;height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:700 20px Barlow,sans-serif;cursor:pointer}
 .zb button:focus-visible{outline:3px solid var(--wine)}
@@ -540,6 +540,16 @@ const LODGE={
    b:'Hab. 1: 2 sencillas · Hab. 2: doble · Hab. 3: 2 sencillas · 2 baños',fit:'par',t:'Metro Atocha y estación de Atocha (AVE a Toledo) a pocos minutos; el Prado y el Retiro a pie',r:'4,96 · 360 reseñas',
    pro:'Es el mejor calificado de la lista (4,96 con 360 reseñas), con ascensor, lavadora y licencia turística, junto a la estación de Atocha.',ojo:'Solo hay 1 cama doble: una pareja dormiría en 2 sencillas juntas.'}
  ]},
+ ams:{dates:['2027-01-08','2027-01-09'],asOf:'18 dic',
+  note:'<b>Ámsterdam · noche del 8 al 9 ene 2027.</b> Hoteles con desayuno incluido para los 6, en 3 habitaciones (2 con cama doble y 1 con 2 camas), consultados en Booking el 18 dic. Ordenados de menor a mayor precio.',
+  list:[
+  {n:'Holiday Inn Express Amsterdam – Sloterdijk Station',id:'bk-hie-sloterdijk',rec:1,meal:1,canc:'No reembolsable',lat:52.3882,lon:4.83746,cop:1125960,tax:0,src:'Booking.com',url:'https://www.booking.com/hotel/nl/holiday-inn-express-amsterdam-slotendijk-station.es.html?checkin=2027-01-08&checkout=2027-01-09&group_adults=6&no_rooms=3&group_children=0&selected_currency=COP',z:'Sloterdijk · junto a la estación Amsterdam Sloterdijk (100 m) · 4,4 km de Centraal',b:'2 habitaciones con cama doble para las parejas y 1 con 2 camas individuales para los hermanos, cada una con baño',fit:'si',coc:'no',lav:'no',t:'Estación Sloterdijk a 100 m: tren directo a Schiphol (unos 10 min) y a Centraal (unos 6 min), y metro 50',r:'8,1/10 · 9.845 comentarios en Booking',pro:'La más barata con buena nota y la mejor conectada: desde el aeropuerto llegan en tren directo, y en 6 min están en el centro. Las camas están garantizadas.',ojo:'Zona de oficinas, sin encanto para pasear de noche: el centro queda a un tren. Tarifa no reembolsable; con cancelación gratis (hasta el 7 ene a las 18:00) el total sube a $1.326.180 ($221.030 por persona).'},
+  {n:'Volkshotel',id:'bk-volkshotel',meal:1,canc:'No reembolsable',lat:52.35371,lon:4.91192,cop:1771780,tax:0,src:'Booking.com',url:'https://www.booking.com/hotel/nl/volkshotel-amsterdam.es.html?checkin=2027-01-08&checkout=2027-01-09&group_adults=6&no_rooms=3&group_children=0&selected_currency=COP',z:'Oost, Wibautstraat · 2,9 km de Centraal',b:'2 habitaciones con cama doble y 1 con 2 camas individuales, cada una con baño',fit:'si',coc:'no',lav:'no',t:'Metro Wibautstraat a 100 m (líneas 51, 53 y 54): Centraal en unos 7 min; desde allí, tren a Schiphol',r:'8,6/10 · 4.251 comentarios en Booking',pro:'Hotel con mucho estilo y muy bien calificado, con el metro en la puerta.',ojo:'La habitación de 2 camas individuales cuesta más ($734.460) que las dobles ($518.660 cada una). Tarifa no reembolsable; con cancelación gratis el total sube a $2.036.220 ($339.370 por persona).'},
+  {n:'The Muse Amsterdam',id:'bk-the-muse',meal:1,canc:'No reembolsable',lat:52.35311,lon:4.88112,cop:1786000,tax:0,src:'Booking.com',url:'https://www.booking.com/hotel/nl/bronckhorst.es.html?checkin=2027-01-08&checkout=2027-01-09&group_adults=6&no_rooms=3&group_children=0&selected_currency=COP',z:'Oud-Zuid · a unos 600 m del Museumplein · 3,2 km de Centraal',b:'2 habitaciones con cama doble grande y 1 con 2 camas individuales, cada una con baño',fit:'si',coc:'no',lav:'no',t:'Metro De Pijp (línea 52) a unos 650 m: Centraal en pocos minutos',r:'8,3/10 · 1.821 comentarios en Booking',pro:'Barrio residencial elegante y tranquilo, a pie del Museumplein (Rijksmuseum y Van Gogh) y del barrio De Pijp. Las camas están garantizadas.',ojo:'Hay que caminar unos 8 min hasta el metro. Tarifa no reembolsable; con cancelación gratis el total sube a $1.916.020 ($319.337 por persona).'},
+  {n:'Hotel Prins Hendrik',id:'bk-prins-hendrik',meal:1,canc:'Cancelación gratis hasta el 6 ene',lat:52.37651,lon:4.8997,cop:1812120,tax:0,src:'Booking.com',url:'https://www.booking.com/hotel/nl/prinshendrik.es.html?checkin=2027-01-08&checkout=2027-01-09&group_adults=6&no_rooms=3&group_children=0&selected_currency=COP',z:'Centro · frente a la estación Amsterdam Centraal (300 m)',b:'3 habitaciones dobles con baño; al reservar se elige cama doble o 2 individuales, según disponibilidad',fit:'?',coc:'no',lav:'no',t:'Centraal a 300 m: tren directo a Schiphol (unos 15 min) y metro 52; todo el centro a pie',r:'8,0/10 · 4.298 comentarios en Booking',pro:'La ubicación más práctica: salen de la estación y llegan caminando con las maletas. Cancelación gratis hasta el 6 ene, al mismo precio. El precio ya incluye impuestos.',ojo:'Edificio antiguo. La habitación con 2 camas individuales se pide al reservar y depende de disponibilidad.'},
+  {n:'Best Western Dam Square Inn',id:'bk-dam-square-inn',meal:1,canc:'Cancelación gratis hasta el 5 ene',lat:52.37435,lon:4.89249,cop:1891620,tax:0,src:'Booking.com',url:'https://www.booking.com/hotel/nl/tidam.es.html?checkin=2027-01-08&checkout=2027-01-09&group_adults=6&no_rooms=3&group_children=0&selected_currency=COP',z:'Centro · junto a la Plaza Dam · 750 m de Centraal',b:'2 habitaciones con cama doble y 1 con 2 camas individuales, cada una con baño',fit:'si',coc:'no',lav:'no',t:'Centraal a unos 10 min a pie (tren a Schiphol); tranvías en la Plaza Dam',r:'8,3/10 · 2.120 comentarios en Booking',pro:'En pleno centro, a pasos de la Plaza Dam y de los canales. Camas garantizadas y cancelación gratis hasta el 5 ene.',ojo:'Es de las más caras de la lista. Zona muy turística y con movimiento de noche.'},
+  {n:'Owl Hotel',id:'bk-owl',meal:1,canc:'Con cancelación gratis',lat:52.36177,lon:4.87846,cop:1966700,tax:0,src:'Booking.com',url:'https://www.booking.com/hotel/nl/owlhotelamsterdam.es.html?checkin=2027-01-08&checkout=2027-01-09&group_adults=6&no_rooms=3&group_children=0&selected_currency=COP',z:'Junto al Vondelpark · a 400 m del Leidseplein · 2,4 km de Centraal',b:'1 habitación con 2 camas individuales y 2 dobles en las que se elige cama doble o 2 individuales, según disponibilidad; cada una con baño',fit:'?',coc:'no',lav:'no',t:'Tranvías en el Leidseplein (400 m) hacia Centraal; el Museumplein queda a pie',r:'8,3/10 · 1.854 comentarios en Booking',pro:'La zona más bonita de la lista: calle tranquila junto al Vondelpark, con el Museumplein y el Leidseplein a pie. Tiene cancelación gratis al mismo precio.',ojo:'No hay metro cerca: a Centraal se va en tranvía, o en taxi con las maletas. La cama doble de las parejas depende de disponibilidad. Es la más cara de la lista.'}
+ ]},
  mun:{dates:munDates,list:munPlans}
 };
 // El filtro de comidas solo cambia la tabla. El resumen de Booking también necesita
@@ -685,6 +695,11 @@ $('hotels').innerHTML=STAYS.map(s=>`<div class="hotel" style="--c:${CITY[s.k].c}
    {n:'Calle Serrano (rebajas)',lat:40.4256,lon:-3.6874,s:1,d:'Sugerencia: dom 3 o lun 4 ene',t:'La calle de compras del barrio de Salamanca para aprovechar las rebajas de enero.'},
    {n:'Museo Reina Sofía',lat:40.4086,lon:-3.6944,s:1,d:'Sugerencia: lun 4 ene',t:'Frente a Atocha (Guernica de Picasso). Encaja al volver de Toledo, pero confirmen el horario.'}
   ],
+  ams:[
+   {label:'Estación central',n:'Estación central (Amsterdam Centraal)',lat:52.3789,lon:4.9006,d:'Vie 8 ene · llegada desde Schiphol',t:'Tren directo desde el aeropuerto (unos 15 min). Hay consignas para maletas.'},
+   {n:'Plaza Dam',lat:52.3731,lon:4.8926,s:1,d:'Referencia en el mapa (sin plan)',t:'Centro histórico, a unos 10 min a pie de la estación central.'},
+   {n:'Museumplein',lat:52.3579,lon:4.8817,s:1,d:'Referencia en el mapa (sin plan)',t:'Plaza del Rijksmuseum y del Museo Van Gogh.'}
+  ],
   mun:[
    {match:1,label:'Estadio · Allianz Arena',n:'Estadio del Bayern (Allianz Arena)',lat:48.2188,lon:11.6247,far:1,d:'Mié 13 ene · 20:30 · Bayern Múnich – Bayer Leverkusen',t:'Desde la plaza principal (Marienplatz), tomen el metro U6 hacia el norte y bajen en Fröttmaning. Son unos 16 min de metro. Desde la estación sigan a pie por la explanada hasta el estadio. Dejen tiempo para los controles de entrada.'},
    {stadiumStop:1,label:'Metro U6 · Fröttmaning',n:'Parada del estadio (Fröttmaning · U6)',lat:48.2119,lon:11.6165,far:1,d:'Mié 13 ene · ida y regreso del partido',t:'Aquí bajan del metro para ir caminando al estadio. Al regreso, tomen la U6 hacia el centro y bajen en la plaza principal (Marienplatz).'},
@@ -713,7 +728,7 @@ $('hotels').innerHTML=STAYS.map(s=>`<div class="hotel" style="--c:${CITY[s.k].c}
  if(!LODGE[cur])cur='rom';
  const query=new URLSearchParams(location.search),requested=query.get('mapa');
  if(requested==='mun'){cur=requested;view='map'}
- const trainStop=()=>cur==='kol'||cur==='nur';
+ const trainStop=()=>cur==='ams';
  let meals=query.get('desayuno')!=='0';
  const lodging=()=>{const L=LODGE[cur];return meals&&trainStop()?{...L,list:withMeals(L)}:L};
  const nights=L=>Math.round((pd(L.dates[1])-pd(L.dates[0]))/864e5);
@@ -734,7 +749,7 @@ $('hotels').innerHTML=STAYS.map(s=>`<div class="hotel" style="--c:${CITY[s.k].c}
   return `<article class="opt${o.rec?' top':''}"><div class="hd"><span class="rk">${i+1}</span><div>${o.rec?'<span class="chip rec">Recomendada: mejor calidad-precio</span>':''}<span class="chip src">${o.src?esc(o.src):'Airbnb'}</span><h3>${esc(o.n)}</h3><div class="z">${esc(o.z)}</div></div></div>
    <div class="ck">${ck('Camas',o.fit)}${ck('2+ baños','si')}${o.parts?'<span class="chip ok">Cocina y lavadora en el apartamento</span>':ck('Cocina',o.coc||'si')+ck('Lavadora',o.lav||'si')}${o.lic!==undefined?`<span class="chip ${o.lic.startsWith('VT')&&!o.lic.includes('(')?'ok':o.lic?'pend':'no'}">Licencia: ${o.lic?esc(o.lic):'no visible, preguntar'}</span>`:''}</div>
    ${o.meal?mealTag(o):o.mealRate?`<p><b>Con desayuno para los seis · ${money(o.mealRate.cop/6)} por persona</b> (${money(o.mealRate.cop)} en total). ${esc(o.mealRate.b)} ${esc(o.mealRate.ojo)} <a href="${esc(o.mealRate.url)}" target="_blank" rel="noopener">Ver las 3 habitaciones con desayuno en Booking ↗</a></p>`:''}
-   ${o.meal?`<div class="rateLink"><a href="${esc(o.url)}" target="_blank" rel="noopener">Ver las 3 habitaciones con desayuno en Booking ↗</a><small>${money(o.cop)} para los 6 · Impuestos y desayuno incluidos · No reembolsable</small></div>`:''}
+   ${o.meal?`<div class="rateLink"><a href="${esc(o.url)}" target="_blank" rel="noopener">Ver las 3 habitaciones con desayuno en Booking ↗</a><small>${money(o.cop)} para los 6 · Impuestos y desayuno incluidos · ${esc(o.canc||'No reembolsable')}</small></div>`:''}
    ${o.parts?partsHTML(o):''}
    <dl><dt>Camas</dt><dd>${esc(o.b)}</dd><dt>Transporte</dt><dd>${esc(o.t)}</dd><dt>Calificación</dt><dd>${esc(o.r)}</dd></dl>
    <p class="pro"><b>A favor:</b> ${esc(o.pro)}</p><p class="ojo"><b>Ojo:</b> ${esc(o.ojo)}</p>
@@ -749,8 +764,9 @@ $('hotels').innerHTML=STAYS.map(s=>`<div class="hotel" style="--c:${CITY[s.k].c}
   $('munIntro').hidden=cur!=='mun';$('lodgingIntro').hidden=cur==='mun'||trainStop();
   $('mealBar').hidden=!trainStop();
   if(trainStop()){
+   $('mealOptions').hidden=withMeals(LODGE[cur]).length===LODGE[cur].list.length;
    $('mealOptions').innerHTML=`<button type="button" data-meals="1" aria-pressed="${meals}">Con desayuno incluido (${withMeals(LODGE[cur]).length})</button><button type="button" data-meals="0" aria-pressed="${!meals}">Todas las opciones (${LODGE[cur].list.length})</button>`;
-   $('mealInfo').innerHTML=L.note+' <b>Precios por noche y persona en COP</b> con impuestos al 17 dic. '+(meals?'Los enlaces abren la selección para 6 adultos en 3 habitaciones. El resumen debe decir <b>«Desayuno incluido»</b> tanto en las dos habitaciones de pareja como en la de los hermanos.':'Solo las tarifas marcadas con «Desayuno incluido» lo incluyen para los seis.');
+   $('mealInfo').innerHTML=L.note+' <b>Precios por noche y persona en COP</b> con impuestos al '+(L.asOf||'17 dic')+'. '+(meals?'Los enlaces abren el hotel en Booking para 6 adultos en 3 habitaciones. Al reservar, elijan tarifas que digan <b>«Desayuno incluido»</b> en las tres habitaciones: dos con cama doble y una con 2 camas individuales.':'Solo las tarifas marcadas con «Desayuno incluido» lo incluyen para los seis.');
   }
   $('ctabs').innerHTML=Object.keys(LODGE).map(k=>`<button type="button" id="c-${k}" data-c="${k}" aria-pressed="${k===cur}">${CITY[k].n} · ${LODGE[k].list.length} ${LODGE[k].list.length===1?'opción':'opciones'}</button>`).join('');
   $('vtabs').innerHTML=[['cards','Fichas'],['map','Mapa']].map(([k,t])=>`<button type="button" id="v-${k}" data-v="${k}" aria-pressed="${k===view}">${t}</button>`).join('');
@@ -778,7 +794,7 @@ $('hotels').innerHTML=STAYS.map(s=>`<div class="hotel" style="--c:${CITY[s.k].c}
  // ---- Mapa ----
  const svg=$('msvg'),MAP={};let P=null,vb=null,home=null,ST=[],drawn='';
  const col=c=>/^#[0-9a-f]{3,8}$/i.test(c)?c:'#888';
- const okLine={rom:/^[ABC]$/,mad:/^(L\d+|R)$/,kol:/^\d+$/,nur:/^U[1-3]$/,mun:/^U[1-6]$/};
+ const okLine={rom:/^[ABC]$/,mad:/^(L\d+|R)$/,ams:/^5[0-4]$/,kol:/^\d+$/,nur:/^U[1-3]$/,mun:/^U[1-6]$/};
  const pathOf=(a,z)=>{let s='';for(let i=0;i<a.length;i+=2){const[x,y]=P(a[i],a[i+1]);s+=(i?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}return z?s+'Z':s};
  async function drawMap(){
   const c=cur;
