@@ -94,12 +94,12 @@ Prueba local: `python3 -m http.server 8765` y abre http://127.0.0.1:8765/ (en `f
 | Madrid | 1–5 ene | |
 | Zúrich | 5–8 ene | |
 | Ámsterdam | 8–10 ene | |
-| Ámsterdam → Múnich | 10 ene | Vuelo 9:30, **comprado** |
+| Ámsterdam → Múnich | 10 ene | Vuelo 9:30, **SIN comprar** (corrección del 19 dic); se evalúa el Nightjet del 9 |
 | Múnich | 10–14 ene | 4 noches |
 | París | 14–17 ene | Tren desde Múnich el 14 |
 | París → Bogotá | 17 ene | Vuelo |
 
-- **Vuelos comprados (5):** Bogotá–Roma, Roma–Madrid, Madrid–Zúrich, Zúrich–Ámsterdam y **Ámsterdam–Múnich (10 ene, 9:30; avisado el 18 dic)**.
+- **Vuelos comprados (4):** Bogotá–Roma, Roma–Madrid, Madrid–Zúrich y Zúrich–Ámsterdam. Ámsterdam–Múnich NO está comprado (19 dic).
 - **18 dic: se cancelaron las paradas en Colonia y Núremberg.** Ya no hay tren por Alemania; la sección `#alemania` y los datos de Colonia y Núremberg se borraron de la página. Lo que se hará en Múnich el 10 y el 11 está "por definir" (el usuario lo decidirá).
 - **Múnich:**
   - 12 ene, **cumpleaños de una integrante del grupo**: Marienplatz, Viktualienmarkt, Hofbräuhaus y cena.
