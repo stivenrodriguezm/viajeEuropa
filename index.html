@@ -101,6 +101,7 @@ nav a:hover,nav a:focus-visible{border-color:#fff;outline:none}
 .row ul{margin:8px 0 0;padding-left:20px}
 .row .note{margin:8px 0 0;font-size:15px;color:var(--mute)}
 .row .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.row li.hr{list-style:none;margin-left:-20px;display:grid;grid-template-columns:52px minmax(0,1fr);gap:6px}.row li.hr b{font-variant-numeric:tabular-nums}
 .row.free ul{color:var(--mute);font-style:italic}
 .row.bday{background:light-dark(#fff6d9,#2b2510);margin-inline:-12px;padding-inline:12px;border-radius:8px}
 @media(max-width:560px){.row{grid-template-columns:68px minmax(0,1fr);gap:12px}.row .dt b{font-size:36px}}
@@ -382,12 +383,12 @@ const STAYS=[
 // Vuelos y trenes
 const LEGS=[
   {d:'2026-12-27',a:'bog',b:'rom',m:'Vuelo',info:'Air Europa · sale 21:35, llega 17:25 del 28 dic',conf:'',ok:true,note:'Confirmar si hay escala'},
-  {d:'2027-01-01',a:'rom',b:'mad',m:'Vuelo',info:'',conf:'',ok:true},
-  {d:'2027-01-05',a:'mad',b:'zur',m:'Vuelo',info:'',conf:'',ok:true},
-  {d:'2027-01-08',a:'zur',b:'ams',m:'Vuelo',info:'',conf:'',ok:true},
-  {d:'2027-01-10',a:'ams',b:'mun',m:'Vuelo',info:'Sale a las 9:30',conf:'',ok:true},
+  {d:'2027-01-01',a:'rom',b:'mad',m:'Vuelo',info:'Ryanair · 13:25 → 16:00',conf:'',ok:true},
+  {d:'2027-01-05',a:'mad',b:'zur',m:'Vuelo',info:'Iberia · 11:15 → 13:35',conf:'',ok:true},
+  {d:'2027-01-08',a:'zur',b:'ams',m:'Vuelo',info:'KLM · 9:10 → 10:55',conf:'',ok:true},
+  {d:'2027-01-10',a:'ams',b:'mun',m:'Vuelo',info:'Sale 9:30 · llega hacia las 10:45',conf:'',ok:true},
   {d:'2027-01-14',a:'mun',b:'par',m:'Tren',info:'',conf:'',ok:false},
-  {d:'2027-01-17',a:'par',b:'bog',m:'Vuelo de regreso',info:'',conf:'',ok:false}
+  {d:'2027-01-17',a:'par',b:'bog',m:'Vuelo de regreso',info:'Avianca (según el documento) · hora por confirmar',conf:'',ok:false}
 ];
 // Actividades: st = ok | pend | idea
 const ACTS=[
@@ -408,38 +409,39 @@ const ACTS=[
   {d:'2027-01-08',k:'ams',t:'Crucero por los canales',st:'pend',p:''},
   {d:'2027-01-09',k:'ams',t:'Casa de Ana Frank',st:'pend',p:'Solo online; las entradas se agotan rápido. Comprar ya.'},
   {d:'2027-01-09',k:'ams',t:'Zaanse Schans',st:'free',p:'Molinos; tren o bus desde Ámsterdam.'},
-  {d:'2027-01-12',k:'mun',t:'Recorrido por Múnich y cumpleaños de Danna',st:'pend',p:'Plaza principal (Marienplatz), mercado (Viktualienmarkt) y cervecería (Hofbräuhaus). Reservar cena de cumpleaños.'},
-  {d:'2027-01-13',k:'mun',t:'Castillo de Neuschwanstein',st:'pend',p:'Pasó del 11 al 13. Salir temprano y volver hacia las 17:00 por el partido. Entradas con horario online. Bayern-Ticket para tren y bus: cubre máx. 5 personas, para 6 se necesitan 2.'},
+  {d:'2027-01-10',k:'mun',t:'Cena en la cervecería Hofbräuhaus',st:'free',p:'Domingo: tiendas y mercado cerrados; la cervecería sí abre.'},
+  {d:'2027-01-12',k:'mun',t:'Recorrido por Múnich y cumpleaños de Danna',st:'pend',p:'Mercado (Viktualienmarkt), plaza principal (Marienplatz) y Jardín Inglés. Reservar cena de cumpleaños.'},
+  {d:'2027-01-11',k:'mun',t:'Castillo de Neuschwanstein',st:'pend',p:'Vuelve al 11, como en el plan original: ahora hay 4 días en Múnich y el 13 queda libre para el partido. Entradas con horario online. Bayern-Ticket para tren y bus: cubre máx. 5 personas, para 6 se necesitan 2.'},
   {d:'2027-01-13',k:'mun',t:'Bayern Múnich – Bayer Leverkusen · 20:30, Allianz Arena',st:'pend',p:'Bundesliga, miércoles 13 ene. U6 hasta Fröttmaning.',l:'https://fcbayern.com/de/spiele/profis/bundesliga/2026-2027/fc-bayern-muenchen-bayer-04-leverkusen-13-01-2027/spieltag'},
   {d:'',k:'',t:'Ópera o teatro',st:'idea',p:'Idea sin día ni ciudad asignados.'},
   {d:'',k:'',t:'Barcelona',st:'idea',p:'Idea sin día asignado; no está en la ruta actual.'}
 ];
 // Días
 const DAYS=[
-  ['2026-12-27',['bog','rom'],'Salida de Bogotá','Vuelo nocturno Air Europa (21:35 – 17:25 del día siguiente).','Inicio etapa Italia'],
-  ['2026-12-28',['rom'],'Llegada a Roma','Llegada, traslado al hotel y paseo nocturno por Fontana di Trevi y Panteón.'],
-  ['2026-12-29',['rom'],'Roma antigua','Coliseo, Foro Romano, Palatino y Trastevere.|Reclamar tickets del Papa.'],
-  ['2026-12-30',['rom'],'Vaticano','Audiencia general del Papa 09:00 (Aula Pablo VI).|Basílica y Museos Vaticanos.'],
-  ['2026-12-31',['rom'],'Nochevieja','Nochevieja en Roma.'],
-  ['2027-01-01',['rom','mad'],'Roma → Madrid','Vuelo a Madrid.','Inicio etapa España'],
-  ['2027-01-02',['mad'],'Madrid clásico','Puerta del Sol y Palacio Real (mañana).|Museo del Prado (tarde).|Rebajas de invierno.'],
-  ['2027-01-03',['mad'],'Fútbol en Madrid','Retiro y Gran Vía.|Partido del Real Madrid en el Santiago Bernabéu.'],
-  ['2027-01-04',['mad'],'Toledo','Excursión en AVE ida y vuelta (33 min): Catedral y Judería.'],
-  ['2027-01-05',['mad','zur'],'Madrid → Zúrich','Vuelo de España a Suiza.','Inicio etapa Suiza'],
-  ['2027-01-06',['zur'],'Zúrich',''],
-  ['2027-01-07',['zur'],'Zúrich',''],
-  ['2027-01-08',['zur','ams'],'Zúrich → Ámsterdam','Rijksmuseum (mañana), Museo Van Gogh (tarde) y crucero por canales.'],
-  ['2027-01-09',['ams'],'Ámsterdam','Casa de Ana Frank.|Zaanse Schans.'],
-  ['2027-01-10',['ams','mun'],'Ámsterdam → Múnich','Vuelo a las 9:30.|Resto del día por definir.','Inicio etapa Alemania'],
-  ['2027-01-11',['mun'],'Múnich','Por definir.'],
-  ['2027-01-12',['mun'],'Cumpleaños de Danna','Plaza principal (Marienplatz), mercado (Viktualienmarkt) y cervecería (Hofbräuhaus).|Cena de cumpleaños.'],
-  ['2027-01-13',['mun'],'Neuschwanstein y Bayern','Excursión al castillo: salir temprano y volver hacia las 17:00.|20:30 Bayern – Leverkusen en el Allianz Arena.'],
-  ['2027-01-14',['mun','par'],'Múnich → París','Tren a París.','Inicio etapa Francia'],
-  ['2027-01-15',['par'],'París',''],
-  ['2027-01-16',['par'],'París',''],
-  ['2027-01-17',['par','bog'],'París → Bogotá','Vuelo de regreso a Bogotá.','Fin del viaje']
+  ['2026-12-27',['bog','rom'],'Salida de Bogotá','18:30 · Estar en el aeropuerto El Dorado (3 h antes, vuelo internacional).|21:35 · Sale el vuelo de Air Europa (escala en Madrid, por confirmar en el pasaje).','Inicio etapa Italia'],
+  ['2026-12-28',['rom'],'Llegada a Roma','17:25 · Llegan a Roma-Fiumicino (hora de Italia, 6 h más que Bogotá). Migración y maletas: cuenten 1 h.|18:45 · Al apartamento: tren Leonardo Express a Termini (32 min, cada 15 min) y metro B una parada hasta Cavour. Con maletas, mejor una van o 2 taxis (tarifa fija al centro).|20:00 · Entrada al apartamento en Cavour (Monti).|21:00 · Cena en Monti y paseo nocturno a pie: Fontana di Trevi (15 min) y Panteón (10 min más).'],
+  ['2026-12-29',['rom'],'Roma antigua','08:30 · Coliseo (en invierno abre 8:30–16:30; entrada con horario, comprarla ya). Está a 10 min a pie del apartamento.|10:30 · Foro Romano y Palatino (la misma entrada).|13:30 · Almuerzo en Monti.|15:00 · Recoger las entradas del Papa en el Portón de Bronce, columnata derecha de San Pedro (el día antes, por la tarde; confirmar horario).|17:30 · Atardecer y cena en Trastevere (cruzan el río a pie desde el Vaticano, 25 min).'],
+  ['2026-12-30',['rom'],'Vaticano','07:30 · Llegar al Vaticano para el control de seguridad (metro A hasta Ottaviano, unos 25 min).|09:00 · Audiencia general del Papa, Aula Pablo VI. Termina hacia las 11:00.|11:30 · Basílica de San Pedro (gratis; abre después de la audiencia).|13:00 · Almuerzo en Prati.|14:30 · Museos Vaticanos y Capilla Sixtina (entrada con horario; última entrada 17:00, cierran 19:00).'],
+  ['2026-12-31',['rom'],'Nochevieja','10:00 · Plaza de España, Via del Corso y Piazza Navona (mercado navideño).|13:30 · Almuerzo y descanso en el apartamento.|20:30 · Cena de fin de año (reservar; muchos restaurantes tienen menú fijo esa noche).|23:30 · Medianoche: el concierto gratis de fin de año suele ser en el Circo Máximo (confirmar a finales de diciembre).'],
+  ['2027-01-01',['rom','mad'],'Roma → Madrid','10:00 · Salir del apartamento (1 de enero: transporte reducido, mejor van o taxi). Confirmar en el pasaje si sale de Fiumicino o Ciampino.|13:25 · Sale el vuelo de Ryanair.|16:00 · Llegan a Madrid-Barajas.|16:45 · Al centro: taxi con tarifa fija (2 taxis o una van) o metro línea 8.|18:00 · Entrada al apartamento.|20:00 · Paseo por la Puerta del Sol y la Plaza Mayor, y cena.','Inicio etapa España'],
+  ['2027-01-02',['mad'],'Madrid clásico','10:00 · Palacio Real (invierno: 10:00–18:00; entrada online).|12:30 · Plaza Mayor y almuerzo en el Mercado de San Miguel.|15:00 · Museo del Prado (abre 10:00–20:00; gratis de 18:00 a 20:00, con fila).|19:00 · Gran Vía y tiendas (las rebajas grandes suelen empezar el 7 de enero).'],
+  ['2027-01-03',['mad'],'Fútbol en Madrid','10:30 · Parque del Retiro: estanque y Palacio de Cristal.|13:30 · Almuerzo.|16:00 · Gran Vía y Callao.|Partido del Real Madrid en el Santiago Bernabéu: fecha y hora por confirmar (LaLiga las publica pocas semanas antes). Metro línea 10, estación Santiago Bernabéu.'],
+  ['2027-01-04',['mad'],'Toledo','08:45 · Salir a la estación de Atocha.|09:20 · Tren Avant a Toledo (33 min). Comprar ida y vuelta con horario.|10:30 · Subir al casco antiguo (bus urbano o escaleras mecánicas desde la estación).|11:00 · Catedral (lunes a sábado, 10:00–18:30).|13:30 · Almuerzo.|15:00 · Judería y miradores. Ojo: los lunes cierran el Alcázar, el Museo Sefardí y el Museo del Greco.|18:00 · Tren de regreso a Madrid.'],
+  ['2027-01-05',['mad','zur'],'Madrid → Zúrich','08:30 · Salir al aeropuerto (Iberia sale de la T4; taxi con tarifa fija o tren Cercanías C1).|11:15 · Sale el vuelo de Iberia.|13:35 · Llegan a Zúrich. Tren al centro (Zürich HB) en 10–12 min, sale cada pocos minutos.|15:00 · Entrada al alojamiento.|16:00 · Paseo: calle Bahnhofstrasse, mirador de Lindenhof, catedral Grossmünster y casco antiguo.','Inicio etapa Suiza'],
+  ['2027-01-06',['zur'],'Zúrich: sugerencia Lucerna','Sugerencia, sin reserva.|09:00 · Tren a Lucerna (unos 45 min, cada 30 min).|10:00 · Puente de la Capilla, casco antiguo y el León de Lucerna.|13:00 · Almuerzo junto al lago.|15:00 · Opcional: teleférico al monte Pilatus desde Kriens (en invierno solo funciona el teleférico, no el tren de cremallera).|18:00 · Regreso a Zúrich.'],
+  ['2027-01-07',['zur'],'Zúrich: sugerencia chocolate y lago','Sugerencia, sin reserva.|10:00 · Museo del chocolate Lindt Home of Chocolate en Kilchberg (abre 10:00–19:00; tren S8 o barco; entrada con horario).|13:00 · Almuerzo.|15:00 · Paseo por el lago y el barrio de Niederdorf.|Si está despejado: monte Uetliberg (tren S10, 20 min) para ver la ciudad y los Alpes.'],
+  ['2027-01-08',['zur','ams'],'Zúrich → Ámsterdam','07:00 · Tren al aeropuerto de Zúrich (10–12 min).|09:10 · Sale el vuelo de KLM.|10:55 · Llegan a Ámsterdam-Schiphol. Tren a Centraal (15 min, cada pocos minutos).|12:30 · Dejar maletas (la entrada al alojamiento suele ser a las 15:00) y almorzar.|14:00 · Rijksmuseum (abre 9:00–17:00; entrada con horario).|18:30 · Crucero por los canales con la ciudad iluminada (1 h).'],
+  ['2027-01-09',['ams'],'Ámsterdam','09:00 · Tren a Zaanse Schans (17 min hasta Zaandijk Zaanse Schans y 15 min a pie). Molinos y casas de madera; en invierno cierran temprano.|13:30 · Regreso y almuerzo.|15:00 · Museo Van Gogh (entrada con horario, solo online).|19:00 · Casa de Ana Frank (solo online, se agota: comprar ya).|Cena en el barrio Jordaan, al lado de la casa de Ana Frank.'],
+  ['2027-01-10',['ams','mun'],'Ámsterdam → Múnich','07:00 · Tren a Schiphol (15 min). Estar en el aeropuerto 2 h antes.|09:30 · Sale el vuelo a Múnich (aerolínea por confirmar en el pasaje).|10:45 · Llegan a Múnich (vuelo de unos 1 h 15 min).|11:15 · Tren S1 o S8 a la estación central o a Marienplatz (40–45 min). Para 6 sirve un billete de grupo (hasta 5 personas) más uno individual.|12:30 · Dejar maletas y almorzar.|14:30 · Marienplatz, catedral (Frauenkirche) y mirador de San Pedro. Es domingo: las tiendas y el mercado Viktualienmarkt están cerrados.|19:00 · Cena en la cervecería Hofbräuhaus (como en el plan original).','Inicio etapa Alemania'],
+  ['2027-01-11',['mun'],'Castillo de Neuschwanstein','09:00 · Tren regional a Füssen con el Bayern-Ticket (entre semana vale desde las 9:00; cubre hasta 5 personas, así que necesitan 2).|11:00 · Llegan a Füssen. Bus 73 o 78 a Hohenschwangau (10 min).|11:30 · Subida al castillo a pie (30–40 min) o en carruaje.|13:30 · Visita guiada con horario (entradas online; en invierno las visitas son de 10:00 a 16:00).|15:30 · Bajada y bus a Füssen.|16:00 · Tren de regreso; llegan a Múnich hacia las 18:00.'],
+  ['2027-01-12',['mun'],'Cumpleaños de Danna','10:00 · Mercado Viktualienmarkt (desayuno o merienda).|11:00 · Marienplatz: el reloj del Ayuntamiento (Glockenspiel) suena a las 11:00 y a las 12:00.|12:30 · Odeonsplatz, Residenz y Jardín de la Corte.|14:00 · Almuerzo.|15:30 · Jardín Inglés: surfistas del Eisbach.|19:30 · Cena de cumpleaños (reservar mesa).'],
+  ['2027-01-13',['mun'],'Bayern – Leverkusen','10:00 · Sugerencia: Parque Olímpico y BMW Welt (metro U3, Olympiazentrum) o el Deutsches Museum.|14:00 · Almuerzo y descanso.|18:45 · Salir hacia el estadio: metro U6 hasta Fröttmaning (unos 20 min desde Marienplatz) y 15 min a pie.|20:30 · Bayern Múnich – Bayer Leverkusen en el Allianz Arena. Regreso hacia las 23:30 (metros reforzados).'],
+  ['2027-01-14',['mun','par'],'Múnich → París','Tren a París: hay un TGV directo (unas 5 h 40 min) y otros con un transbordo. Horario por definir al comprar.|Llegada a París Est; metro al alojamiento.|Tarde o noche: paseo por el Sena.','Inicio etapa Francia'],
+  ['2027-01-15',['par'],'París: sugerencia Torre Eiffel','Sugerencia, sin reserva.|09:30 · Torre Eiffel (entrada con horario online).|11:30 · Trocadéro y Arco del Triunfo.|13:30 · Almuerzo y Campos Elíseos (las rebajas de invierno suelen empezar el segundo miércoles de enero).|18:00 · Museo del Louvre (los viernes abre hasta las 21:45).'],
+  ['2027-01-16',['par'],'París: sugerencia Notre-Dame y Montmartre','Sugerencia, sin reserva.|09:00 · Catedral de Notre-Dame (gratis, reabierta en 2024) y Sainte-Chapelle.|12:00 · Barrio Latino y almuerzo.|15:00 · Montmartre y Sacré-Cœur.|20:00 · Última cena. Dejar las maletas listas.'],
+  ['2027-01-17',['par','bog'],'París → Bogotá','Vuelo de regreso con Avianca (según el documento). Estar en el aeropuerto Charles de Gaulle 3 h antes; el tren RER B tarda unos 35 min desde el centro.|El documento dice 9:10 – 10:55, igual que el vuelo Zúrich–Ámsterdam: confirmar la hora en el pasaje.','Fin del viaje']
 ];
-const TAGS={'2026-12-30':'Papa','2027-01-03':'Real Madrid','2027-01-04':'Toledo','2027-01-12':'Cumpleaños','2027-01-13':'Castillo y Bayern','2026-12-31':'Nochevieja'};
+const TAGS={'2026-12-30':'Papa','2027-01-03':'Real Madrid','2027-01-04':'Toledo','2027-01-12':'Cumpleaños','2027-01-11':'Castillo','2027-01-13':'Bayern','2026-12-31':'Nochevieja'};
 // Opciones de hospedaje. fit/kit/asc/tr: 'si' | 'par' | '?' | 'no'
 // Una letra por dirección. Un mismo alojamiento puede servir para distintos repartos.
 const munDates=['2027-01-12','2027-01-14'];
@@ -614,7 +616,7 @@ $('itin').innerHTML=DAYS.map(([k,cs,t,a,n])=>{const d=pd(k),items=ACTS.filter(x=
  const leg=LEGS.find(l=>l.d===k);
  return `<div class="row${a?'':' free'}${k==='2027-01-12'?' bday':''}" id="d-${k}"><div class="dt"><b>${d.getDate()}</b><span>${DW[d.getDay()]} · ${MO[d.getMonth()]}</span></div>
  <div><h3 style="--c:${CITY[cs[cs.length-1]].c}"><i></i>${esc(t)}${leg?(leg.ok?' <span class="chip ok">'+leg.m+' comprado</span>':' <span class="chip pend">'+leg.m+' por comprar</span>'):''}</h3>
- <ul>${(a||'Día libre: aún sin plan').split('|').map(x=>`<li>${esc(x)}</li>`).join('')}</ul>${n?`<p class="note">${esc(n)}</p>`:''}${st}</div></div>`}).join('');
+ <ul>${(a||'Día libre: aún sin plan').split('|').map(x=>{const m=x.match(/^(\d{1,2}:\d{2}) · (.*)$/);return m?`<li class="hr"><b>${m[1]}</b>${esc(m[2])}</li>`:`<li>${esc(x)}</li>`}).join('')}</ul>${n?`<p class="note">${esc(n)}</p>`:''}${st}</div></div>`}).join('');
 
 // Vuelos
 $('flights').innerHTML=LEGS.map(l=>`<tr><td>${fd(l.d)}</td><td><b>${CITY[l.a].n} → ${CITY[l.b].n}</b><small>${esc(l.m)}</small></td>
@@ -684,19 +686,19 @@ $('hotels').innerHTML=STAYS.map(s=>`<div class="hotel" style="--c:${CITY[s.k].c}
   mun:[
    {match:1,label:'Estadio · Allianz Arena',n:'Estadio del Bayern (Allianz Arena)',lat:48.2188,lon:11.6247,far:1,d:'Mié 13 ene · 20:30 · Bayern Múnich – Bayer Leverkusen',t:'Desde la plaza principal (Marienplatz), tomen el metro U6 hacia el norte y bajen en Fröttmaning. Son unos 16 min de metro. Desde la estación sigan a pie por la explanada hasta el estadio. Dejen tiempo para los controles de entrada.'},
    {stadiumStop:1,label:'Metro U6 · Fröttmaning',n:'Parada del estadio (Fröttmaning · U6)',lat:48.2119,lon:11.6165,far:1,d:'Mié 13 ene · ida y regreso del partido',t:'Aquí bajan del metro para ir caminando al estadio. Al regreso, tomen la U6 hacia el centro y bajen en la plaza principal (Marienplatz).'},
-   {label:'Estación central',n:'Estación central (München Hbf)',lat:48.1402,lon:11.5600,d:'Dom 10 (llegada) · mié 13 (Neuschwanstein) · jue 14 (París)',t:'Busquen «Hauptbahnhof» o «Hbf» en los letreros. Desde el aeropuerto llegan aquí en tren urbano S1 o S8 (unos 40–45 min). Aquí toman el tren a Füssen para visitar el castillo y salen hacia París.'},
-   {label:'Plaza principal',n:'Plaza principal (Marienplatz)',lat:48.1374,lon:11.5755,d:'Mar 12 ene · tarde',t:'Es la plaza del Ayuntamiento. Busquen el reloj con figuras en la fachada. Aquí empieza el paseo del cumpleaños y se toma el metro U6 hacia el estadio.'},
-   {label:'Mercado',n:'Mercado de alimentos (Viktualienmarkt)',lat:48.1351,lon:11.5763,d:'Mar 12 ene · tarde',t:'Puestos de comida al aire libre a 2 min de la plaza principal. Pasen por la iglesia de San Pedro para llegar al mercado.'},
-   {label:'Cervecería',n:'Cervecería bávara (Hofbräuhaus)',lat:48.1376,lon:11.5799,d:'Mar 12 ene · noche',t:'La cervecería bávara más famosa. Opción para la cena de cumpleaños (reservar mesa).'},
-   {label:'Catedral de Múnich',n:'Catedral de Múnich (Frauenkirche)',lat:48.1386,lon:11.5736,s:1,d:'Sugerencia: mar 12 ene',t:'La catedral de las dos cúpulas, a 2 min de Marienplatz.'},
+   {label:'Estación central',n:'Estación central (München Hbf)',lat:48.1402,lon:11.5600,d:'Dom 10 (llegada) · lun 11 (Neuschwanstein) · jue 14 (París)',t:'Busquen «Hauptbahnhof» o «Hbf» en los letreros. Desde el aeropuerto llegan aquí en tren urbano S1 o S8 (unos 40–45 min). Aquí toman el tren a Füssen para visitar el castillo y salen hacia París.'},
+   {label:'Plaza principal',n:'Plaza principal (Marienplatz)',lat:48.1374,lon:11.5755,d:'Dom 10 · tarde y mar 12 · 11:00',t:'Es la plaza del Ayuntamiento. Busquen el reloj con figuras en la fachada. Aquí empieza el paseo del cumpleaños y se toma el metro U6 hacia el estadio.'},
+   {label:'Mercado',n:'Mercado de alimentos (Viktualienmarkt)',lat:48.1351,lon:11.5763,d:'Mar 12 ene · 10:00 (el domingo está cerrado)',t:'Puestos de comida al aire libre a 2 min de la plaza principal. Pasen por la iglesia de San Pedro para llegar al mercado.'},
+   {label:'Cervecería',n:'Cervecería bávara (Hofbräuhaus)',lat:48.1376,lon:11.5799,d:'Dom 10 ene · 19:00',t:'La cervecería bávara más famosa. Cena del día de llegada, como en el plan original.'},
+   {label:'Catedral de Múnich',n:'Catedral de Múnich (Frauenkirche)',lat:48.1386,lon:11.5736,s:1,d:'Dom 10 ene · tarde',t:'La catedral de las dos cúpulas, a 2 min de Marienplatz.'},
    {label:'Plaza y palacio real',n:'Plaza y palacio real (Odeonsplatz y Residenz)',lat:48.1427,lon:11.5774,s:1,d:'Mar 12 · paseo hacia el norte',t:'Reconocerán la plaza por la iglesia amarilla de los Teatinos y los tres arcos del monumento a los generales. Al lado están el palacio real y el jardín de la corte.'},
    {label:'Jardín Inglés',n:'Jardín Inglés y arroyo (Englischer Garten y Eisbach)',lat:48.1436,lon:11.5878,s:1,d:'Mar 12 · si queda luz',t:'Entrada sur del parque junto al puente de Prinzregentenstraße. Pueden volver por el jardín de la corte (Hofgarten).'},
    {label:'Plaza de Carlos',n:'Plaza de Carlos (Karlsplatz o Stachus)',lat:48.1391,lon:11.5665,s:1,d:'Mar 12 · desde la estación',t:'Crucen la puerta medieval (Karlstor) y sigan las calles peatonales Neuhauser Straße y Kaufingerstraße hasta la plaza principal. Unos 12–15 min a pie.'},
    {label:'Puerta de Sendling',n:'Puerta de Sendling (Sendlinger Tor)',lat:48.1339,lon:11.5677,s:1,d:'Mié 13 · camino al partido',t:'Aquí pueden tomar el metro U6 directo a Fröttmaning, la parada del estadio. La iglesia de los Asam queda a pocos minutos de esta puerta medieval.'},
    {label:'Iglesia de los Asam',n:'Iglesia de los Asam (Asamkirche)',lat:48.13517,lon:11.56986,s:1,d:'Mar 12 · de camino al centro',t:'Pequeña iglesia barroca en Sendlinger Straße. Vale la pena asomarse al interior si está abierta.'},
-   {label:'Mirador de San Pedro',n:'Mirador de San Pedro (Alter Peter)',lat:48.13652,lon:11.57568,s:1,d:'Mar 12 · junto a Marienplatz',t:'La torre de San Pedro tiene vistas sobre los tejados del centro. La subida es por escaleras. El mercado queda al lado.'},
+   {label:'Mirador de San Pedro',n:'Mirador de San Pedro (Alter Peter)',lat:48.13652,lon:11.57568,s:1,d:'Dom 10 · junto a Marienplatz',t:'La torre de San Pedro tiene vistas sobre los tejados del centro. La subida es por escaleras. El mercado queda al lado.'},
    {label:'Puerta del Isar',n:'Puerta del Isar (Isartor)',lat:48.13477,lon:11.58182,s:1,d:'Mar 12 · desde el mercado',t:'Puerta medieval camino al río Isar. El tren urbano (S-Bahn) regresa directo a la estación central.'},
-   {label:'Museo de ciencia y tecnología',n:'Museo de ciencia y tecnología (Deutsches Museum)',lat:48.1303,lon:11.5831,s:1,d:'Mar 12 · alternativa si hace frío',t:'Museo de ciencia y tecnología en la isla del Isar. Si entran, reserven un par de horas y acorten el paseo.'},
+   {label:'Museo de ciencia y tecnología',n:'Museo de ciencia y tecnología (Deutsches Museum)',lat:48.1303,lon:11.5831,s:1,d:'Mié 13 · alternativa en la mañana',t:'Museo de ciencia y tecnología en la isla del Isar. Si entran, reserven un par de horas y acorten el paseo.'},
    {label:'Plaza del teatro',n:'Plaza del teatro (Gärtnerplatz)',lat:48.13175,lon:11.5761,s:1,d:'Mar 12 · antes de cenar',t:'Plaza con teatro, cafés y restaurantes al sur del mercado de alimentos. Buena zona para hacer una pausa.'},
    {label:'Jardín de la corte',n:'Jardín de la corte (Hofgarten)',lat:48.1438,lon:11.58,s:1,d:'Mar 12 · detrás del palacio real',t:'Jardín de la antigua corte con un pabellón central y galerías porticadas. Conecta Odeonsplatz con el paseo hacia el Jardín Inglés.'},
    {label:'Plaza de los Reyes',n:'Plaza de los Reyes (Königsplatz)',lat:48.1458,lon:11.5655,s:1,d:'Mar 12 · barrio de los museos',t:'Plaza de edificios neoclásicos, a una parada en metro U2 desde la estación central. Se puede seguir a pie a las pinacotecas.'},
