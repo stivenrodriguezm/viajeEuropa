@@ -80,7 +80,7 @@ Prueba local: `python3 -m http.server 8765` y abre http://127.0.0.1:8765/ (en `f
 ### 2.5 Sitio público
 
 - En `github.io`, un script del `<head>` pone la clase `pub`, y la regla CSS `.pub #pendientes,.pub #itinerario,...` oculta secciones.
-- **Públicas hoy:** inicio, Calendario, "Alemania en tren" (`#alemania`) y "Dónde dormir" (`#opciones`).
+- **Públicas hoy:** inicio, Calendario y "Dónde dormir" (`#opciones`).
 - Los enlaces del menú con `data-priv` se ocultan.
 
 ## 3. El viaje
@@ -94,21 +94,13 @@ Prueba local: `python3 -m http.server 8765` y abre http://127.0.0.1:8765/ (en `f
 | Madrid | 1–5 ene | |
 | Zúrich | 5–8 ene | |
 | Ámsterdam | 8–10 ene | |
-| Tren por Alemania | 10–12 ene | Ver detalle abajo |
-| Múnich | 12–14 ene | 2 noches |
+| Ámsterdam → Múnich | 10 ene | Vuelo 9:30, **comprado** |
+| Múnich | 10–14 ene | 4 noches |
 | París | 14–17 ene | Tren desde Múnich el 14 |
 | París → Bogotá | 17 ene | Vuelo |
 
-- **Vuelos comprados (solo 4):** Bogotá–Roma, Roma–Madrid, Madrid–Zúrich y Zúrich–Ámsterdam.
-- **Alemania en tren** (propuesta ya en la página, sección `#alemania`):
-
-| Fecha | Tren | Horario | Precio para los 6 |
-|---|---|---|---|
-| 10 ene | Ámsterdam → Colonia | 08:31 → 11:23, 1 transbordo | ≈ $845 mil |
-| 11 ene | Colonia → Núremberg | 08:31 → 12:43 | ≈ $555 mil |
-| 12 ene | Núremberg → Múnich | ICE directo 09:55 → 11:03 | ≈ $337 mil |
-
-  Precios de Trainline del 17 dic.
+- **Vuelos comprados (5):** Bogotá–Roma, Roma–Madrid, Madrid–Zúrich, Zúrich–Ámsterdam y **Ámsterdam–Múnich (10 ene, 9:30; avisado el 18 dic)**.
+- **18 dic: se cancelaron las paradas en Colonia y Núremberg.** Ya no hay tren por Alemania; la sección `#alemania` y los datos de Colonia y Núremberg se borraron de la página. Lo que se hará en Múnich el 10 y el 11 está "por definir" (el usuario lo decidirá).
 - **Múnich:**
   - 12 ene, **cumpleaños de una integrante del grupo**: Marienplatz, Viktualienmarkt, Hofbräuhaus y cena.
   - 13 ene: Neuschwanstein de día; **20:30 Bayern – Leverkusen** en el Allianz Arena (U6 a Fröttmaning).
@@ -120,7 +112,6 @@ Prueba local: `python3 -m http.server 8765` y abre http://127.0.0.1:8765/ (en `f
 - **Camas:** al menos **2 camas dobles + 2 sencillas**, de preferencia en cuartos separados (cada pareja en una cama doble, cada hermano en su cama). Un sofá cama para una persona se ha aceptado, siempre que se diga claramente.
 - **Baños:** **al menos 2 baños completos. "1,5 baños" NO cuenta.**
 - **Lavadora o servicio de lavandería:** obligatorio en las estancias de varias noches.
-  - En Colonia y Núremberg (1 noche) se aceptaron hoteles sin lavadora ni cocina.
 - **Cocina:** preferida (para ahorrar). Un hotel también sirve si es mejor calidad-precio (más aún si tiene desayuno o se puede cocinar).
 - **Ascensor: NO es requisito.** El usuario: "nadie está pidiendo ascensor, eso son inventos tuyos". Solo se menciona como dato.
 - **Ubicación:** zona bonita y segura, con metro, tranvía o bus cerca, **dentro de la zona que el usuario indique**.
@@ -142,7 +133,9 @@ Prueba local: `python3 -m http.server 8765` y abre http://127.0.0.1:8765/ (en `f
 6. **No gastar tiempo en búsquedas que no pidió.** Le importa el tiempo y el costo; quiere resultados, no explicaciones largas.
 7. Cuando algo choca (precio bajo + todos los requisitos + zona), **decirlo en una línea con los números y ofrecer la alternativa concreta**.
 
-## 6. TAREA ABIERTA: hospedaje en Múnich (12–14 ene 2027, 2 noches, 6 adultos)
+## 6. TAREA ABIERTA: hospedaje en Múnich (AHORA 10–14 ene 2027, 4 noches, 6 adultos)
+
+> **18 dic: Múnich pasó a 4 noches (10–14 ene).** Las combinaciones que hay en la página (`munPlans`, `munDates`) y los precios de abajo son del 12–14 ene; un aviso en `#munIntro` lo dice. Hay que volver a buscar para 10–14 ene y luego cambiar `munDates` y los precios (el `/12` en `partsHTML` asume 2 noches × 6).
 
 ### 6.1 Lo que el usuario exige ahora (mensajes del 17 dic)
 
@@ -212,8 +205,6 @@ Revisado en **Airbnb** (17 dic; la búsqueda incluye anuncios ocupados):
 |---|---|---|
 | **Roma** | ELEGIDA | Airbnb Cavour, Monti (id 902619756611751054). No buscar más |
 | **Madrid** | 10 opciones verificadas | $219–391 mil (las 10 están en la página). Recomendada Moratín (Airbnb 32414685). Solo con licencia VT; "Exento (alquiler de temporada)" no es legal para turistas |
-| **Colonia** (10–11 ene) | 4 hoteles junto a la estación | $148–180 mil. Recomendado Premier Inn City Centre |
-| **Núremberg** (11–12 ene) | 3 hoteles | $117–166 mil. Recomendado Best Western am Hauptbahnhof |
 | **Zúrich, Ámsterdam, París** | Pendientes | El usuario aún no lo ha pedido; no adelantarse |
 
 ## 8. Herramientas y técnicas que funcionan
