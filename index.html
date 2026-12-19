@@ -442,57 +442,8 @@ const DAYS=[
 const TAGS={'2026-12-30':'Papa','2027-01-03':'Real Madrid','2027-01-04':'Toledo','2027-01-12':'Cumpleaños','2027-01-13':'Bayern','2026-12-31':'Nochevieja'};
 // Opciones de hospedaje. fit/kit/asc/tr: 'si' | 'par' | '?' | 'no'
 // Una letra por dirección. Un mismo alojamiento puede servir para distintos repartos.
-const munDates=['2027-01-12','2027-01-14'];
-const munPlaces={
- A:{n:'Apartamento junto al Festival de Invierno',id:'1377039253161464748',lat:48.13602,lon:11.55507,cop:1353301,r:'5/5 (5 reseñas)',walk:'7–10 min a la estación central'},
- B:{n:'Apartamento de 1 dormitorio',id:'1836533394508806971',lat:48.1365,lon:11.5607,cop:792176,r:'Nuevo, sin reseñas',walk:'5–8 min a la estación central'},
- F:{n:'Isar City Hotel',bk:'isar-city',lat:48.136286,lon:11.560414,r:'7,9/10',walk:'8–10 min a la estación central'},
- G:{n:'Hotel Goethe',bk:'boutique-goethe',lat:48.136985,lon:11.558518,r:'7,8/10',walk:'7–9 min a la estación central'}
-};
-// Los cuatro se alojan juntos en el hotel. La otra pareja tiene un apartamento entero.
-function munPlan(hotel,apt,details){
- const [a,b]=munDates,h=munPlaces[hotel],p=munPlaces[apt];
- const parts=[
-  {...h,key:hotel,adults:4,src:'Booking.com',room:details.room,cop:details.cost,member:details.member,
-   url:`https://www.booking.com/hotel/de/${h.bk}.es.html?checkin=${a}&checkout=${b}&group_adults=4&no_rooms=${details.rooms||1}&group_children=0&selected_currency=COP`},
-  {...p,key:apt,adults:2,src:'Airbnb',room:'Apartamento entero · cama doble y baño privado',
-   url:`https://www.airbnb.es/rooms/${p.id}?check_in=${a}&check_out=${b}&adults=2&currency=COP`}
- ];
- return {...details,parts,cop:details.cost+p.cop,src:'Booking.com + Airbnb',fit:'si',lav:'si',coc:'si',
-  r:parts.map(p=>p.key+' · '+p.r).join(' / '),
-  z:'Al sur de la estación central · 12–20 min a la plaza principal (Marienplatz)',
-  t:`Desde el hotel caminen ${hotel==='F'?600:550} m hasta la estación central (München Hbf). La pareja puede llegar a pie desde el apartamento. Tomen juntos el tren urbano (S-Bahn) dos paradas hasta Marienplatz, unos 3 min en tren.`};
-}
-const munPlans=[
- munPlan('F','B',{
-  n:'Isar City · familiar de 28 m² + apartamento B',rec:1,
-  room:'Familiar Deluxe · 28 m²',cost:3138500,member:2824640,
-  gap:'≈30 m entre los puntos del mapa · cercanía por confirmar',
-  b:'Familia de 4 en una habitación con baño privado, una doble extragrande y dos individuales. En la foto, las individuales están en un ambiente contiguo. La pareja duerme aparte en la cama doble de B.',
-  pro:'La foto de la categoría muestra las dos camas individuales separadas entre sí. Hotel en Landwehrstraße 33, con cancelación gratis antes del 9 de enero.',
-  ojo:'El apartamento B es nuevo y aún no tiene reseñas. La ubicación es aproximada. Confirmen la distancia antes de reservar.'}),
- munPlan('G','B',{
-  n:'Goethe · familiar de 37 m² + apartamento B',
-  room:'Habitación Familiar Estándar · 37 m²',cost:3256220,
-  gap:'≈170 m en línea recta · unos 3–5 min a pie',
-  b:'Familia de 4 en la familiar con baño, una doble grande y tres individuales. Usan la doble y dos individuales. La pareja tiene su propia cama doble y baño en B.',
-  pro:'La habitación más amplia de las opciones familiares. Queda una cama libre. Hotel en Goethestraße 18, a 550 m de la estación central.',
-  ojo:'Elijan la Familiar Estándar de 37 m². Las cuádruples tienen otra distribución. El hotel no permite reembolso y B aún no tiene reseñas.'}),
- munPlan('F','B',{
-  n:'Isar City · dos cuartos para cuatro + apartamento B',priceAt:'B',
-  room:'1 Doble Económica + 1 Doble Deluxe de 2 camas',rooms:2,cost:1840860+1840860,member:1656760+1656760,
-  gap:'≈30 m entre los puntos del mapa · cercanía por confirmar',
-  b:'Los cuatro en el mismo hotel. Un cuarto con cama doble extragrande y otro con dos camas individuales. La pareja se queda en B, en una doble. Tres baños privados en total.',
-  pro:'Más privacidad para la familia de cuatro. Cada habitación de hotel tiene baño propio y la tarifa permite cancelar antes del 9 de enero.',
-  ojo:'Seleccionen una habitación de cada tipo. Booking puede sugerir dos dobles matrimoniales. El hotel no garantiza cuartos contiguos. B aún no tiene reseñas.'}),
- munPlan('F','A',{
-  n:'Isar City · familiar de 28 m² + apartamento A',priceAt:'A',
-  room:'Familiar Deluxe · 28 m²',cost:3138500,member:2824640,
-  gap:'≈400 m en línea recta · unos 6–9 min a pie',
-  b:'Familia de 4 en la Familiar Deluxe con una doble extragrande, dos camas individuales y baño. La otra pareja tiene el apartamento A entero con su cama doble y baño.',
-  pro:'Alternativa si prefieren un apartamento con reseñas. A tiene 5/5 en cinco evaluaciones, cocina, lavadora y secadora.',
-  ojo:'Es la combinación más distante. El apartamento es para dos y no se necesita abrir el sofá cama. El hotel permite cancelar antes del 9 de enero.'})
-].sort((a,b)=>a.cop-b.cop);
+const munDates=['2027-01-10','2027-01-14'];
+const munPlaces={};
 const LODGE={
  rom:{dates:['2026-12-28','2027-01-01'],
   note:'<b>Elegido para Roma: el apartamento de Airbnb en Cavour, Monti (28 dic – 1 ene).</b> Precio de referencia consultado el 17 dic 2026 en airbnb.es, con impuestos.',
@@ -514,7 +465,14 @@ const LODGE={
   {n:'Hotel Prins Hendrik',id:'bk-prins-hendrik',meal:1,canc:'Cancelación gratis hasta el 6 ene',lat:52.37651,lon:4.8997,cop:1812120,tax:0,src:'Booking.com',url:'https://www.booking.com/hotel/nl/prinshendrik.es.html?checkin=2027-01-08&checkout=2027-01-09&group_adults=6&no_rooms=3&group_children=0&selected_currency=COP',z:'Centro · frente a la estación Amsterdam Centraal (300 m)',b:'3 habitaciones dobles con baño; al reservar se elige cama doble o 2 individuales, según disponibilidad',fit:'?',coc:'no',lav:'no',t:'Centraal a 300 m: tren directo a Schiphol (unos 15 min) y metro 52; todo el centro a pie',r:'8,0/10 · 4.298 comentarios en Booking',pro:'La ubicación más práctica: salen de la estación y llegan caminando con las maletas. Cancelación gratis hasta el 6 ene, al mismo precio. El precio ya incluye impuestos.',ojo:'Edificio antiguo. La habitación con 2 camas individuales se pide al reservar y depende de disponibilidad.'},
   {n:'Owl Hotel (sin desayuno)',id:'bk-owl-sin-desayuno',lat:52.36177,lon:4.87846,cop:1364660,tax:0,src:'Booking.com',url:'https://www.booking.com/hotel/nl/owlhotelamsterdam.es.html?checkin=2027-01-08&checkout=2027-01-09&group_adults=6&no_rooms=3&group_children=0&selected_currency=COP',z:'Junto al Vondelpark · a 400 m del Leidseplein',b:'1 habitación con 2 camas individuales y 2 dobles en las que se elige cama doble o 2 individuales, según disponibilidad; cada una con baño',fit:'?',coc:'no',lav:'no',t:'Tranvías en el Leidseplein (400 m) hacia Centraal; el Museumplein queda a pie',r:'8,3/10 · 1.854 comentarios en Booking',pro:'Mejor calificado (8,3) y en la zona más bonita. Sin desayuno es la opción más barata bien ubicada.',ojo:'Esta tarifa NO incluye desayuno: el del hotel cuesta unos $62.620 por persona, o pueden desayunar en una cafetería. Con desayuno incluido el total sube a $1.966.700.'}
  ]},
- mun:{dates:munDates,list:munPlans}
+ mun:{dates:munDates,hotel:1,asOf:'19 dic',
+  note:'<b>Múnich · 10 al 14 ene 2027 (4 noches).</b> Hoteles dentro de la ciudad para 6 en 3 habitaciones (2 con cama doble y 1 con 2 camas), con desayuno incluido, consultados en Booking el 19 dic. Esa semana hay feria grande (BAU) y todo sube: revisamos unos 60 hoteles a menos de 5 km del centro y estos son los más baratos con nota de 8 o más que cumplen. Sin desayuno no salen más baratos. Ordenados de menor a mayor precio.',
+  list:[
+  {n:'Campanile München Sendling',id:'bk-campanile-sendling',rec:1,meal:1,canc:'No reembolsable',lat:48.105932,lon:11.537735,cop:7535640,tax:0,src:'Booking.com',url:'https://www.booking.com/hotel/de/7-days-premium-munchen-sendling.es.html?checkin=2027-01-10&checkout=2027-01-14&group_adults=6&no_rooms=3&group_children=0&selected_currency=COP',z:'Sendling (Flößergasse 6f) · 4,7 km de Marienplatz · zona residencial tranquila',b:'2 habitaciones con cama doble y 1 con 2 camas individuales, cada una con baño (camas garantizadas)',fit:'si',coc:'no',lav:'no',t:'Tren urbano S7 en Mittersendling a 250 m: directo a la estación central y a Marienplatz (unos 15 min). Metro U3 Thalkirchen a unos 700 m',r:'8,0/10 · 4.109 comentarios en Booking',pro:'El más barato con desayuno: $314 mil por noche por persona. Camas garantizadas y ascensor. El S7 los deja en Marienplatz sin transbordo.',ojo:'Es el más alejado del centro (unos 20–25 min puerta a puerta). La tarifa más barata no es reembolsable y no encontramos una con cancelación gratis y desayuno.'},
+  {n:'ibis München City West',id:'bk-ibis-city-west',meal:1,canc:'No reembolsable',lat:48.1348,lon:11.52369,cop:8341740,tax:0,src:'Booking.com',url:'https://www.booking.com/hotel/de/muenchen-city-west.es.html?checkin=2027-01-10&checkout=2027-01-14&group_adults=6&no_rooms=3&group_children=0&selected_currency=COP',z:'Westend (Westendstraße 181) · 3,9 km de Marienplatz',b:'2 habitaciones con cama doble y 1 con 2 camas individuales, cada una con baño (camas garantizadas)',fit:'si',coc:'no',lav:'no',t:'Metro U5 Westendstraße a 200 m: 3 paradas hasta la estación central (unos 6 min) y sigue a Karlsplatz y Odeonsplatz. Metro y tren urbano en Heimeranplatz a 650 m',r:'8,3/10 · 2.765 comentarios en Booking',pro:'Buena nota y metro al lado, con cancelación gratis disponible. Camas garantizadas y ascensor.',ojo:'Tarifa no reembolsable; con cancelación gratis (antes del 10 ene) el total sube a $9.756.600 ($406.525 por persona).'},
+  {n:'ibis München City Arnulfpark',id:'bk-ibis-arnulfpark',meal:1,canc:'No reembolsable',lat:48.145229,lon:11.539834,cop:9538440,tax:0,src:'Booking.com',url:'https://www.booking.com/hotel/de/ibis-muenchen-city-arnulfpark.es.html?checkin=2027-01-10&checkout=2027-01-14&group_adults=6&no_rooms=3&group_children=0&selected_currency=COP',z:'Arnulfpark · 2,8 km de Marienplatz · a 1,5 km de la estación central',b:'2 habitaciones con cama doble y 1 con 2 camas individuales, cada una con baño (camas garantizadas)',fit:'si',coc:'no',lav:'no',t:'Tren urbano en Donnersbergerbrücke a 400 m: todas las líneas S van directo a la estación central y a Marienplatz (unos 7 min)',r:'8,4/10 · 4.067 comentarios en Booking',pro:'El más cerca del centro de esta lista, con tren urbano directo y frecuente. Camas garantizadas y ascensor.',ojo:'Tarifa no reembolsable; con cancelación gratis (antes del 10 ene) el total sube a $11.281.380 ($470.058 por persona).'},
+  {n:'Holiday Inn Express Munich City West',id:'bk-hie-city-west',meal:1,canc:'No reembolsable',lat:48.14489,lon:11.51973,cop:9844980,tax:0,src:'Booking.com',url:'https://www.booking.com/hotel/de/holiday-inn-express-munich-city-west.es.html?checkin=2027-01-10&checkout=2027-01-14&group_adults=6&no_rooms=3&group_children=0&selected_currency=COP',z:'Laim, junto al parque Hirschgarten · 4,2 km de Marienplatz',b:'2 habitaciones con cama doble y 1 con 2 camas individuales, cada una con baño (camas garantizadas)',fit:'si',coc:'no',lav:'no',t:'Tren urbano Hirschgarten a 150 m: directo a la estación central y a Marienplatz (unos 10 min)',r:'8,6/10 · 6.013 comentarios en Booking',pro:'La mejor nota de la lista y la estación prácticamente en la puerta. Al lado está el Hirschgarten, la cervecería al aire libre más grande de Múnich.',ojo:'Tarifa no reembolsable; con cancelación gratis (antes del 3 ene) el total sube a $10.894.680 ($453.945 por persona).'}
+ ]}
 };
 // El filtro de comidas solo cambia la tabla. El resumen de Booking también necesita
 // las tres tarifas concretas para mostrar las dos dobles y el cuarto de los hermanos.
@@ -693,6 +651,7 @@ $('hotels').innerHTML=STAYS.map(s=>`<div class="hotel" style="--c:${CITY[s.k].c}
  const query=new URLSearchParams(location.search),requested=query.get('mapa');
  if(requested==='mun'){cur=requested;view='map'}
  const trainStop=()=>!!LODGE[cur]?.hotel;
+ const munCombo=()=>cur==='mun'&&!LODGE.mun.hotel;
  let meals=query.get('desayuno')!=='0';
  const lodging=()=>{const L=LODGE[cur];return meals&&trainStop()?{...L,list:withMeals(L)}:L};
  const nights=L=>Math.round((pd(L.dates[1])-pd(L.dates[0]))/864e5);
@@ -725,7 +684,7 @@ $('hotels').innerHTML=STAYS.map(s=>`<div class="hotel" style="--c:${CITY[s.k].c}
   meals=t.dataset.meals==='1';sel=null;vb=null;draw();
  });
  const draw=()=>{const L=lodging(),[a,b]=L.dates,city=CITY[cur].n,nn=nights(L);
-  $('munIntro').hidden=cur!=='mun';$('lodgingIntro').hidden=cur==='mun'||trainStop();
+  $('munIntro').hidden=!munCombo();$('lodgingIntro').hidden=munCombo()||trainStop();
   $('mealBar').hidden=!trainStop();
   if(trainStop()){
    $('mealOptions').hidden=withMeals(LODGE[cur]).length===LODGE[cur].list.length;
@@ -737,7 +696,7 @@ $('hotels').innerHTML=STAYS.map(s=>`<div class="hotel" style="--c:${CITY[s.k].c}
   $('opts').hidden=view!=='cards';$('mapv').hidden=view!=='map';
   if(view==='cards')$('opts').innerHTML=L.list.map((o,i)=>card(o,i)).join('');
   else drawMap();
-  if(cur==='mun'){
+  if(munCombo()){
    $('csearch').innerHTML='Consulta el <a href="https://www.mvg.de/mvg/meinhalt/faq-hauptbahnhof-u-tram/hauptbahnhof-2" target="_blank" rel="noopener">trayecto de la estación al centro</a>, el <a href="https://www.mvv-muenchen.de/en/" target="_blank" rel="noopener">planificador de transporte MVV</a> y las <a href="https://allianz-arena.com/en/getting-here/matchday" target="_blank" rel="noopener">indicaciones para el partido</a>.';
    return;
   }
@@ -775,11 +734,11 @@ $('hotels').innerHTML=STAYS.map(s=>`<div class="hotel" style="--c:${CITY[s.k].c}
    drawn=c;vb=null;$('mmsg').hidden=true;
   }
   if(!vb)fit();
-  if(cur==='mun')munFocus();
+  if(munCombo())munFocus();
   marks();panel();$('mpanel').scrollTop=0;
  }
  function fit(){const r=svg.getBoundingClientRect();if(!P||!r.width)return;
-  const pts=[...(cur==='mun'?Object.values(munPlaces):lodging().list).map(o=>P(o.lon,o.lat)),...POI[cur].filter(p=>!p.far).map(p=>P(p.lon,p.lat))];
+  const pts=[...(munCombo()?Object.values(munPlaces):lodging().list).map(o=>P(o.lon,o.lat)),...POI[cur].filter(p=>!p.far).map(p=>P(p.lon,p.lat))];
   let x0=Math.min(...pts.map(p=>p[0])),x1=Math.max(...pts.map(p=>p[0])),y0=Math.min(...pts.map(p=>p[1])),y1=Math.max(...pts.map(p=>p[1]));
   const pw=(x1-x0)*.08+20,ph=(y1-y0)*.08+20;x0-=pw;x1+=pw*2.2;y0-=ph;y1+=ph;
   let w=x1-x0,h=y1-y0;const ar=r.height/r.width;
@@ -787,9 +746,9 @@ $('hotels').innerHTML=STAYS.map(s=>`<div class="hotel" style="--c:${CITY[s.k].c}
   home={x:x0,y:y0,w,h};vb={...home}}
  // Reserva espacio para las letras de los alojamientos y evita superponer rótulos.
  function priceMarks(s,r,L){
-  const chosen=cur==='mun'&&sel?.startsWith('h')?LODGE.mun.list[Number(sel.slice(1))]:null;
+  const chosen=munCombo()&&sel?.startsWith('h')?LODGE.mun.list[Number(sel.slice(1))]:null;
   const active=chosen?chosen.parts.map(p=>p.key):sel?.startsWith('l')?[sel[1]]:[];
-  const spots=cur==='mun'?Object.keys(munPlaces).filter(k=>!chosen||active.includes(k)):[];
+  const spots=munCombo()?Object.keys(munPlaces).filter(k=>!chosen||active.includes(k)):[];
   const px=p=>{const [x,y]=P(p.lon,p.lat);return [(x-vb.x)/s,(y-vb.y)/s]};
   const boxes=[[r.width-65,0,r.width,166]],icons=[],anchors=[],labels=[],centers={};
   // Mantener el estadio a la vista sin alejar el centro ni juntar los precios.
@@ -899,7 +858,7 @@ $('hotels').innerHTML=STAYS.map(s=>`<div class="hotel" style="--c:${CITY[s.k].c}
    <h3 class="visits">Lugares de interés</h3><div class="places">${POI.mun.map((p,i)=>`<button type="button" class="${p.match?'match':''}" data-p="${i}">${esc(p.n)}${p.match?' · 13 ene · 20:30':''}</button>`).join('')}</div>`;
  }
  function munFocus(){
-  if(cur!=='mun'||!home||drawn!==cur||view!=='map')return;
+  if(!munCombo()||!home||drawn!==cur||view!=='map')return;
   const r=svg.getBoundingClientRect();
   if(!sel||sel[0]==='l'){vb={...home};return}
   const point=sel[0]==='p'?POI.mun[+sel.slice(1)]:null;
@@ -911,8 +870,8 @@ $('hotels').innerHTML=STAYS.map(s=>`<div class="hotel" style="--c:${CITY[s.k].c}
  }
  function marks(){if(!P||!vb)return;const r=svg.getBoundingClientRect();if(!r.width)return;
   vb.h=vb.w*r.height/r.width;const s=vb.w/r.width,L=lodging(),nn=nights(L),near=vb.w<home.w*.45;
-  let h=`<g class="stn" style="stroke-width:${3*s}">${ST.map(([nm,x,y])=>`<circle cx="${x}" cy="${y}" r="${(near?3.2:2.4)*s}"/>${near&&(cur!=='mun'||!['München Hauptbahnhof','Marienplatz','Karlsplatz (Stachus)','Isartor','Sendlinger Tor','Odeonsplatz','Königsplatz'].includes(nm))?`<text x="${x+5*s}" y="${y+3.5*s}" font-size="${10.5*s}">${cur==='mun'?'Estación · ':''}${esc(nm)}</text>`:''}`).join('')}</g>`;
-  if(cur==='mun'||trainStop())h+=priceMarks(s,r,L);
+  let h=`<g class="stn" style="stroke-width:${3*s}">${ST.map(([nm,x,y])=>`<circle cx="${x}" cy="${y}" r="${(near?3.2:2.4)*s}"/>${near&&(!munCombo()||!['München Hauptbahnhof','Marienplatz','Karlsplatz (Stachus)','Isartor','Sendlinger Tor','Odeonsplatz','Königsplatz'].includes(nm))?`<text x="${x+5*s}" y="${y+3.5*s}" font-size="${10.5*s}">${munCombo()?'Estación · ':''}${esc(nm)}</text>`:''}`).join('')}</g>`;
+  if(munCombo()||trainStop())h+=priceMarks(s,r,L);
   else{
   h+=`<g style="stroke-width:${3.5*s}">`+POI[cur].map((p,i)=>{const[x,y]=P(p.lon,p.lat);return `<g class="pm${p.s?' sug':''}${sel==='p'+i?' on':''}" data-p="${i}" tabindex="0" role="button" aria-label="${esc(p.n)}"><circle cx="${x}" cy="${y}" r="${(p.s?6:7.5)*s}"/><text x="${x+10*s}" y="${y+4.5*s}" font-size="${13*s}">${esc(p.n)}</text></g>`}).join('');
   const order=L.list.map((o,i)=>i).sort((a,b)=>(sel==='h'+a)-(sel==='h'+b)||b-a);
@@ -921,27 +880,27 @@ $('hotels').innerHTML=STAYS.map(s=>`<div class="hotel" style="--c:${CITY[s.k].c}
   $('mmark').innerHTML=h;svg.setAttribute('viewBox',`${vb.x} ${vb.y} ${vb.w} ${vb.h}`)}
  function panel(){const L=lodging(),nn=nights(L),back=`<button type="button" class="back" id="mback">← Ver las ${L.list.length} opciones</button>`;
   if(sel&&sel[0]==='h')$('mpanel').innerHTML=back+card(L.list[+sel.slice(1)],+sel.slice(1),true);
-  else if(sel&&sel[0]==='p'){const p=POI[cur][+sel.slice(1)];$('mpanel').innerHTML=back+`<div class="poi"><span class="chip ${p.s?'pend':'ok'}">${p.s?'Sugerencia':'En el itinerario'}</span><h3>${esc(p.n)}</h3><p class="z">${esc(p.d)}</p><p>${esc(p.t)}</p>${p.match?`<p><a href="https://www.google.com/maps/dir/?api=1&origin=Marienplatz,Munich&destination=Allianz+Arena,Munich&travelmode=transit" target="_blank" rel="noopener">Ruta desde la plaza principal ↗</a></p><p><a href="https://allianz-arena.com/en/getting-here/matchday" target="_blank" rel="noopener">Cómo llegar el día del partido ↗</a></p>`:''}${cur==='mun'?`<a href="https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lon}" target="_blank" rel="noopener">Abrir en Google Maps ↗</a>`:''}</div>`}
-  else if(cur==='mun')$('mpanel').innerHTML=munPanel();
+  else if(sel&&sel[0]==='p'){const p=POI[cur][+sel.slice(1)];$('mpanel').innerHTML=back+`<div class="poi"><span class="chip ${p.s?'pend':'ok'}">${p.s?'Sugerencia':'En el itinerario'}</span><h3>${esc(p.n)}</h3><p class="z">${esc(p.d)}</p><p>${esc(p.t)}</p>${p.match?`<p><a href="https://www.google.com/maps/dir/?api=1&origin=Marienplatz,Munich&destination=Allianz+Arena,Munich&travelmode=transit" target="_blank" rel="noopener">Ruta desde la plaza principal ↗</a></p><p><a href="https://allianz-arena.com/en/getting-here/matchday" target="_blank" rel="noopener">Cómo llegar el día del partido ↗</a></p>`:''}${munCombo()?`<a href="https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lon}" target="_blank" rel="noopener">Abrir en Google Maps ↗</a>`:''}</div>`}
+  else if(munCombo())$('mpanel').innerHTML=munPanel();
   else $('mpanel').innerHTML=`<p class="z">Toca un número en el mapa o elige aquí para ver la ficha.</p><ol class="mlist">${L.list.map((o,i)=>`<li><button type="button" data-h="${i}"><span class="rk2">${i+1}</span><span>${trainStop()&&o.rec?'★ ':''}${esc(o.n)}<small>${money(o.cop/nn/6)} por noche por persona · ${money(o.cop)} total</small>${mealTag(o)}</span></button></li>`).join('')}</ol>`}
- const pick=v=>{sel=v;munFocus();marks();panel();$('mpanel').scrollTop=0;if(innerWidth<900&&v&&cur!=='mun')$('mpanel').scrollIntoView({block:'nearest',behavior:'smooth'})};
+ const pick=v=>{sel=v;munFocus();marks();panel();$('mpanel').scrollTop=0;if(innerWidth<900&&v&&!munCombo())$('mpanel').scrollIntoView({block:'nearest',behavior:'smooth'})};
  const targetValue=t=>t.dataset.h!==undefined?'h'+t.dataset.h:t.dataset.l?'l'+t.dataset.l:'p'+t.dataset.p;
  $('mpanel').addEventListener('click',e=>{
   if(e.target.closest('#mback'))return pick(null);
   const t=e.target.closest('[data-h],[data-p]');if(!t)return;
   pick(targetValue(t));
-  if(cur==='mun')$('mapv').scrollIntoView({block:'start',behavior:'smooth'});
+  if(munCombo())$('mapv').scrollIntoView({block:'start',behavior:'smooth'});
  });
  svg.addEventListener('click',e=>{const t=e.target.closest('[data-h],[data-p],[data-l]');if(t&&!moved){
   const stadium=t.classList.contains('arenaPin');
   pick(targetValue(t));
-  if(cur==='mun'&&(stadium||innerWidth<900))$(stadium?'mapv':'mpanel').scrollIntoView({block:'start',behavior:'smooth'});
+  if(munCombo()&&(stadium||innerWidth<900))$(stadium?'mapv':'mpanel').scrollIntoView({block:'start',behavior:'smooth'});
  }});
  svg.addEventListener('keydown',e=>{const t=e.target.closest('[data-h],[data-p],[data-l]');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(targetValue(t))}});
  const toSvg=(cx,cy)=>{const r=svg.getBoundingClientRect();return[vb.x+(cx-r.left)/r.width*vb.w,vb.y+(cy-r.top)/r.height*vb.h]};
  function zoomAt(f,cx,cy){if(!vb)return;const[x,y]=toSvg(cx,cy),nw=Math.min(home.w*2.5,Math.max(home.w/14,vb.w*f)),k=nw/vb.w;vb={x:x-(x-vb.x)*k,y:y-(y-vb.y)*k,w:nw,h:vb.h*k};marks()}
  const zc=f=>{const r=svg.getBoundingClientRect();zoomAt(f,r.left+r.width/2,r.top+r.height/2)};
- $('mzin').addEventListener('click',()=>zc(1/1.5));$('mzout').addEventListener('click',()=>zc(1.5));$('mhome').addEventListener('click',()=>{vb=null;fit();if(cur==='mun')pick(null);else marks()});
+ $('mzin').addEventListener('click',()=>zc(1/1.5));$('mzout').addEventListener('click',()=>zc(1.5));$('mhome').addEventListener('click',()=>{vb=null;fit();if(munCombo())pick(null);else marks()});
  svg.addEventListener('wheel',e=>{e.preventDefault();zoomAt(Math.pow(1.0018,e.deltaY),e.clientX,e.clientY)},{passive:false});
  const ptr=new Map();let pdist=0,moved=0;
  svg.addEventListener('pointerdown',e=>{moved=0;ptr.set(e.pointerId,[e.clientX,e.clientY]);if(!e.target.closest('[data-h],[data-p],[data-l]'))svg.setPointerCapture(e.pointerId)});
@@ -950,7 +909,7 @@ $('hotels').innerHTML=STAYS.map(s=>`<div class="hotel" style="--c:${CITY[s.k].c}
   else if(ptr.size===2){const[p1,p2]=[...ptr.values()],dd=Math.hypot(p1[0]-p2[0],p1[1]-p2[1]);moved=99;if(pdist)zoomAt(pdist/dd,(p1[0]+p2[0])/2,(p1[1]+p2[1])/2);pdist=dd}});
  const up=e=>{ptr.delete(e.pointerId);pdist=0;if(moved<6)moved=0};
  svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
- const mro=new ResizeObserver(()=>{if(view!=='map'||!P)return;if(cur==='mun'||trainStop()||!vb)fit();munFocus();marks()});mro.observe(svg);
+ const mro=new ResizeObserver(()=>{if(view!=='map'||!P)return;if(munCombo()||trainStop()||!vb)fit();munFocus();marks()});mro.observe(svg);
  draw();}
 
 // Clima
