@@ -159,8 +159,24 @@ td small{display:block;color:var(--mute);font-size:14px}
 .gstop .more{align-self:flex-start;font:inherit;font-weight:700;color:light-dark(var(--wine),#ff9fbd);background:none;border:0;padding:6px 0;cursor:pointer;text-decoration:underline}
 .gnote{margin:18px 0 0;font-size:15px;color:var(--mute);max-width:80ch}
 
+/* check list */
+.clhd{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;margin:6px 0 14px}
+.clhd b{font:800 30px/1 "Barlow Semi Condensed",sans-serif}
+.clbar{flex:1 1 220px;height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.clbar i{display:block;height:100%;background:var(--ok);border-radius:99px;transition:width .2s}
+.clnote{font-size:14px;color:var(--mute);margin:0 0 12px}
+.cl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px;margin:0 0 28px}
+.clg{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+.clg h3{font-size:19px;margin:0 0 4px;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.clg h3 small{color:var(--mute);font-weight:600;font-size:14px;white-space:nowrap}
+.cli{display:flex;gap:12px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--line);cursor:pointer;min-height:44px}
+.cli:first-of-type{border-top:0}
+.cli input{width:22px;height:22px;flex:none;margin:1px 0 0;accent-color:var(--ok);cursor:pointer}
+.cli small{display:block;color:var(--mute);font-size:13px}
+.cli.done>span>span{color:var(--mute);text-decoration:line-through}
+
 /* sitio público: secciones ocultas por ahora */
-.pub #pendientes,.pub #itinerario,.pub #vuelos,.pub #hoteles,.pub #actividades,.pub #info,.pub nav a[data-priv],.pub .npub{display:none}
+.pub #pendientes,.pub #checklist,.pub #itinerario,.pub #vuelos,.pub #hoteles,.pub #actividades,.pub #info,.pub nav a[data-priv],.pub .npub{display:none}
 
 #mapv,#vtabs,#mpanel{scroll-margin-top:66px}
 #mealOptions{margin-bottom:8px}
@@ -284,8 +300,16 @@ footer p{margin:0}
 </header>
 
 <nav aria-label="Secciones"><div class="in">
-  <a href="#pendientes" data-priv>Pendientes</a><a href="#calendario">Calendario</a><a href="#itinerario" data-priv>Itinerario</a><a href="#vuelos" data-priv>Vuelos y trenes</a><a href="#hoteles" data-priv>Hoteles</a><a href="#opciones">Dónde dormir</a><a href="#actividades" data-priv>Actividades</a><a href="#info" data-priv>Info útil</a>
+  <a href="#checklist" data-priv>Check list</a><a href="#pendientes" data-priv>Pendientes</a><a href="#calendario">Calendario</a><a href="#itinerario" data-priv>Itinerario</a><a href="#vuelos" data-priv>Vuelos y trenes</a><a href="#hoteles" data-priv>Hoteles</a><a href="#opciones">Dónde dormir</a><a href="#actividades" data-priv>Actividades</a><a href="#info" data-priv>Info útil</a>
 </div></nav>
+
+<section class="band alt" id="checklist"><div class="in">
+  <h2>Check list del viaje</h2>
+  <p class="lede">Lo que ya está viene marcado. Marca cada cosa a medida que la vayas haciendo.</p>
+  <div class="clhd"><b id="clCount"></b><div class="clbar" aria-hidden="true"><i id="clBar"></i></div></div>
+  <p class="clnote" id="clNote">Se guarda en este dispositivo.</p>
+  <div class="cl" id="clList"></div>
+</div></section>
 
 <section class="band" id="pendientes"><div class="in">
   <h2>Faltan los hoteles y casi todas las entradas</h2>
@@ -411,8 +435,7 @@ const ACTS=[
   {d:'2027-01-12',k:'mun',t:'Cena de cumpleaños de Danna',st:'pend',p:'Reservar.'},
   {d:'2027-01-05',k:'eng',t:'Alquiler de carro en Suiza (5 al 8 ene)',st:'pend',p:'Van de 7 a 9 puestos. Recoger en el aeropuerto de Zúrich al llegar el 5 y devolver ahí el 8 antes del vuelo.'},
   {d:'2027-01-11',k:'mun',t:'Alquiler de carro en Múnich (1 día)',st:'pend',p:'Van de 7 a 9 puestos. Destino por definir.'},
-  {d:'',k:'mun',t:'Castillo de Neuschwanstein',st:'idea',p:'Una opción para el día en carro (11 ene). Entradas con horario online.'},
-  {d:'',k:'',t:'Permiso internacional de conducción',st:'pend',p:'Sacarlo antes del 27 dic en el Automóvil Club de Colombia. En Alemania y Suiza lo piden (o una traducción oficial) junto con la licencia colombiana.'},
+  {d:'',k:'mun',t:'Castillo de Neuschwanstein',st:'idea',p:'Una opción para el día en carro (11 ene). Entradas con horario online.'},,
   {d:'2027-01-01',k:'rom',t:'Ryanair: Priority & 2 Cabin Bags',st:'pend',p:'La tarifa básica solo incluye un bolso de 40×30×20 cm. Para llevar morral o maleta de cabina (10 kg, 55×40×20) hay que comprarlo.'},
   {d:'2027-01-13',k:'mun',t:'Bayern Múnich – Bayer Leverkusen · 20:30, Allianz Arena',st:'pend',p:'Bundesliga, miércoles 13 ene. U6 hasta Fröttmaning.',l:'https://fcbayern.com/de/spiele/profis/bundesliga/2026-2027/fc-bayern-muenchen-bayer-04-leverkusen-13-01-2027/spieltag'},
   {d:'',k:'',t:'Ópera o teatro',st:'idea',p:'Idea sin día ni ciudad asignados.'},
@@ -943,6 +966,77 @@ $('hotels').innerHTML=STAYS.map(s=>`<div class="hotel" style="--c:${CITY[s.k].c}
 // Clima
 {const W=[['Roma',4,13],['Madrid',1,10],['Zúrich',-2,4],['Ámsterdam',1,6],['Múnich',-4,3],['París',3,8]],lo=-6,hi=16,p=v=>(v-lo)/(hi-lo)*100;
  $('wx').innerHTML=W.map(([c,a,b])=>`<div><span>${c}</span><span class="t"><i style="left:${p(a)}%;width:${p(b)-p(a)}%"></i></span><span>${a}° a ${b}°</span></div>`).join('');}
+
+/* ---------- check list ---------- */
+// [id, texto, detalle, 1 = ya está hecho]. Lo que marque cada uno se guarda aparte (db en Claude o este dispositivo).
+const CHECK=[
+ ['Vuelos y trenes',[
+  ['vu-bog-rom','Vuelo Bogotá → Roma','Air Europa · dom 27 dic, 21:35',1],
+  ['vu-rom-mad','Vuelo Roma → Madrid','Ryanair · vie 1 ene, 13:25',1],
+  ['vu-mad-zur','Vuelo Madrid → Zúrich','Iberia · mar 5 ene, 11:15',1],
+  ['vu-zur-ams','Vuelo Zúrich → Ámsterdam','KLM · vie 8 ene, 9:10',1],
+  ['tr-ams-mun','Tren nocturno Ámsterdam → Múnich','Nightjet NJ 421 · sáb 9 ene, 19:00',1],
+  ['tr-nj-print','Imprimir los tiquetes del Nightjet','En hoja A4; es obligatorio llevarlos impresos',0],
+  ['ry-priority','Ryanair: Priority & 2 Cabin Bags','Para poder llevar morral o maleta de cabina (10 kg, 55×40×20)',0],
+  ['tr-mun-par','Tren Múnich → París','Recomendado: TGV 9578 directo · jue 14 ene, 6:51 → 12:06',0],
+  ['vu-par-bog','Vuelo París → Bogotá','Dom 17 ene · incluir maleta de cabina',0]]],
+ ['Hospedaje',[
+  ['ho-rom','Roma: apartamento en Cavour (Monti)','28 dic – 1 ene · Airbnb escogido',0],
+  ['ho-mad','Madrid: Four Points Flex by Sheraton Atocha','1 – 5 ene · con desayuno',1],
+  ['ho-sui','Cabaña en Suiza','5 – 7 ene · lugar por definir',0],
+  ['ho-zur','Hotel en Zúrich (con parqueadero)','7 – 8 ene',0],
+  ['ho-ams','Hotel en Ámsterdam','8 – 9 ene',0],
+  ['ho-mun','Alojamiento en Múnich','10 – 14 ene',0],
+  ['ho-par','Alojamiento en París','14 – 17 ene',0]]],
+ ['Entradas y reservas',[
+  ['en-coliseo','Coliseo con Roma Pass','Mar 29 dic, 9:45',1],
+  ['en-romapass','Activar el Roma Pass en la app','Cada uno el suyo',0],
+  ['en-papa','Audiencia del Papa','Mié 30 dic, 10:00 · entradas separadas',1],
+  ['en-papa-tk','Reclamar los tickets de la audiencia','Mar 29 dic, Portón de Bronce (Vaticano)',0],
+  ['en-vaticano','Museos Vaticanos','Mié 30 dic · entrada con horario',0],
+  ['en-nochevieja','Cena de Nochevieja','Jue 31 dic · reservar restaurante',0],
+  ['en-palacio','Palacio Real de Madrid','Sáb 2 ene · entrada online',0],
+  ['en-realmadrid','Real Madrid – Getafe','Dom 3 ene, 16:15 · venta general desde el 28 dic',0],
+  ['en-toledo','Tren a Toledo (ida y vuelta)','Lun 4 ene',0],
+  ['en-danna','Cena de cumpleaños de Danna','Mar 12 ene · reservar',0],
+  ['en-bayern','Bayern – Leverkusen','Mié 13 ene, 20:30',0]]],
+ ['Carro',[
+  ['ca-permiso','Permiso internacional de conducción','Para Alemania y Suiza',1],
+  ['ca-suiza','Alquilar carro en Suiza','Van de 7 a 9 puestos · 5 al 8 ene, aeropuerto de Zúrich',0],
+  ['ca-munich','Alquilar carro en Múnich','Van de 7 a 9 puestos · lun 11 ene, destino por definir',0]]],
+ ['Antes de salir',[
+  ['an-maleta','Maleta o morral de cabina','Máx. 55×35×20 y 10 kg',0],
+  ['an-chaqueta','Chaqueta de invierno','Impermeable, con capucha, hasta -10 °C',0],
+  ['an-seguro','Seguro de viaje','',0],
+  ['an-banco','Avisar al banco del viaje','Tarjetas de crédito y débito',0],
+  ['an-adaptador','Adaptador de enchufe','Tipo C/F para Europa y tipo J para Suiza',0],
+  ['an-plata','Euros y francos suizos','Algo de efectivo',0]]]
+];
+{
+ const KEY='viaje-europa-check',ids=new Set(CHECK.flatMap(([,it])=>it.map(i=>i[0])));
+ let saved={};try{saved=JSON.parse(localStorage.getItem(KEY)||'{}')}catch{}
+ let db=null,canWrite=true;
+ const isDone=i=>typeof saved[i[0]]==='boolean'?saved[i[0]]:!!i[3];
+ const render=()=>{
+  let tot=0,ok=0;
+  $('clList').innerHTML=CHECK.map(([g,it])=>{const d=it.filter(isDone).length;tot+=it.length;ok+=d;
+   return `<div class="clg"><h3>${esc(g)}<small>${d} de ${it.length}</small></h3>${it.map(i=>`<label class="cli${isDone(i)?' done':''}"><input type="checkbox" data-ck="${esc(i[0])}"${isDone(i)?' checked':''}${canWrite?'':' disabled'}><span><span>${esc(i[1])}</span>${i[2]?`<small>${esc(i[2])}</small>`:''}</span></label>`).join('')}</div>`}).join('');
+  $('clCount').textContent=`${ok} de ${tot} listas`;$('clBar').style.width=(tot?ok/tot*100:0)+'%';
+ };
+ render();
+ $('clList').addEventListener('change',async e=>{const id=e.target.dataset.ck;if(!id||!ids.has(id))return;const v=e.target.checked;
+  saved[id]=v;render();
+  if(db){try{await db.doc('checklist/'+id).set({done:v,t:Date.now()})}catch(err){$('clNote').textContent='No se pudo guardar el cambio. Revisa tu conexión o tus permisos.';}}
+  else{try{localStorage.setItem(KEY,JSON.stringify(saved))}catch{}}
+ });
+ if(typeof window.claude?.use==='function'){
+  window.claude.use('db').then(d=>{if(!d)return;db=d;
+   $('clNote').textContent='Se guarda en Claude: lo ven todos los que abren esta página.';
+   db.collection('checklist').onSnapshot(snap=>{const next={};for(const doc of snap.docs){const x=doc.data();if(ids.has(doc.id)&&typeof x?.done==='boolean')next[doc.id]=x.done;}saved=next;render();},
+    ()=>{$('clNote').textContent='No se pudo cargar lo guardado en Claude.';});
+  }).catch(()=>{});
+ }
+}
 }
 </script>
 </body>
