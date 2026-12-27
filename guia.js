@@ -10,25 +10,22 @@ const timeIn=zone=>new Date().toLocaleTimeString('es-CO',{timeZone:zone,hour:'2-
 const get=(key,base)=>{try{return JSON.parse(localStorage.getItem('e27-'+key))??base}catch{return base}}
 let timer
 function toast(t){const parent=$('box').open?$('box'):document.body;if($('toast').parentNode!==parent)parent.append($('toast'));$('toast').textContent=t;$('toast').classList.add('visible');clearTimeout(timer);timer=setTimeout(()=>$('toast').classList.remove('visible'),4400)}
-function put(key,value){try{localStorage.setItem('e27-'+key,JSON.stringify(value));return true}catch{toast('Este navegador no permite guardar. Conserva el archivo familiar.');return false}}
-const portable=window.PACK||null,docNames={trevi:'Fuente de Trevi · 6 entradas',col:'Coliseo · 6 entradas',papa:'Audiencia · Confirmación de recogida',nj:'Nightjet · Dos billetes de grupo',it:'Itinerario original · referencia'}
-const docDay={1:['trevi'],2:['col','papa','trevi'],3:['papa'],4:['trevi'],12:['nj'],13:['nj'],14:['nj']}
+function put(key,value){try{localStorage.setItem('e27-'+key,JSON.stringify(value));return true}catch{toast('Este navegador no permite guardar. Abre el enlace del grupo la próxima vez.');return false}}
+const portable=window.PACK||null,docNames={
+ air:'Air Europa · Ida de Hernando',rom:'Roma · Reserva del apartamento',trevi:'Fuente de Trevi · 6 entradas',col:'Coliseo · 6 entradas',papa:'Audiencia · Confirmación de recogida',pass:'Roma Pass · Recibo de compra',
+ ryan:'Ryanair · Confirmación para seis',mad:'Madrid · Confirmación del hotel',real:'Real Madrid · Entradas',
+ iber:'Iberia · Confirmación para seis',amd:'Amden · Reserva del chalé',klm:'KLM · Registro del pago',ams:'Ámsterdam · Datos del hotel',nj:'Nightjet · Dos billetes de grupo',
+ mun:'Múnich · Reserva del apartamento',bay1:'Bayern · Pedido 1 de 2',bay2:'Bayern · Pedido 2 de 2',bayern:'Bayern · Entradas digitales',
+ tgv:'Múnich a París · Tren',par:'París · Reserva del hotel',ret:'París a Bogotá · Regreso',it:'Itinerario original · referencia'}
+const docDay={0:['air'],1:['air','rom','trevi'],2:['col','pass','papa','trevi'],3:['papa'],4:['trevi'],5:['ryan','mad'],7:['real'],9:['iber','amd'],12:['klm','ams','nj'],13:['nj'],14:['nj','mun'],16:['bay1','bay2','bayern'],17:['bayern','bay1','bay2'],18:['tgv','par'],21:['ret']}
+const warnings={air:'Este billete corresponde únicamente a Hernando. Llevar las tarjetas de embarque de todos.',pass:'El cargo no sirve como pase. Lleven cada Roma Pass activo para el Coliseo.',papa:'Presentar para recoger las entradas físicas.',nj:'Imprimir ambas páginas en A4 vertical. Vagón 444. Grupo de dos en 41 y 42. Grupo de cuatro en 11, 12, 13 y 14.',ryan:'Confirmación de compra. Llevar también las tarjetas de embarque.',iber:'Confirmación de compra. Llevar también las tarjetas de embarque.',klm:'Movimiento bancario pendiente en la captura. Revisar el vuelo y llevar los pases de abordar.',bay1:'Comprobante del pedido. No permite entrar al estadio.',bay2:'Comprobante del pedido. No permite entrar al estadio.'}
 const party=['Stiven','Ruth','Danna','Adolfo','Hernando','Rosa']
 const fresh=()=>({phones:[],addresses:{},meeting:{},notes:{},checks:{}})
 let data={...fresh(),...get('datos',portable?.data||{})}
 const save=()=>put('datos',data)
 const activated=()=>data.phones.some(Boolean)
 const phone=n=>String(data.phones[n]||'').replace(/\D/g,'').slice(-10)
-function validData(d){return d&&Array.isArray(d.phones)&&d.phones.length<=6&&d.phones.every(x=>!x||/^\d{10}$/.test(x))&&['addresses','meeting','notes','checks'].every(k=>!d[k]||typeof d[k]==='object'&&!Array.isArray(d[k]))}
-function importFamily(d){if(!validData(d))throw Error('datos');data={...data,...d,addresses:{...data.addresses,...d.addresses},checks:{...data.checks,...d.checks},notes:{...data.notes,...d.notes},meeting:{...data.meeting,...d.meeting}};return save()}
-let activation=null,files=portable?.files||{},hasFiles=Object.keys(files).length>0,ready=false
-if(location.hash.startsWith('#familia=')){
- try{
- const d=JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(location.hash.slice(9).replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0))))
- if(validData(d))activation={phones:d.phones,addresses:d.addresses||{}}
- }catch{toast('No se pudo leer el enlace. Abre el archivo familiar.')}
- try{history.replaceState(null,'',location.pathname+location.search)}catch{}
-}
+let files=portable?.files||{},hasFiles=Object.keys(files).length>0,ready=false
 const menu={hoy:'Mi día',plan:'Viaje',mapa:'Mapa',idioma:'Traductor',familia:'Familia'}
 let current=today(),day=current,page='hoy',modalName='',lang=suggest(),manualDay=false
 function suggest(){let key=cities[days[day][0]][2];return key==='es'?(day===0?'it':'en'):key}
@@ -43,6 +40,7 @@ const labels={ok:'Confirmado',task:'Por revisar',idea:'Opcional',plan:'Hora suge
 function flag(s){return '<span class="badge '+s+'">'+labels[s]+'</span>'}
 const hotelNav=k=>link('https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(address(k)),'Abrir en Maps','route','soft')
 function modal(title,html,key=''){
+ if(modalName==='gps'&&key!=='gps')stopGPS()
  const b=$('box');if(b.contains($('toast')))document.body.append($('toast'));modalName=key;b.innerHTML=`<div class="bar"><h2 id="boxTitle">${esc(title)}</h2><button class="square" data-go="close" aria-label="Cerrar">${ic('close')}</button></div><div class="inside">${html}</div>`
  if(!b.open)b.showModal();b.scrollTop=0;b.querySelector('.square').focus({preventScroll:true})
 }
@@ -76,7 +74,7 @@ function shortcuts(){
 }
 function home(){
  const d=days[day],k=stayKey()
- return daybar()+heading()+shortcuts()+`<div class="split"><section class="card" id="agenda"><div class="sectionhead"><h2>Agenda del día</h2><span class="muted">Hora local</span></div>
+ return daybar()+heading()+shortcuts()+(data.meeting[day]?'<button data-go="meet" class="meetingBanner">'+ic('pin')+'<span><small>Encuentro · '+esc(dateName(day,true))+'</small>'+esc(data.meeting[day])+'</span>'+ic('next')+'</button>':'')+`<div class="split"><section class="card" id="agenda"><div class="sectionhead"><h2>Agenda del día</h2><span class="muted">Hora local</span></div>
  <ol class="timeline">${d[6].map(agendaItem).join('')}</ol>
  ${day<21?button('next','next','Mañana · '+days[day+1][1],'soft wide'):''}</section>
  <aside><section class="card reminder"><h2>${ic('list',24)} Para tener en cuenta</h2><p>${d[4]}</p>${day===0?'<p class="verified">'+ic('ok',18)+' Check-in y Check-Mig de ida listos</p>':''}
@@ -86,7 +84,7 @@ function home(){
  <p>${nights[k]?nights[k][1]:k==='nj'?'Nightjet NJ 421 · Desayuno incluido':k==='avion'?'Air Europa · UX194 · Bogotá a Madrid':'Fin del recorrido'}</p>
  ${button('hotel','hotel','Ver detalles','soft')}</section>
  <section class="card"><h2>${ic('pin')} Punto de encuentro</h2><p>${esc(data.meeting[day]||'Acuerden un lugar y una hora antes de separarse.')}</p>${button('meet','edit','Ver o anotar el punto','link')}</section>
- <section class="card"><h2>${ic('down')} Para usar sin internet</h2><div id="offlineSummary"></div><div class="flex">${button('offline','info','Cómo guardar','link')}${button('setup','familia',activated()?'Datos familiares':'Activar familia','link')}</div></section>
+ <section class="card"><h2>${ic('down')} Para usar sin internet</h2><div id="offlineSummary"></div><div class="flex">${button('offline','info','Cómo guardar','link')}${button('grupo','familia','Guía compartida','link')}</div></section>
  </aside></div>`
 }
 const tasks=[
@@ -113,25 +111,28 @@ function pending(){modal('Antes de viajar',`<p>Dos compras principales y otras c
 function hotel(k=stayKey()){
  const n=nights[k]
  if(!n)return modal(sleep(),`<p>${k==='nj'?'Nightjet NJ 421 · 6 cabinas individuales. Dos billetes, uno para cuatro y otro para dos. Llevar ambas hojas impresas en A4.':k==='avion'?'Llegamos a Madrid por la T1 y salimos desde la T2 hacia Roma.':'Revisen las maletas antes de salir.'}</p>${button('stays','hotel','Todos los alojamientos')}${k==='nj'?button('docs','ticket','Ver billetes'):''}`)
+ const ref=data.stayLinks?.[k],stayLink=typeof ref==='string'&&/^https:\/\/www\.airbnb\.com(?:\.co)?\/(?:rooms|l)\/[a-zA-Z0-9_-]+$/.test(ref)?link(ref,'Enlace del grupo · Airbnb'):''
  const a=address(k),spot={rom:'cav',mad:'mend',ams:'vond',amd:'pueblo'}[k]
  modal(n[0],`<span class="badge ${k!=='par'?'ok':'task'}">${n[2]}</span><p>${n[1]}</p>
- ${a?`<h3 class="address">${esc(a)}</h3><div class="flex">${hotelNav(k)}${button('taxi:'+k,'idioma','Mostrar al conductor','primary')}</div>`:button('setup','familia','Activar datos familiares')}
- <p>${esc(a&&['rom','amd','mun','par'].includes(k)?'Dirección anotada en el dispositivo. Confirmen con el alojamiento cómo entrar.':n[3])}</p>${spot?button('spot:'+spot,'mapa','Referencia · '+places[spot][1],'link'):''}
- <hr><form id="addressForm" data-key="${k}"><label class="field">Hotel o dirección exacta<textarea maxlength="260" required placeholder="Nombre, calle, número y ciudad">${esc(a)}</textarea></label><button class="primary">Guardar en este dispositivo</button></form>
- ${button('stays','hotel','Todos los alojamientos','link')}`)
+ ${a?`<h3 class="address">${esc(a)}</h3><div class="flex">${hotelNav(k)}${button('taxi:'+k,'idioma','Mostrar al conductor','primary')}</div>`:activated()?'<p class="note">Dirección exacta pendiente</p>':button('grupo','familia','Ver guía compartida')}
+ <div class="flex">${files[k]?button('file:'+k,'ticket','Abrir reserva','primary'):''}${stayLink}</div>
+ <p>${esc(a&&['rom','amd','mun','par'].includes(k)?'Dirección registrada. Confirmen con el alojamiento cómo entrar.':n[3])}</p>${spot?button('spot:'+spot,'mapa','Referencia · '+places[spot][1],'link'):''}
+ <hr><form id="addressForm" data-key="${k}"><label class="field">Hotel o dirección exacta<textarea maxlength="260" required placeholder="Nombre, calle, número y ciudad">${esc(a)}</textarea></label><div class="flex">${saveOptions()}</div></form>
+ ${button('stays','hotel','Todos los alojamientos','link')}`,'hotel:'+k)
 }
 function taxi(k){modal('Mostrar al conductor',languages()+`<p class="large" lang="${lang}">${say(1)}</p><p class="address">${esc(address(k))}</p>${voiceButton(1)}`,'taxi:'+k)}
 function contacts(){
- return party.map((n,i)=>`<div class="person"><span class="avatar">${n[0]}</span><div><b>${n}</b><small>${phone(i)?'+57 '+phone(i):'Sin activar'}</small></div>${phone(i)?link('tel:+57'+phone(i),'Llamar','call','soft')+link('https://wa.me/57'+phone(i),'WhatsApp','chat','primary'):''}</div>`).join('')
+ return party.map((n,i)=>`<div class="person"><span class="avatar">${n[0]}</span><div><b>${n}</b><small>${phone(i)?'+57 '+phone(i):''}</small></div>${phone(i)?link('tel:+57'+phone(i),'Llamar','call','soft')+link('https://wa.me/57'+phone(i),'WhatsApp','chat','primary'):''}</div>`).join('')
 }
 function family(){return `<div class="intro"><h1>Familia</h1><p>Las llamadas necesitan señal telefónica. WhatsApp necesita internet.</p></div>
- <div class="split"><section class="card"><h2>Contactos</h2>${!activated()?'<p>Activa el archivo familiar una vez para ver los números sin conexión.</p>'+button('setup','familia','Activar familia','primary'):''}${contacts()}${button('edit','edit','Editar números','link')}</section>
+ <section class="card groupPanel"><div><h2>${ic('familia')} Grupo familiar</h2><span data-sync>${esc(syncStatus())}</span></div>${button('grupo','familia','Ver detalles','primary')}</section>
+ <div class="split"><section class="card"><h2>Contactos</h2>${!activated()?'<p data-sync>'+esc(syncStatus())+'</p>':contacts()}</section>
  <aside><section class="card"><h2>Si te separas del grupo</h2><p>Quédate en un lugar seguro y visible. Muestra tu tarjeta de ayuda al personal de la estación, del hotel o de un comercio.</p>${button('help','help','Mostrar tarjeta de ayuda','danger wide')}${button('locate','gps','Ver y compartir mi ubicación','soft wide')}</section>
- <section class="card"><h2>Mis datos</h2><p>Las direcciones, notas y contactos quedan en este dispositivo. Los cambios no se sincronizan.</p>${button('setup','folder','Archivo familiar','soft')}</section></aside></div>`}
+ <section class="card"><h2>Mis datos</h2><p>Las notas y la ubicación son personales. Puedes enviar al grupo los puntos de encuentro, direcciones y billetes.</p>${connected()?button('shareLink','chat','Compartir enlace','soft'):''}</section></aside></div>`}
 function help(){
  let idx=party.findIndex((n,i)=>phone(i))
  modal('Necesito ayuda',`${languages()}<p class="large" lang="${lang}">${idx>=0?say(0):say(4)}</p>
- ${idx>=0?`<a class="bigphone" href="tel:+57${phone(idx)}">${ic('call')} ${party[idx]} · +57 ${phone(idx)}</a>`:button('setup','familia','Activar teléfonos','soft')}
+ ${idx>=0?`<a class="bigphone" href="tel:+57${phone(idx)}">${ic('call')} ${party[idx]} · +57 ${phone(idx)}</a>`:button('grupo','familia','Ver guía compartida','soft')}
  ${data.meeting[day]?'<p class="note">'+esc(data.meeting[day])+'</p>':''}
  <div class="flex">${button('locate','gps','Mi ubicación')}${button('hotel','hotel','Alojamiento')}</div>
  <h3>En una emergencia</h3>
@@ -140,12 +141,14 @@ function help(){
  ${button('phrase:2','idioma','Pedir una ambulancia','link')}<hr>${contacts()}
  <small>Fuentes · <a href="https://digital-strategy.ec.europa.eu/es/policies/112" target="_blank" rel="noopener">UE</a> · <a href="https://www.ch.ch/fr/voyager-et-emigrer/vacances-en-suisse/dangers-et-urgences/" target="_blank" rel="noopener">Suiza</a> · <a href="https://bogota.gov.co/servicios/linea-123" target="_blank" rel="noopener">Bogotá</a></small>`,'help')
 }
-function editPhones(){modal('Contactos de Colombia',`<form id="phones">${party.map((n,i)=>`<label class="field">${n} · +57<input type="tel" pattern="[0-9]{10}" maxlength="10" value="${phone(i)}" placeholder="10 dígitos"></label>`).join('')}<button class="primary">Guardar contactos</button></form>`)}
+function saveOptions(){
+ return connected()?'<button type="submit" value="group" class="primary">'+ic('familia')+'Guardar para todos</button>':portable?'<button class="primary">Guardar solo aquí</button>':button('grupo','familia','Ver enlace de la familia')
+}
 function note(kind){
  const meeting=kind==='meet',key=meeting?'meeting':'notes',txt=data[key][day]||''
  modal(meeting?'Punto de encuentro':'Mi nota',`<p>${dateName(day)} · ${days[day][1]}</p>
  ${txt?`<p class="address">${esc(txt)}</p>${button('share:'+key,'chat','Compartir')}`:''}
- <form id="noteForm" data-key="${key}"><label class="field">${meeting?'Lugar y hora acordados':'Anotación para hoy'}<textarea maxlength="600" placeholder="${meeting?'Ej. 18:15, bajo el reloj de la entrada principal':'Escribe aquí…'}">${esc(txt)}</textarea></label><button class="primary">Guardar</button></form><p class="muted">Solo se guarda aquí. Compártelo para que lo sepan los demás.</p>`)
+ <form id="noteForm" data-key="${key}"><label class="field">${meeting?'Lugar y hora acordados':'Anotación para hoy'}<textarea maxlength="600" placeholder="${meeting?'Ej. 18:15, bajo el reloj de la entrada principal':'Escribe aquí…'}">${esc(txt)}</textarea></label><div class="flex">${meeting?saveOptions():'<button class="primary">Guardar</button>'}</div></form><p class="muted">${meeting?(connected()?'Los demás lo verán al abrir la guía con internet o en unos segundos si ya está abierta.':'Usa el enlace completo para guardar cambios para todos.'):'La nota es personal.'}</p>`,kind)
 }
 function shareText(txt){if(navigator.share)navigator.share({text:txt}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(txt).then(()=>toast('Copiado para compartir')).catch(()=>prompt('Copia este mensaje',txt));else prompt('Copia este mensaje',txt)}
 function vault(value){
@@ -157,50 +160,36 @@ function vault(value){
    tx.oncomplete=()=>{res(r.result);db.close()};tx.onabort=()=>rej(tx.error)}
  })
 }
-if(!portable)vault().then(x=>{files=x||{};hasFiles=Object.keys(files).length>0;if(modalName==='docs')docs()}).catch(()=>{})
-function setup(){modal('Archivo familiar',`<p>${activated()?data.phones.filter(Boolean).length+' teléfonos guardados.':'Los teléfonos y las reservas privadas no están en la web pública.'} ${hasFiles?'Los comprobantes están disponibles.':''}</p>
- <p>Abre <b>Familia.europa</b> desde el teléfono de cada viajero para guardar los contactos, las direcciones disponibles y los comprobantes. Si instalaste la guía, hazlo desde el icono instalado.</p>
- <label class="file">Cargar archivo familiar<input type="file" id="import"></label>
- <p class="muted">Usa solo el archivo de tu grupo. Se lee en este navegador. Los datos quedan accesibles a quien use el teléfono y se reemplazan los campos que vengan en el archivo.</p>
- <div class="flex">${button('edit','edit','Editar teléfonos')}${button('stays','hotel','Direcciones')}</div>
- ${activated()?button('export','down','Guardar copia privada','primary wide'):''}
- ${!portable?button('erase','','Borrar datos de este dispositivo','link'):''}`)}
-async function loadFile(f){
- if(!f)return
- try{
- if(f.size>18000000)throw Error('size')
- const p=JSON.parse(await f.text())
- if(p.version!==1||!validData(p.data)||!p.files||!Object.entries(p.files).every(([k,v])=>Object.hasOwn(docNames,k)&&typeof v==='string'&&/^data:(application\/pdf|image\/jpeg);base64,[a-zA-Z0-9+/=]+$/.test(v)))throw Error('format')
- const merged={...files,...p.files}
- if(!portable)await vault(merged)
- files=merged;hasFiles=Object.keys(files).length>0
- const stored=importFamily(p.data);closeBox();render(false);modal('Datos familiares',`<p>${data.phones.filter(Boolean).length} contactos y ${Object.keys(files).length} comprobantes cargados.</p><p>${stored&&!portable?'Disponibles en este navegador. Conserva el archivo como respaldo.':'Conserva el archivo y vuelve a abrirlo si cierras la guía.'}</p>${button('familia','familia','Ver contactos','primary')}`)
- }catch{toast('No se pudo importar. Revisa el archivo y el almacenamiento del teléfono.')}
-}
 function download(url,name){const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),90000)}
 function docs(){
- const rows=Object.keys(docNames).filter(k=>k!=='it'||files[k]).sort((a,b)=>Number(docDay[day]?.includes(b)||false)-Number(docDay[day]?.includes(a)||false))
- modal('Billetes y entradas',`<p>${hasFiles?'Guardados en este dispositivo. Lleva también los originales.':'Activa el archivo familiar para abrir las entradas sin conexión.'}</p>
- ${rows.map(k=>`<button class="row" data-go="${files[k]?'file:'+k:'setup'}">${ic('ticket')}<span>${docNames[k]}<small>${files[k]?'Abrir documento':'Cargar archivo familiar'}</small></span>${ic('next')}</button>`).join('')}
- <p><b>Nightjet</b> · Impresos en A4 vertical, los dos billetes. ${hasFiles?'Vagón 444. Grupo de dos en 41 y 42 abajo. Grupo de cuatro en 11 y 12 abajo, 13 y 14 arriba.':''}</p>
- <p class="muted">La confirmación del Papa sirve para recoger las entradas. Llevar por separado el Roma Pass, las tarjetas de embarque, las reservas de hotel y las entradas de fútbol.</p>${button('setup','folder','Archivo familiar')}`,'docs')
+ const relevant=[...new Set([...(docDay[day]||[]),stayKey()])].filter(k=>docNames[k])
+ const rest=Object.keys(docNames).filter(k=>files[k]&&!relevant.includes(k))
+ const rows=keys=>keys.map(k=>`<button class="row" data-go="${files[k]?'file:'+k:connected()?'upload:'+k:'grupo'}">${ic('ticket')}<span>${docNames[k]}<small>${files[k]?'Abrir · Sin conexión':hasFiles?'Sin documento':'Abrir la guía compartida'}</small></span>${ic('next')}</button>`).join('')
+ modal('Billetes y reservas',`<p>${hasFiles?Object.keys(files).length+' documentos en este dispositivo.':'Abre el enlace completo para consultar los billetes.'}</p>
+ <div class="flex">${connected()?button('upload','down','Añadir documento')+button('grupo','familia','Grupo familiar'):''}</div>
+ <h3>${dateName(day)}</h3>${rows(relevant)}
+ ${rest.length?'<h3>Otros documentos</h3>'+rows(rest):''}
+ <p>Para el Nightjet lleven ambas hojas impresas en A4 vertical. Los recibos de compra no sustituyen las entradas o pases de abordar.</p>${button('grupo','familia','Guía compartida')}`,'docs')
 }
 function openFile(k){
  const [meta,str]=files[k].split(','),type=meta.slice(5,-7),url=URL.createObjectURL(new Blob([Uint8Array.from(atob(str),x=>x.charCodeAt(0))],{type}))
- modal(docNames[k],`<div class="flex">${link(url,'Abrir completo','out','primary')}<a class="soft" href="${url}" download="${k}.${type==='image/jpeg'?'jpg':'pdf'}">Guardar</a></div>
+ modal(docNames[k],`<div class="flex">${link(url,'Abrir completo','out','primary')}<a class="soft" href="${url}" download="${k}.${type==='image/jpeg'?'jpg':type==='image/png'?'png':'pdf'}">Guardar</a></div>
+ ${warnings[k]?'<p class="note">'+esc(warnings[k])+'</p>':''}
+
  <p class="muted">Para ver todas las páginas en el móvil, pulsa «Abrir completo» o guarda el archivo.</p>
- ${type==='image/jpeg'?'<img class="doc" alt="Confirmación papal" src="'+url+'">':'<iframe class="doc" title="Billete" src="'+url+'"></iframe>'}
+ ${type.startsWith('image/')?'<img class="doc" alt="Comprobante de la reserva" src="'+url+'">':'<iframe class="doc" title="Billete" src="'+url+'"></iframe>'}
  ${button('docs','back','Todos los documentos','link')}`)
  $('box').addEventListener('close',()=>setTimeout(()=>URL.revokeObjectURL(url),60000),{once:true})
 }
 function offlineInfo(){modal('Guía sin conexión',`<p id="copyStatus">${copyState()}</p>
- ${portable?'<p>Esta copia tiene mapas, frases y comprobantes integrados. Guarda el archivo en el dispositivo y ábrelo con un navegador que ejecute JavaScript.</p>':`<ol class="steps"><li>Con internet, abre esta página en Safari o Chrome. En el menú del navegador, busca <b>Añadir a pantalla de inicio</b> o <b>Instalar</b>.</li><li>Ábrela desde el icono y espera a ver «Lista sin conexión».</li><li>Carga Familia.europa desde la guía instalada. Prueba a abrir un mapa y un billete en modo avión antes de salir.</li></ol><div class="flex">${button('setup','folder','Archivo familiar')}${button('refresh','down','Revisar copia')}</div>`}
- <p>Sin datos funcionan la agenda, los planos guardados, las frases y los contactos activados. El GPS depende del equipo y del permiso de ubicación. Las llamadas requieren cobertura.</p>
+ ${portable?'<p>Esta copia tiene mapas, frases y comprobantes integrados. Guarda el archivo en el dispositivo y ábrelo con un navegador que ejecute JavaScript.</p>':`<ol class="steps"><li>Con internet, abre esta página en Safari o Chrome. En el menú del navegador, busca <b>Añadir a pantalla de inicio</b> o <b>Instalar</b>.</li><li>Ábrela desde el icono y espera a ver «Lista sin conexión».</li><li>Comprueba que abren los billetes y un mapa en modo avión. Los cambios del grupo se descargan al recuperar internet.</li></ol><div class="flex">${button('grupo','familia','Guía compartida')}${button('refresh','down','Revisar copia')}</div>`}
+ <p>Sin datos funcionan la agenda, los planos guardados, las frases y los contactos. El GPS depende del equipo y del permiso de ubicación. Las llamadas requieren cobertura.</p>
  <p class="muted">WhatsApp, las rutas externas y el texto libre necesitan internet. Guardar una copia aparte es importante si el dispositivo libera espacio o se borran datos del navegador.</p>`,'offline')}
 function copyState(){
  if(portable)return 'Copia portátil · Contenido integrado'
  if(workerError&&!ready)return 'Copia sin verificar · Pulsa para reintentar'
- if(ready)return 'Lista sin conexión'
+ if(ready&&loading)return 'Preparando documentos…'
+ if(ready)return connected()?'Lista sin conexión · '+Object.keys(files).length+' documentos':'Planos y agenda sin conexión'
  if(!('serviceWorker'in navigator)||!isSecureContext)return 'Abrir en Safari o Chrome por HTTPS para guardar'
  return navigator.onLine?'Preparando copia sin conexión…':'Sin conexión · Copia sin verificar'
 }
@@ -208,7 +197,7 @@ function statusBar(){
  $('offline').innerHTML=ic(ready||portable?'ok':'down',19)+copyState()
  if($('offlineSummary'))$('offlineSummary').innerHTML='<p>'+esc(copyState())+'</p>'
  if($('copyStatus'))$('copyStatus').textContent=copyState()
- $('personal').innerHTML=ic('familia',19)+(activated()?'Datos familiares':'Activar familia')
+ $('personal').innerHTML=ic('familia',19)+'Guía compartida'
 }
 let workerError=false
 async function install(){
@@ -242,10 +231,14 @@ function act(action){
  case 'pick':modal('Elegir día',picklist());setTimeout(()=>$('box').querySelector('.active')?.scrollIntoView({block:'center'}),30);break
  case 'agenda':$('agenda').scrollIntoView({block:'start'});break
  case 'hotel':hotel(v);break
- case 'stays':modal('Alojamientos',Object.entries(nights).map(([key,n])=>`<button class="row" data-go="hotel:${key}">${ic('hotel')}<span>${n[0]}<small>${n[1]} · ${n[2]}</small><small>${esc(address(key))}</small></span>${ic('next')}</button>`).join(''));break
+ case 'stays':modal('Alojamientos',Object.entries(nights).map(([key,n])=>`<button class="row" data-go="hotel:${key}">${ic('hotel')}<span>${n[0]}<small>${n[1]} · ${n[2]}</small><small>${esc(address(key))}</small></span>${ic('next')}</button>`).join(''),'stays');break
  case 'taxi':taxi(v);break
  case 'help':help();break
  case 'locate':locate();break
+ case 'gpsMap':if(position&&gpsTarget){closeBox();toSpot(gpsTarget);page='mapa';render()}break
+ case 'landmark':landmark();break
+ case 'sendPlace':if($('placeText').value.trim())shareText('Estoy en '+$('placeText').value.trim()+' · ¿Pueden venir por mí?');else toast('Escribe el lugar donde estás.');break
+ case 'grupo':case 'pull':case 'shareLink':case 'retry':case 'upload':groupAction(k,v);break
  case 'pending':pending();break
  case 'spot':closeBox();page='mapa';toSpot(v);render();break
  case 'zoom':mapZoom(+v);break
@@ -255,14 +248,8 @@ function act(action){
  case 'share':shareText(dateName(day)+' · '+days[day][1]+' · '+data[v][day]);break
  case 'sharePos':shareText(locationText());break
  case 'meet':case 'note':note(k);break
- case 'setup':setup();break
- case 'confirmFamily':if(activation){const saved=importFamily(activation);activation=null;closeBox();page='familia';render();if(saved)toast('Contactos y direcciones guardados')}break
- case 'edit':editPhones();break
  case 'docs':docs();break
  case 'file':openFile(v);break
- case 'export':download(URL.createObjectURL(new Blob([JSON.stringify({version:1,data,files})],{type:'application/octet-stream'})),'Familia.europa');break
- case 'erase':modal('Borrar datos locales','<p>Se quitarán los contactos, notas, direcciones y comprobantes de este navegador. Conserva primero tu copia privada.</p>'+button('clearYes','','Borrar de este dispositivo','danger')+button('close','','Cancelar'));break
- case 'clearYes':vault({}).then(()=>{data=fresh();save();files={};hasFiles=false;closeBox();render();toast('Datos locales eliminados')}).catch(()=>toast('No se pudo borrar. Revisa los datos del sitio.'));break
  case 'tick':data.checks[day+'-'+v]=!data.checks[day+'-'+v];save();render(false);break
  case 'close':closeBox();break
  case 'size':document.documentElement.classList.toggle('big');put('big',document.documentElement.classList.contains('big'));toast(document.documentElement.classList.contains('big')?'Texto grande':'Texto normal');break
@@ -274,11 +261,12 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b
 document.addEventListener('change',e=>{
  const t=e.target
  if(t.dataset.check){data.checks[t.dataset.check]=t.checked;save();render(false)}
- if(t.id==='import')loadFile(t.files[0])
+
  if(t.id==='city'){mapCity=t.value;focusID=null;render(false)}
  if(t.id==='language'){lang=t.value;if($('box').open){act(modalName);if(page==='idioma')render(false)}else{const text=$('custom')?.value;render(false);if(text)$('custom').value=text}}
 })
 document.addEventListener('input',e=>{
+ if(e.target.closest('#noteForm,#addressForm'))e.target.dataset.edited='true'
  if(e.target.id==='words'){
  const flat=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
  let n=0
@@ -288,15 +276,30 @@ document.addEventListener('input',e=>{
 document.addEventListener('submit',e=>{
  e.preventDefault();const f=e.target
  if(f.id==='translate'){const t=$('custom').value.trim();if(!navigator.onLine)return toast('Sin conexión. Usa las frases guardadas.');if(t)window.open('https://translate.google.com/?sl=es&tl='+lang+'&text='+encodeURIComponent(t)+'&op=translate','_blank','noopener,noreferrer');return}
+ if(f.id==='newDoc'){saveDoc();return}
+ const send=e.submitter?.value==='group',kind=f.id==='addressForm'?'addresses':f.dataset.key,key=f.id==='addressForm'?f.dataset.key:day
+ if(f.id==='addressForm'&&!f.querySelector('textarea').value.trim())return toast('Escribe la dirección.')
+ if(send&&['addresses','meeting'].includes(kind)){publish(kind,key,f.querySelector('textarea').value.trim());return}
  if(f.id==='addressForm')data.addresses[f.dataset.key]=f.querySelector('textarea').value.trim()
  if(f.id==='noteForm')data[f.dataset.key][day]=f.querySelector('textarea').value.trim()
- if(f.id==='phones')data.phones=Array.from(f.querySelectorAll('input')).map(x=>x.value.trim())
- const saved=save();closeBox();render(false);if(saved)toast('Guardado en este dispositivo')
+
+ const saved=save();closeBox();render(false)
+
+ if(saved)toast('Guardado en este dispositivo')
  if(f.id==='addressForm')hotel(f.dataset.key)
 })
+if(portable)data={...data,...portable.data,addresses:{...portable.data.addresses,...data.addresses}}
 if(get('big',false))document.documentElement.classList.add('big')
 function updateClock(){if(today()!==current){current=today();if(!manualDay&&page==='hoy'&&!$('box').open)setDay(current)}else if(page==='hoy'&&!$('box').open){clock();const h=document.querySelector('.hero');if(h)h.outerHTML=heading()}}
 setInterval(updateClock,60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)updateClock()})
 window.addEventListener('online',statusBar);window.addEventListener('offline',statusBar)
+$('box').addEventListener('close',stopGPS)
 render(false);install()
-if(activation)modal('Activar mi familia','<p>Este enlace contiene los contactos familiares y direcciones de los hoteles. Comprueba que sea el enlace privado del grupo antes de guardarlos.</p><p>'+party.map((n,i)=>n+' · '+esc(activation.phones[i]?.slice(-4))).join('<br>')+'</p>'+button('confirmFamily','familia','Guardar en este dispositivo','primary wide')+button('close','','Cancelar','link'))
+if(!portable){
+ openGuide()
+ setInterval(runGroup,30000)
+ document.addEventListener('visibilitychange',runGroup)
+ window.addEventListener('online',runGroup)
+ window.addEventListener('offline',runGroup)
+ window.addEventListener('hashchange',()=>{if(location.hash.length===44&&location.hash.slice(1)!==sessionKey)openGuide()})
+}

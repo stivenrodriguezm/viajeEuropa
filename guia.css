@@ -155,3 +155,9 @@ footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:w
 }
 @media(max-width:380px){.quickbtn{flex-direction:column;text-align:center}.switch .date .ic{display:none}nav button,.big nav button{font-size:12px}.big .brand img{display:none}.big .person a{font-size:.77rem}h1{overflow-wrap:anywhere}}
 @media print{header,.quick,footer,.controls,button,.daybar .switch button:not(.date){display:none}.switch button.date{display:block}.split{display:block}.card{break-inside:avoid}.heroText{max-width:100%}.art{display:none}}
+.meetingBanner,.groupPanel{display:flex;align-items:center;gap:14px;flex-wrap:wrap;background:#e1f3ea;color:#064940;border:1px solid #b6dacb;border-radius:18px;margin:0 0 18px;padding:16px;width:100%;text-align:left}
+.meetingBanner span,.groupPanel div{flex:1 1 55%;overflow-wrap:anywhere;white-space:pre-wrap}
+.meetingBanner .ic{flex:none}.meetingBanner small{margin:0 0 5px}
+#gpsState{color:var(--dim);margin:0 0 14px}#gpsResult details{margin:15px 0}
+#gpsResult summary{cursor:pointer;min-height:44px;font-weight:800;color:var(--teal)}
+.inside .wide+.wide,.inside .wide+.file{margin-top:10px}

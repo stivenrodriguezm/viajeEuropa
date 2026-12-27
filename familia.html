@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f8f7f2">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Europa">
+<title>Europa en familia · Guía de viaje</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon-192.png"><link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="stylesheet" href="guia.css">
+</head>
+<body>
+<script>
+// Actualización desde una instalación antigua sin tener que borrar datos.
+if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('controllerchange',()=>{
+ if(document.readyState!=='loading'&&typeof openGuide==='undefined')location.reload()
+})
+</script>
+<a class="skip" href="#main" onclick="event.preventDefault();document.getElementById('main').focus()">Saltar al contenido</a>
+<header><div class="wrap head">
+<button class="brand" data-go="hoy" aria-label="Europa en familia, ir a hoy"><img src="assets/icon-192.png" width="43" height="43" alt=""><span>Europa <em>en familia</em></span></button>
+<nav aria-label="Menú principal" id="nav"></nav>
+<div class="tools"><button data-go="size" aria-label="Cambiar el tamaño del texto" class="size">Aa</button><button data-go="help" class="help" id="sos">Ayuda</button></div>
+</div></header>
+<main class="wrap" id="main" tabindex="-1"><noscript>Activa JavaScript para consultar la guía. En Europa y Suiza, llama al 112 en una emergencia.</noscript></main>
+<footer class="wrap"><button data-go="offline" id="offline">Revisando copia sin conexión…</button><button data-go="grupo" id="personal">Guía compartida</button></footer>
+<dialog id="box" aria-labelledby="boxTitle"></dialog>
+<div role="status" id="toast"></div>
+<script src="viaje.js"></script><script src="vistas.js"></script><script src="idiomas.js"></script><script src="mapa.js"></script><script src="grupo.js"></script><script src="guia.js"></script>
+</body></html>
