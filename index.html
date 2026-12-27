@@ -11,15 +11,30 @@
 <title>Europa en familia · Guía de viaje</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="assets/icon-192.png"><link rel="apple-touch-icon" href="assets/icon-192.png">
+<script>
+// Una instalación anterior puede entregar archivos antiguos en la primera visita.
+if ('serviceWorker' in navigator) {
+ const verifyPage=()=>{
+  if(typeof saveOptions==='function')return
+  if(!navigator.onLine)return
+  if(sessionStorage.getItem('migrando-e27')==='1')return
+  sessionStorage.setItem('migrando-e27','1')
+  location.reload()
+ }
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',verifyPage,{once:true})
+  else verifyPage()
+ })
+ document.addEventListener('DOMContentLoaded',()=>{
+  if(typeof saveOptions==='function')sessionStorage.removeItem('migrando-e27')
+  else if(location.hash.length===44)navigator.serviceWorker.getRegistration().then(r=>r?.update()).catch(()=>{})
+ })
+}
+</script>
 <link rel="stylesheet" href="guia.css">
 </head>
 <body>
-<script>
-// Actualización desde una instalación antigua sin tener que borrar datos.
-if ('serviceWorker' in navigator) navigator.serviceWorker.addEventListener('controllerchange',()=>{
- if(document.readyState!=='loading'&&typeof openGuide==='undefined')location.reload()
-})
-</script>
+
 <a class="skip" href="#main" onclick="event.preventDefault();document.getElementById('main').focus()">Saltar al contenido</a>
 <header><div class="wrap head">
 <button class="brand" data-go="hoy" aria-label="Europa en familia, ir a hoy"><img src="assets/icon-192.png" width="43" height="43" alt=""><span>Europa <em>en familia</em></span></button>
